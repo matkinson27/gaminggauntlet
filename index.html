@@ -296,7 +296,24 @@ canvas#confetti{position:fixed;inset:0;pointer-events:none;z-index:90;}
 
 /* ---- shop tabs + tiles ---- */
 .tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:16px;}
-.tab{font-family:var(--body);font-weight:700;font-size:17px;padding:9px 16px;border-radius:20px;border:2px solid var(--line);background:transparent;color:var(--muted);cursor:pointer;}
+.tab{font-family:var(--body);font-weight:700;font-size:17px;padding:9px 16px;border-radius:20px;border:2px solid var(--line);background:transparent;color:var(--muted);cursor:pointer;display:inline-flex;align-items:center;gap:7px;}
+.tab .tct{font-size:12px;font-weight:800;background:var(--panel2);border:1px solid var(--line);border-radius:999px;padding:2px 8px;color:var(--muted);}
+.tab.on .tct{background:rgba(255,255,255,.2);border-color:transparent;color:#fff;}
+.shop-grid.big{grid-template-columns:repeat(auto-fill,minmax(185px,1fr));gap:14px;}
+.swatch.xl{width:100%;max-width:170px;aspect-ratio:1;height:auto;border-radius:18px;cursor:zoom-in;overflow:hidden;position:relative;}
+.swatch.xl img{width:100%;height:100%;border-radius:18px;}
+.swatch.xl:hover{border-color:var(--purple);}
+.swatch.lg{width:100%;height:96px;border-radius:14px;}
+.zoomhint{position:absolute;right:8px;bottom:8px;font-size:11px;font-weight:800;background:rgba(0,0,0,.55);color:#fff;border-radius:8px;padding:3px 8px;pointer-events:none;}
+.pw-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px;}
+.pw-tile{background:var(--panel);border:2px solid var(--line);border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:8px;}
+.pw-tile h4{font-size:17px;font-weight:800;color:var(--ink);}
+.pw-tile .desc{font-size:14px;color:var(--muted);flex:1;line-height:1.4;}
+.pricebtn{display:inline-flex;align-items:center;justify-content:center;gap:7px;font-weight:800;}
+.theme-prev{width:100%;height:96px;border-radius:12px;border:1px solid var(--line);padding:9px;display:flex;flex-direction:column;gap:6px;overflow:hidden;}
+.theme-prev .tp-bar{height:9px;border-radius:5px;width:60%;}
+.theme-prev .tp-panel{flex:1;border-radius:8px;display:flex;align-items:flex-end;gap:6px;padding:6px;}
+.theme-prev .tp-btn{height:16px;border-radius:8px;flex:1;}
 .tab.on{background:var(--purple);color:#fff;border-color:var(--purple);}
 .shop-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(158px,1fr));gap:12px;}
 .shop-tile{background:var(--panel);border:2px solid var(--line);border-radius:14px;padding:12px;display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;}
@@ -304,9 +321,9 @@ canvas#confetti{position:fixed;inset:0;pointer-events:none;z-index:90;}
 .shop-tile.locked{opacity:.55;filter:grayscale(.5);}
 .shop-tile .nm{font-size:16px;font-weight:700;color:var(--ink);}
 .swatch{width:90px;height:90px;border-radius:14px;display:flex;align-items:center;justify-content:center;background:var(--bg2);border:1px solid var(--line);}
-.np-prev{width:100%;height:56px;border-radius:10px;border:1px solid var(--line);}
-.anim-prev{width:100%;height:56px;border-radius:10px;border:1px solid var(--line);display:flex;align-items:center;justify-content:center;gap:5px;background:#0c0a18;overflow:hidden;}
-.anim-dot{width:11px;height:11px;border-radius:50%;}
+.np-prev{width:100%;height:88px;border-radius:12px;border:1px solid var(--line);}
+.anim-prev{width:100%;height:88px;border-radius:12px;border:1px solid var(--line);display:flex;align-items:center;justify-content:center;gap:7px;background:#0c0a18;overflow:hidden;}
+.anim-dot{width:15px;height:15px;border-radius:50%;}
 .npcolor{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin-top:4px;}
 .npcolor span{width:22px;height:22px;border-radius:50%;cursor:pointer;border:2px solid transparent;}
 .npcolor span.on{border-color:#fff;}
@@ -1545,21 +1562,48 @@ function editGauntlet(){
 }
 
 /* ---- SHOP (tabbed) ---- */
+function shopOwnedCounts(myOwned){
+  const has=id=>myOwned.includes(id);
+  return {
+    chars:[SHOP_CHARS.filter(c=>has(c.id)).length,SHOP_CHARS.length],
+    cursors:[CURSORS.filter(c=>has(c.id)).length+RARE_CURSORS.filter(c=>ownsRare(c.id)).length,CURSORS.length+RARE_CURSORS.length],
+    plates:[NAMEPLATES.filter(n=>has(n.id)).length,NAMEPLATES.length],
+    anims:[WIN_ANIMS.filter(a=>has(a.id)).length,WIN_ANIMS.length],
+    themes:[THEMES.filter(t=>has(t.id)).length,THEMES.length]
+  };
+}
+function zoomChar(id){
+  const c=SHOP_CHARS.find(x=>x.id===id); if(!c) return;
+  const owned=((S.me&&S.me.owned)||[]).includes(id);
+  const myCoins=S.me?S.me.coins||0:0;
+  const foot=owned?'<div style="color:var(--gold);font-weight:700">owned</div>'
+    :`<button class="btn gold pricebtn" ${myCoins<c.cost?'disabled':''} onclick="this.closest('.overlay').remove();buyShopChar('${c.id}','${c.name}',${c.cost})">${ICON_COIN} ${c.cost}</button>`;
+  const ov=document.createElement('div'); ov.className='overlay'; ov.onclick=e=>{if(e.target===ov)ov.remove();};
+  ov.innerHTML=`<div class="sd-card" style="border-color:var(--purple);max-width:440px;text-align:center">
+    <img src="./${id}.png" data-nm="${esc(c.name)}" onerror="imgRetry(this)" style="width:min(340px,72vw);height:min(340px,72vw);border-radius:24px;object-fit:cover;image-rendering:auto;background:var(--panel2)">
+    <div class="pixel" style="font-size:18px;margin:14px 0 10px">${esc(c.name)}</div>
+    ${foot}
+    <div><button class="btn ghost sm" style="margin-top:12px" onclick="this.closest('.overlay').remove()">Close</button></div>
+  </div>`;
+  document.body.appendChild(ov);
+}
 function openShop(tab){
   if(tab) S._shopTab=tab; if(!S._shopTab) S._shopTab='powerups';
   const g=S.gauntlet; let t=S._shopTab;
   if(t==='powerups'&&!g){ t=S._shopTab='chars'; }
   const myCoins=S.me?S.me.coins||0:0; const myOwned=(S.me&&S.me.owned)||[];
+  const ct=shopOwnedCounts(myOwned);
+  const badge=k=>`<span class="tct">${ct[k][0]}/${ct[k][1]}</span>`;
   app.innerHTML=`<div class="topbar"><button class="btn ghost sm" onclick="${g?'boardScreen()':"go('landing')"}">&larr; ${g?'Board':'Home'}</button>
     <div class="pixel" style="font-size:18px"><img src="rz_logo.png" style="width:28px;height:28px;border-radius:50%;vertical-align:middle;margin-right:8px">SHOP</div>
-    <span style="color:#7fb0ff;font-weight:700;font-size:20px;display:inline-flex;align-items:center;gap:6px">${ICON_COIN} ${myCoins} gems</span></div>
+    <span style="color:#7fb0ff;font-weight:800;font-size:22px;display:inline-flex;align-items:center;gap:7px;background:var(--panel);border:2px solid var(--line);border-radius:999px;padding:6px 16px">${ICON_COIN} ${myCoins}</span></div>
   <div class="tabs">
     ${g?`<button class="tab ${t==='powerups'?'on':''}" onclick="openShop('powerups')">Power-ups</button>`:''}
-    <button class="tab ${t==='chars'?'on':''}" onclick="openShop('chars')">Characters</button>
-    <button class="tab ${t==='cursors'?'on':''}" onclick="openShop('cursors')">Cursors</button>
-    <button class="tab ${t==='plates'?'on':''}" onclick="openShop('plates')">Nameplates</button>
-    <button class="tab ${t==='anims'?'on':''}" onclick="openShop('anims')">Win animations</button>
-    <button class="tab ${t==='themes'?'on':''}" onclick="openShop('themes')">Themes</button>
+    <button class="tab ${t==='chars'?'on':''}" onclick="openShop('chars')">Characters ${badge('chars')}</button>
+    <button class="tab ${t==='cursors'?'on':''}" onclick="openShop('cursors')">Cursors ${badge('cursors')}</button>
+    <button class="tab ${t==='plates'?'on':''}" onclick="openShop('plates')">Nameplates ${badge('plates')}</button>
+    <button class="tab ${t==='anims'?'on':''}" onclick="openShop('anims')">Win animations ${badge('anims')}</button>
+    <button class="tab ${t==='themes'?'on':''}" onclick="openShop('themes')">Themes ${badge('themes')}</button>
   </div>
   <div id="shopBody">${
     t==='powerups'?shopPowerups(g,myCoins)
@@ -1576,27 +1620,36 @@ function shopPowerups(g,myCoins){
   const noScores=g?!g.game_ids.some((gid,ri)=>g.player_ids.some(p=>{
     const s=S.scores.find(x=>x.round_index===ri&&x.profile_id===p);
     return s&&Object.values(s.raw||{}).some(v=>v!==''&&v!=null&&v!==false&&v!==0);})):true;
-  return `<div class="card"><h3 style="margin-bottom:12px">Power-ups</h3>
-    <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
-      <button class="btn gold" ${myCoins<COINS.reroll?'disabled':''} onclick="shopReroll()">Re-roll round<br><span class="small">${COINS.reroll}</span></button>
-      <button class="btn" ${myCoins<COINS.replay?'disabled':''} onclick="shopReplay()">Re-play round<br><span class="small">${COINS.replay}</span></button>
-      <button class="btn" ${myCoins<COINS.removeRandom?'disabled':''} onclick="shopRemove('random')">Remove + random<br><span class="small">${COINS.removeRandom}</span></button>
-      <button class="btn" ${myCoins<COINS.removeChoice?'disabled':''} onclick="shopRemove('choice')">Remove + choice<br><span class="small">${COINS.removeChoice}</span></button>
-      <button class="btn" ${myCoins<COINS.rerollAll||!noScores?'disabled':''} onclick="shopRerollAll('random')">Re-roll all (random)<br><span class="small">${COINS.rerollAll}</span></button>
-      <button class="btn" ${myCoins<COINS.rerollAllChoice||!noScores?'disabled':''} onclick="shopRerollAll('choice')">Re-roll all (choice)<br><span class="small">${COINS.rerollAllChoice}</span></button>
+  const tile=(name,desc,cost,fn,enabled,note)=>`<div class="pw-tile" style="${enabled?'':'opacity:.55'}">
+    <h4>${name}</h4>
+    <div class="desc">${desc}${note&&!enabled?`<br><span style="color:var(--gold)">${note}</span>`:''}</div>
+    <button class="btn gold pricebtn" style="width:100%" ${enabled?'':'disabled'} onclick="${fn}">${ICON_COIN} ${cost}</button>
+  </div>`;
+  return `<div class="card"><h3 style="margin-bottom:4px">Power-ups</h3>
+    <div class="muted small" style="margin-bottom:12px">Mess with the current gauntlet. Spend gems, change fate.</div>
+    <div class="pw-grid">
+      ${tile('Re-roll round','Swap any round for a random game. Scores for that round are wiped.',COINS.reroll,'shopReroll()',myCoins>=COINS.reroll)}
+      ${tile('Re-play round','Add the game from any round again at the end of the gauntlet. Both plays count.',COINS.replay,'shopReplay()',myCoins>=COINS.replay)}
+      ${tile('Remove + random','Delete a round you dislike. A random game takes its place.',COINS.removeRandom,"shopRemove('random')",myCoins>=COINS.removeRandom)}
+      ${tile('Remove + choice','Delete a round and hand-pick its replacement yourself.',COINS.removeChoice,"shopRemove('choice')",myCoins>=COINS.removeChoice)}
+      ${tile('Re-roll gauntlet','Scrap the whole lineup for a fresh random set.',COINS.rerollAll,"shopRerollAll('random')",myCoins>=COINS.rerollAll&&noScores,'Only before any scores are entered')}
+      ${tile('Rebuild gauntlet','Scrap the lineup and hand-pick every game in order.',COINS.rerollAllChoice,"shopRerollAll('choice')",myCoins>=COINS.rerollAllChoice&&noScores,'Only before any scores are entered')}
+      ${tile('Give a shot','Drinking mode classic. Force an opponent to take a shot, no appeals.',COINS.shot,'spendShot()',myCoins>=COINS.shot)}
     </div>
-    <button class="btn pink" style="width:100%;margin-top:8px" ${myCoins<COINS.shot?'disabled':''} onclick="spendShot()">Give a shot<span class="small" style="margin-left:8px">${COINS.shot}</span></button>
   </div>`;
 }
 function shopChars(myOwned,myCoins){
   return `<div class="card"><h3 style="margin-bottom:4px">Characters <span class="muted small">250 gems</span></h3>
-    <div class="muted small" style="margin-bottom:12px">Extra icons you can switch to from Change icon.</div>
-    <div class="shop-grid">${SHOP_CHARS.map(c=>{const owned=myOwned.includes(c.id);
+    <div class="muted small" style="margin-bottom:12px">Extra icons you can switch to from Change icon. Tap the art for a closer look.</div>
+    <div class="shop-grid big">${SHOP_CHARS.map(c=>{const owned=myOwned.includes(c.id);
       return `<div class="shop-tile ${owned?'active':''}">
-        <div class="swatch"><img src="./${c.id}.png" data-nm="${c.name}" onerror="imgRetry(this)" style="width:74px;height:74px;border-radius:50%;image-rendering:pixelated;object-fit:cover"></div>
-        <div class="nm">${c.name}</div>
-        ${owned?'<div class="small" style="color:var(--gold)">owned</div>'
-          :`<button class="btn sm gold" ${myCoins<250?'disabled':''} onclick="buyShopChar('${c.id}','${c.name}',250)">250</button>`}
+        <div class="swatch xl" onclick="zoomChar('${c.id}')">
+          <img src="./${c.id}.png" data-nm="${c.name}" onerror="imgRetry(this)" style="object-fit:cover;image-rendering:auto">
+          <span class="zoomhint">tap to zoom</span>
+        </div>
+        <div class="nm" style="font-size:18px">${c.name}</div>
+        ${owned?'<div class="small" style="color:var(--gold);font-weight:700">owned</div>'
+          :`<button class="btn sm gold pricebtn" style="width:100%" ${myCoins<c.cost?'disabled':''} onclick="buyShopChar('${c.id}','${c.name}',${c.cost})">${ICON_COIN} ${c.cost}</button>`}
       </div>`;}).join('')}</div></div>`;
 }
 function shopCursors(myOwned,myCoins){
@@ -1604,7 +1657,7 @@ function shopCursors(myOwned,myCoins){
     const ownedShop=myOwned.includes(c.id); const ownedRare=ownsRare(c.id); const owned=ownedShop||ownedRare;
     const active=S.me&&S.me.cursor===c.id;
     return `<div class="shop-tile ${active?'active':''} ${rare&&!owned?'locked':''}">
-      <div class="swatch"><img src="data:image/svg+xml,${c.svg}" style="width:38px;height:38px"></div>
+      <div class="swatch" style="width:100%;height:96px;border-radius:14px"><img src="data:image/svg+xml,${c.svg}" style="width:60px;height:60px"></div>
       <div class="nm">${c.name}${rare?' <span class="small" style="color:var(--gold)">rare</span>':''}</div>
       ${owned?(active?'<div class="small" style="color:var(--gold)">active</div>':`<button class="btn sm" onclick="applyCursor('${c.id}')">Use</button>`)
         :rare?'<div class="small muted">win to earn</div>'
@@ -1663,9 +1716,14 @@ function shopThemes(myOwned,myCoins){
   return `<div class="card"><h3 style="margin-bottom:4px">Themes <span class="muted small">1000 gems</span></h3>
     <div class="muted small" style="margin-bottom:12px">Recolors the whole app. One distinct hue each.</div>
     <div class="shop-grid">${THEMES.map(t=>{const owned=myOwned.includes(t.id); const active=S.me&&S.me.theme===t.id;
-      const sw=[t.vars['--pink'],t.vars['--blue'],t.vars['--purple'],t.vars['--bg2']].filter(Boolean);
       return `<div class="shop-tile ${active?'active':''}">
-        <div class="swatch" style="background:${t.vars['--bg']||'var(--bg2)'};gap:4px">${sw.map(v=>`<span style="width:16px;height:30px;border-radius:4px;background:${v}"></span>`).join('')}</div>
+        <div class="theme-prev" style="background:${t.vars['--bg']||'#14102a'}">
+          <div class="tp-bar" style="background:${t.vars['--purple']||'#9d6fd9'}"></div>
+          <div class="tp-panel" style="background:${t.vars['--panel2']||t.vars['--panel']||'#241a44'}">
+            <span class="tp-btn" style="background:${t.vars['--pink']||'#f076a0'}"></span>
+            <span class="tp-btn" style="background:${t.vars['--blue']||'#6090e8'}"></span>
+          </div>
+        </div>
         <div class="nm">${t.name}</div>
         ${owned?(active?'<div class="small" style="color:var(--gold)">active</div>':`<button class="btn sm" onclick="applyTheme('${t.id}')">Use</button>`)
           :`<button class="btn sm gold" ${myCoins<1000?'disabled':''} onclick="buyTheme('${t.id}','${t.name}',1000)">1000</button>`}
