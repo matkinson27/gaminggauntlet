@@ -296,24 +296,7 @@ canvas#confetti{position:fixed;inset:0;pointer-events:none;z-index:90;}
 
 /* ---- shop tabs + tiles ---- */
 .tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:16px;}
-.tab{font-family:var(--body);font-weight:700;font-size:17px;padding:9px 16px;border-radius:20px;border:2px solid var(--line);background:transparent;color:var(--muted);cursor:pointer;display:inline-flex;align-items:center;gap:7px;}
-.tab .tct{font-size:12px;font-weight:800;background:var(--panel2);border:1px solid var(--line);border-radius:999px;padding:2px 8px;color:var(--muted);}
-.tab.on .tct{background:rgba(255,255,255,.2);border-color:transparent;color:#fff;}
-.shop-grid.big{grid-template-columns:repeat(auto-fill,minmax(185px,1fr));gap:14px;}
-.swatch.xl{width:100%;max-width:170px;aspect-ratio:1;height:auto;border-radius:18px;cursor:zoom-in;overflow:hidden;position:relative;}
-.swatch.xl img{width:100%;height:100%;border-radius:18px;}
-.swatch.xl:hover{border-color:var(--purple);}
-.swatch.lg{width:100%;height:96px;border-radius:14px;}
-.zoomhint{position:absolute;right:8px;bottom:8px;font-size:11px;font-weight:800;background:rgba(0,0,0,.55);color:#fff;border-radius:8px;padding:3px 8px;pointer-events:none;}
-.pw-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px;}
-.pw-tile{background:var(--panel);border:2px solid var(--line);border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:8px;}
-.pw-tile h4{font-size:17px;font-weight:800;color:var(--ink);}
-.pw-tile .desc{font-size:14px;color:var(--muted);flex:1;line-height:1.4;}
-.pricebtn{display:inline-flex;align-items:center;justify-content:center;gap:7px;font-weight:800;}
-.theme-prev{width:100%;height:96px;border-radius:12px;border:1px solid var(--line);padding:9px;display:flex;flex-direction:column;gap:6px;overflow:hidden;}
-.theme-prev .tp-bar{height:9px;border-radius:5px;width:60%;}
-.theme-prev .tp-panel{flex:1;border-radius:8px;display:flex;align-items:flex-end;gap:6px;padding:6px;}
-.theme-prev .tp-btn{height:16px;border-radius:8px;flex:1;}
+.tab{font-family:var(--body);font-weight:700;font-size:17px;padding:9px 16px;border-radius:20px;border:2px solid var(--line);background:transparent;color:var(--muted);cursor:pointer;}
 .tab.on{background:var(--purple);color:#fff;border-color:var(--purple);}
 .shop-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(158px,1fr));gap:12px;}
 .shop-tile{background:var(--panel);border:2px solid var(--line);border-radius:14px;padding:12px;display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;}
@@ -321,9 +304,9 @@ canvas#confetti{position:fixed;inset:0;pointer-events:none;z-index:90;}
 .shop-tile.locked{opacity:.55;filter:grayscale(.5);}
 .shop-tile .nm{font-size:16px;font-weight:700;color:var(--ink);}
 .swatch{width:90px;height:90px;border-radius:14px;display:flex;align-items:center;justify-content:center;background:var(--bg2);border:1px solid var(--line);}
-.np-prev{width:100%;height:88px;border-radius:12px;border:1px solid var(--line);}
-.anim-prev{width:100%;height:88px;border-radius:12px;border:1px solid var(--line);display:flex;align-items:center;justify-content:center;gap:7px;background:#0c0a18;overflow:hidden;}
-.anim-dot{width:15px;height:15px;border-radius:50%;}
+.np-prev{width:100%;height:56px;border-radius:10px;border:1px solid var(--line);}
+.anim-prev{width:100%;height:56px;border-radius:10px;border:1px solid var(--line);display:flex;align-items:center;justify-content:center;gap:5px;background:#0c0a18;overflow:hidden;}
+.anim-dot{width:11px;height:11px;border-radius:50%;}
 .npcolor{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin-top:4px;}
 .npcolor span{width:22px;height:22px;border-radius:50%;cursor:pointer;border:2px solid transparent;}
 .npcolor span.on{border-color:#fff;}
@@ -344,11 +327,42 @@ canvas#confetti{position:fixed;inset:0;pointer-events:none;z-index:90;}
 <canvas id="confetti"></canvas>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
-/* ============ CONFIG ============ */
+/* ================================================================
+   MAP @sec:map -- grep any @sec: tag below to jump to that section.
+   CSS has no anchors; grep the class name (e.g. .lobby-pl, .pw-tile).
+
+   @sec:config        Supabase URL/key/client
+   @sec:characters    roster, rares, GAME_RARES, drop rate  [ADD-A-CHARACTER notes]
+   @sec:shop-defs     themes, shop chars, cursors, nameplates, win anims, COINS prices
+   @sec:scoring       scaled() switch, MATCHES              [ADD-A-GAME checklist]
+   @sec:helpers       S state, toast, esc, avatar, dropVisual
+   @sec:data          loadCore, badges
+   @sec:landing       main menu
+   @sec:mode          online vs pass-and-play chooser
+   @sec:profile-picker  WHO'S PLAYING picker, create/pick profile, imgRetry
+   @sec:setup         pass-and-play config (GAMECOUNT_PICKER here)
+   @sec:draft-local   pass-and-play draft, single screen
+   @sec:create        createGauntlet insert
+   @sec:continue      join list, saved gauntlets, openGauntlet
+   @sec:lobby         online lobby (GAMECOUNT_PICKER here too)
+   @sec:draft-online  cross-screen draft, snake order
+   @sec:realtime      subscribeGauntlet, routeGauntlet, onGauntletUpdate
+   @sec:board         score entry + live refresh
+   @sec:chat          side panel chat
+   @sec:edit-gauntlet host-only edit
+   @sec:shop          shop UI, buy flows
+   @sec:unlocks       drop engine, gem awards
+   @sec:result        finish + result screen
+   @sec:sudden-death  SD vote + round
+   @sec:hiscores      all-time stats
+   @sec:celebration   confetti/trumpets
+   ================================================================ */
+/* ============ CONFIG @sec:config ============ */
 const SUPABASE_URL='https://yebmefxppbmlqrbiaeez.supabase.co';
 const SUPABASE_ANON='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InllYm1lZnhwcGJtbHFyYmlhZWV6Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODE4MDA2OTAsImV4cCI6MjA5NzM3NjY5MH0.gJxTylVVg5e1_GcpG4z4UqHQDwKJSPszK9u8XshAGdA';
 const sb = supabase.createClient(SUPABASE_URL, SUPABASE_ANON);
 
+/* @sec:characters -- roster, rares, drop rate. ADD-A-CHARACTER: PNG in repo root + entry here (selectable) or GAME_RARES+RARE_NAMES (rare). */
 /* characters: drop PNGs in ././<id>.png. Selectable = pickable at character select. */
 const CHARACTERS = [
   /* mice - top row */
@@ -371,6 +385,7 @@ const RARE_NAMES = {gold_party_mouse:'Goldentail',gold_party_cat:'Goldenpaw',
 const ALL_RARES = [...RARES_GAUNTLET.map(r=>r.id), ...Object.values(GAME_RARES)];
 const DROP_RATE = 1/200;
 const COINS = {reroll:1000, replay:1200, removeRandom:1500, removeChoice:1800, shot:1000, rerollAll:2000, rerollAllChoice:2500};
+/* @sec:shop-defs -- themes, shop characters, cursors, nameplates, win anims, power-up prices (COINS). */
 /* Themes: one distinct hue each + three specials. CSS var swap only. */
 const THEMES = [
   {id:'theme_crimson',name:'Crimson',cost:1000,vars:{'--bg':'#2b0f0f','--bg2':'#3d1818','--panel':'#4d2020','--panel2':'#5c2a2a','--line':'#8a3030','--pink':'#ff5a5a','--purple':'#d03838','--blue':'#ff8080','--muted':'#d4a0a0'}},
@@ -465,6 +480,14 @@ const WIN_ANIMS = [
 ];
 function winAnimById(id){ return WIN_ANIMS.find(a=>a.id===id)||WIN_ANIMS[0]; }
 function profileWinColors(p){ return winAnimById((p&&p.win_anim)||'anim_multi').colors; }
+/* ---- SCORING @sec:scoring ----
+   ADD-A-GAME checklist (all steps, in order):
+   1. SQL: insert game_defs row (id, name, scale_note, inputs jsonb, is_switch, sort_order). See rs3/osrs rows as templates.
+   2. Add a case '<id>' to scaled() below.
+   3. Multi-match game? Add to MATCHES (raw keys become key_1, key_2...).
+   4. Game-specific rare drop? PNG in repo root + GAME_RARES + RARE_NAMES entries (@sec:characters). Optional.
+   5. Count pickers: grep GAMECOUNT_PICKER and extend the array in BOTH spots if max games should grow.
+   Everything else (draft pool, score table, sudden death, hiscores) reads game_defs from Supabase automatically. */
 const MATCHES = {lol:2, fn:3}; // games with multiple matches per round
 const COLORS = ['#f06b9a','#5b8def','#9d6fd9','#f5c451','#7fe0a3','#ff8a5b','#5fd0e0','#e06bd6'];
 const NAMEPLATE_PRESETS = ['#f06b9a','#5b8def','#9d6fd9','#f5c451','#7fe0a3','#ff8a5b','#5fd0e0','#e06bd6','#2a1b52','#222'];
@@ -478,6 +501,7 @@ function scaled(gameId, raw, meta, handicap){
     case 'smash': return Math.round(v('stocks')*100);
     case 'cs2': return Math.round(v('dmg')/2+(handicap||0));
     case 'rs3': return Math.round(Math.min(v('mil'),17)*100);
+    case 'osrs': return Math.round(Math.min(v('mil'),5)*340);
     case 'lol':{let b=v('k')+v('a')+v('h')-v('d'); if(raw.s)b*=1.1; return Math.round(b*20);}
     case 'fn':{let r=v('dmg'); if((meta.mode||'OG')==='OG')r+=v('rev')*50+v('reb')*100; return Math.round(r/2);}
     default:return 0;
@@ -485,6 +509,7 @@ function scaled(gameId, raw, meta, handicap){
 }
 
 /* ============ STATE ============ */
+/* ---- STATE + HELPERS @sec:helpers (S, toast, esc, avatar, dropVisual) ---- */
 const S={ me:null, profiles:[], defs:[], gauntlet:null, scores:[], chan:null, myDrops:[], chat:[], badges:{}, gameBest:{} };
 const $=sel=>document.querySelector(sel);
 const app=$('#app');
@@ -509,25 +534,13 @@ function avatar(p, size){
 /* drops can be character icons (png) or rare cursors (inline svg) */
 function isCursorDrop(id){ return ALL_RARE_CURSOR_IDS.includes(id); }
 function dropName(id){ return RARE_NAMES[id]||RARE_CURSOR_NAMES[id]||id; }
-/* image load recovery: one retry with a cache-buster, then a visible lettered tile (never silently blank) */
-function imgRetry(el){
-  const tries=+(el.dataset.t||0);
-  const base=(el.getAttribute('src')||'').split('?')[0];
-  if(tries===0 && base){ el.dataset.t=1; setTimeout(()=>{ el.src=base+'?r='+Date.now(); },400); return; }
-  const nm=(el.dataset.nm||'?').trim().charAt(0).toUpperCase()||'?';
-  const d=document.createElement('div');
-  d.className=el.className;
-  d.setAttribute('style',(el.getAttribute('style')||'')+';display:flex;align-items:center;justify-content:center;font-weight:800;font-size:24px;color:var(--muted);background:var(--panel2);border-radius:50%');
-  d.textContent=nm;
-  el.replaceWith(d);
-}
 function dropVisual(id){
   if(isCursorDrop(id)){ const c=cursorById(id);
     return `<div style="width:100%;height:100%;display:flex;align-items:center;justify-content:center">${c?`<img src="data:image/svg+xml,${c.svg}" style="width:72%;height:72%">`:'!'}</div>`; }
-  return `<img src="./${id}.png" data-nm="${id}" onerror="imgRetry(this)" style="width:100%;height:100%;border-radius:50%;image-rendering:pixelated;object-fit:cover">`;
+  return `<img src="./${id}.png" onerror="this.style.display='none';this.parentNode.textContent='!'" style="width:100%;height:100%;border-radius:50%;image-rendering:pixelated;object-fit:cover">`;
 }
 
-/* ============ DATA ============ */
+/* ============ DATA @sec:data -- loadCore, badges, defs ============ */
 async function loadCore(){
   const [{data:profiles},{data:defs}] = await Promise.all([
     sb.from('profiles').select('*').order('created_at'),
@@ -563,10 +576,7 @@ function ownsRare(id){ return S.myDrops.some(d=>d.character_id===id); }
 function defById(id){return S.defs.find(d=>d.id===id);}
 
 /* ============ ROUTER ============ */
-async function go(screen, opt){
-  /* profile gate: everything except the profile picker requires a selected profile */
-  if(!S.me && screen!=='character'){ opt={next:screen}; screen='character'; }
-  S.screen=screen; const keep=(screen==='board'||screen==='lobby'||screen==='result'); if(!S.gauntlet||!keep)removeChat(); if(document&&document.body)document.body.classList.toggle('wideapp',screen==='board'); render(screen, opt||{}); }
+async function go(screen, opt){ S.screen=screen; const keep=(screen==='board'||screen==='lobby'||screen==='result'); if(!S.gauntlet||!keep)removeChat(); if(document&&document.body)document.body.classList.toggle('wideapp',screen==='board'); render(screen, opt||{}); }
 async function render(screen, opt){
   if(screen==='landing') return landing();
   if(screen==='character') return characterSelect(opt);
@@ -579,28 +589,20 @@ async function render(screen, opt){
   if(screen==='hiscores') return hiscoresScreen();
 }
 
-/* ---- LANDING ---- */
+/* ---- LANDING @sec:landing ---- */
 function landing(){
-  const me=S.me;
   app.innerHTML=`<div class="center">
     <img src="rz_logo.png" class="logo" alt="RZ">
     <div class="title" style="font-size:clamp(32px,7vw,56px)">RIFT &amp; ZINGO'S<br>GAMING GAUNTLET</div>
-    ${me?`<div style="display:flex;align-items:center;gap:10px;margin-top:14px;background:var(--panel);border:2px solid var(--line);border-radius:999px;padding:8px 18px 8px 10px">
-      <img src="./${me.sprite||'rz_logo'}.png" data-nm="${esc(me.name)}" onerror="imgRetry(this)" style="width:40px;height:40px;border-radius:50%;object-fit:cover;image-rendering:pixelated;background:var(--panel2)">
-      <span style="font-size:18px;font-weight:700">Playing as <span style="color:${me.color||'var(--pink)'}">${esc(me.name)}</span></span>
-    </div>`:''}
     <div class="row" style="margin-top:16px">
-      <button class="btn lg pink" style="font-size:28px;padding:24px 44px" onclick="go('mode')">Create New Gauntlet</button>
-      <button class="btn lg blue" style="font-size:28px;padding:24px 44px" onclick="go('continue')">Join or Resume</button>
+      <button class="btn lg pink" style="font-size:28px;padding:24px 44px" onclick="go('character',{next:'mode'})">Create New Gauntlet</button>
+      <button class="btn lg blue" style="font-size:28px;padding:24px 44px" onclick="go('character',{next:'continue'})">Join or Resume</button>
     </div>
-    <button class="btn ghost" style="font-size:22px;margin-top:10px" onclick="go('hiscores')">HiScores</button>
-    ${me?`<div class="row" style="margin-top:8px">
-      <button class="btn ghost sm" onclick="editProfile()">Edit Profile</button>
-      <button class="btn ghost sm" onclick="switchProfile()">Switch Profile</button>
-    </div>`:''}
+    <button class="btn ghost" style="font-size:22px;margin-top:10px" onclick="go('character',{next:'hiscores'})">HiScores</button>
+    ${S.me?`<button class="btn ghost sm" style="margin-top:8px" onclick="editProfile()">Edit Profile (${esc(S.me.name)})</button>`:''}
   </div>`;
 }
-/* ---- MODE CHOOSER (online lobby vs pass-and-play on one device) ---- */
+/* ---- MODE CHOOSER @sec:mode (online lobby vs pass-and-play on one device) ---- */
 function modeScreen(){
   app.innerHTML=`
   <div class="topbar"><button class="btn ghost sm" onclick="go('landing')">&larr; Back</button>
@@ -633,18 +635,18 @@ function modeScreen(){
   </div>`;
 }
 
-/* ---- CHARACTER SELECT (pick your profile) ---- */
+/* ---- CHARACTER SELECT @sec:profile-picker (pick your profile) ---- */
 function characterSelect(opt){
-  const next=(opt&&opt.next)||'landing';
+  const next=opt.next||'setup';
   const taken={}; S.profiles.forEach(p=>{if(p.sprite)taken[p.sprite]=p.name;});
   app.innerHTML=`
-  <div class="topbar">${S.me?`<button class="btn ghost sm" onclick="go('landing')">&larr; Back</button>`:'<div></div>'}
-    <div class="pixel" style="font-size:18px"><img src="rz_logo.png" style="width:28px;height:28px;border-radius:50%;vertical-align:middle;margin-right:8px">WHO'S PLAYING?</div><div></div></div>
-  ${S.profiles.length?`<div class="card" style="margin-bottom:14px;border-color:var(--gold)">
-    <div class="field" style="margin-bottom:6px"><label>Tap your profile to continue</label></div>
-    <div class="charGrid" style="grid-template-columns:repeat(auto-fill,minmax(110px,1fr))">${S.profiles.map(p=>`
-      <div class="char" data-pick="${p.id}" role="button" tabindex="0" style="border-color:${p.color||'var(--line)'}">
-        <img class="charimg" src="./${p.sprite||'rz_logo'}.png" data-nm="${esc(p.name)}" onerror="imgRetry(this)">
+  <div class="topbar"><button class="btn ghost sm" onclick="go('landing')">&larr; Back</button>
+    <div class="pixel" style="font-size:18px"><img src="rz_logo.png" style="width:28px;height:28px;border-radius:50%;vertical-align:middle;margin-right:8px">CHOOSE YOUR CHARACTER</div><div></div></div>
+  ${S.profiles.length?`<div class="card" style="margin-bottom:14px">
+    <div class="field" style="margin-bottom:6px"><label>Existing profiles</label></div>
+    <div class="charGrid">${S.profiles.map(p=>`
+      <div class="char" onclick="pickProfile('${p.id}','${next}')">
+        <img class="charimg" src="./${p.sprite||'rz_logo'}.png" onerror="this.style.display='none'">
         <div class="nm" style="color:${p.color}">${esc(p.name)}</div>
       </div>`).join('')}</div>
   </div>`:''}
@@ -661,12 +663,12 @@ function characterSelect(opt){
       <div class="charGrid" id="charGrid">
         <div style="grid-column:1/-1;font-size:11px;font-weight:700;color:var(--muted);padding:4px 0">Mice</div>
         ${CHARACTERS.slice(0,7).map(c=>`<div class="char" data-id="${c.id}" onclick="selChar('${c.id}')">
-          <img class="charimg" src="./${c.id}.png" data-nm="${c.name}" onerror="imgRetry(this)">
+          <img class="charimg" src="./${c.id}.png" onerror="this.style.background='var(--panel2)'">
           <div class="nm">${c.name}${taken[c.id]?' <span style="color:var(--gold)">('+esc(taken[c.id])+')</span>':''}</div>
         </div>`).join('')}
         <div style="grid-column:1/-1;font-size:11px;font-weight:700;color:var(--muted);padding:4px 0">Cats</div>
         ${CHARACTERS.slice(7).map(c=>`<div class="char" data-id="${c.id}" onclick="selChar('${c.id}')">
-          <img class="charimg" src="./${c.id}.png" data-nm="${c.name}" onerror="imgRetry(this)">
+          <img class="charimg" src="./${c.id}.png" onerror="this.style.background='var(--panel2)'">
           <div class="nm">${c.name}${taken[c.id]?' <span style="color:var(--gold)">('+esc(taken[c.id])+')</span>':''}</div>
         </div>`).join('')}
       </div>
@@ -689,32 +691,17 @@ function characterSelect(opt){
       </div>`;}).join('')}</div>
   </div>`;
   S._newColor=COLORS[0]; S._newChar=null;
-  /* delegated profile picking: survives re-renders, works for taps, clicks, and keyboard */
-  document.querySelectorAll('[data-pick]').forEach(el=>{
-    const h=()=>pickProfile(el.dataset.pick,next);
-    el.addEventListener('click',h);
-    el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' ')h();});
-  });
 }
 function selColor(c){S._newColor=c;document.querySelectorAll('.colorDot').forEach(d=>d.style.border='3px solid '+(d.dataset.c===c?'#fff':'transparent'));}
 function selChar(id){S._newChar=id;document.querySelectorAll('#charGrid .char').forEach(d=>d.classList.toggle('sel',d.dataset.id===id));}
-async function pickProfile(id,next){
-  const p=profById(id);
-  if(!p){ toast('Profile not found, refreshing'); await loadCore(); return go('character',{next}); }
-  S.me=p; localStorage.setItem('rzgg_me',id);
-  applyCursorCSS(p.cursor||null); applyThemeCSS(p.theme||null);
-  /* never let a slow/failed drops query block navigation */
-  try{ await Promise.race([loadMyDrops(), new Promise(r=>setTimeout(r,2500))]); }catch(e){ S.myDrops=S.myDrops||[]; }
-  go(next||'landing');
-}
+async function pickProfile(id,next){ S.me=profById(id); localStorage.setItem('rzgg_me',id); await loadMyDrops(); go(next); }
 async function createProfile(next){
   const name=$('#newName').value.trim();
   if(!name) return toast('Enter a name');
   const {data,error}=await sb.from('profiles').insert({name,color:S._newColor,sprite:S._newChar}).select().single();
   if(error){ return toast(error.message.includes('duplicate')?'That name is taken':'Error: '+error.message); }
-  S.profiles.push(data); S.me=data; localStorage.setItem('rzgg_me',data.id);
-  try{ await Promise.race([loadMyDrops(), new Promise(r=>setTimeout(r,2500))]); }catch(e){ S.myDrops=[]; }
-  go(next||'landing');
+  S.profiles.push(data); S.me=data; localStorage.setItem('rzgg_me',data.id); await loadMyDrops();
+  go(next);
 }
 function changeIcon(){
   const allOwned=S.myDrops.map(d=>d.character_id);
@@ -727,7 +714,7 @@ function changeIcon(){
       const name=CHARACTERS.find(c=>c.id===id)?.name||RARE_NAMES[id]||SHOP_CHARS.find(c=>c.id===id)?.name||id;
       const sel=S.me&&S.me.sprite===id;
       return `<div class="char${sel?' sel':''}" onclick="setIcon('${id}')">
-        <img class="charimg" src="./${id}.png" data-nm="${esc(name)}" onerror="imgRetry(this)">
+        <img class="charimg" src="./${id}.png" onerror="this.style.background='var(--panel2)'">
         <div class="nm">${esc(name)}</div></div>`;}).join('')}</div>
     <button class="btn ghost sm" style="margin-top:12px" onclick="this.closest('.overlay').remove()">Close</button>
   </div>`; document.body.appendChild(ov);
@@ -739,7 +726,7 @@ async function setIcon(id){
   document.querySelector('.overlay')?.remove(); boardScreen();
 }
 
-/* ---- SETUP ---- */
+/* ---- SETUP @sec:setup (pass-and-play config; game count picker lives here) ---- */
 const setup={players:2, drinking:false, switch:false, count:4, method:'random', title:'', slots:[], handicaps:{}, draftPicks:[], mode:'local'};
 /* pass-and-play: existing single-device flow */
 function startLocal(){ setup.mode='local'; go('setup'); }
@@ -768,7 +755,7 @@ function setupScreen(){
       <div class="seg" id="segPlayers">${[1,2,3,4].map(n=>`<button class="${n===setup.players?'on':''}" onclick="setPlayers(${n})">${n}</button>`).join('')}</div></div>
     <div id="slotArea"></div>
     <div class="field"><label>Number of games</label>
-      <div class="seg" id="segCount">${[2,3,4,5,6].map(n=>`<button class="${n===setup.count?'on':''}" onclick="setCount(${n})">${n}</button>`).join('')}</div></div>
+      <div class="seg" id="segCount">${/*GAMECOUNT_PICKER*/[2,3,4,5,6,7].map(n=>`<button class="${n===setup.count?'on':''}" onclick="setCount(${n})">${n}</button>`).join('')}</div></div>
     <div class="field"><label>Include Switch games (Mario Kart, Smash)</label>
       <div class="seg"><button id="sw0" class="${!setup.switch?'on':''}" onclick="setSwitch(false)">No</button><button id="sw1" class="${setup.switch?'on':''}" onclick="setSwitch(true)">Yes</button></div></div>
     <div class="field"><label>Game selection</label>
@@ -823,7 +810,7 @@ function beginSelection(){
   }
   draftScreen();
 }
-/* ---- DRAFT ---- */
+/* ---- DRAFT @sec:draft-local (pass-and-play, single screen) ---- */
 function draftScreen(){
   const order=[...setup.slots].sort(()=>Math.random()-.5); // RNG pick order
   setup._draftOrder=order; setup._remaining=pool().map(d=>d.id); setup._picked=[]; setup._turn=0;
@@ -847,7 +834,7 @@ function draftPick(id){
   renderDraft();
 }
 
-/* ---- CREATE GAUNTLET ---- */
+/* ---- CREATE GAUNTLET @sec:create ---- */
 async function createGauntlet(gameIds){
   const title=setup.title||`Gaming Gauntlet, ${dateLabel()}`;
   const {data,error}=await sb.from('gauntlets').insert({
@@ -859,7 +846,7 @@ async function createGauntlet(gameIds){
   openGauntlet(data.id);
 }
 
-/* ---- CONTINUE / OPEN ---- */
+/* ---- CONTINUE / OPEN @sec:continue (join list, saved gauntlets, openGauntlet) ---- */
 async function continueScreen(){
   const [{data:lobbies},{data},{data:finished}]=await Promise.all([
     sb.from('gauntlets').select('*').eq('status','lobby').order('created_at',{ascending:false}).limit(25),
@@ -921,7 +908,7 @@ async function leaveLobby(){
   S.gauntlet=null; go('landing');
 }
 
-/* ---- LOBBY (online) ---- */
+/* ---- LOBBY @sec:lobby (online; host settings, ready-up, join approval) ---- */
 function isLobbyHost(){ return S.me && S.gauntlet && (S.gauntlet.player_ids||[])[0]===S.me.id; }
 function lobbyScreen(){
   const g=S.gauntlet; if(!g) return; const lob=g.lobby||{};
@@ -936,7 +923,7 @@ function lobbyScreen(){
   const seg=(opts,cur,fn,dis)=>`<div class="seg">${opts.map(o=>`<button class="${o.v===cur?'on':''}" ${dis?'disabled style="opacity:.6;cursor:default"':`onclick="${fn}(${typeof o.v==='string'?`'${o.v}'`:o.v})"`}>${o.l}</button>`).join('')}</div>`;
   const settings = host ? `
     <div class="field"><label>Player cap</label>${seg([1,2,3,4].map(n=>({v:n,l:n})),cap,'setLobbyCap')}</div>
-    <div class="field"><label>Number of games</label>${seg([2,3,4,5,6].map(n=>({v:n,l:n})),count,'setLobbyCount')}</div>
+    <div class="field"><label>Number of games</label>${seg(/*GAMECOUNT_PICKER*/[2,3,4,5,6,7].map(n=>({v:n,l:n})),count,'setLobbyCount')}</div>
     <div class="field"><label>Include Switch games</label>${seg([{v:false,l:'No'},{v:true,l:'Yes'}],sw,'setLobbySwitch')}</div>
     <div class="field"><label>Game selection</label>${seg([{v:'random',l:'Random'},{v:'draft',l:'Draft'}],method,'setLobbyMethod')}</div>
     <div class="field"><label>Title</label><input type="text" id="lobbyTitle" value="${esc(g.title)}" maxlength="40"
@@ -1033,9 +1020,9 @@ async function startGauntletFromLobby(){
     await sb.rpc('lobby_merge',{g_id:g.id,patch:{phase:'draft',draft:{seq,turn:0,picks:[]}}});
   }
 }
-/* ---- ONLINE DRAFT (cross-screen, snake order, duplicates allowed) ---- */
+/* ---- ONLINE DRAFT @sec:draft-online (cross-screen, snake order, duplicates allowed) ---- */
 function lobbyDraftRender(){
-  removeChat();
+  removeChat(); _draftBusy=false;
   const g=S.gauntlet, dr=(g.lobby&&g.lobby.draft)||{seq:[],turn:0,picks:[]};
   const seq=dr.seq||[], turn=dr.turn||0, picks=dr.picks||[];
   const count=(g.lobby&&g.lobby.count)||seq.length;
@@ -1055,9 +1042,11 @@ function lobbyDraftRender(){
     <div class="muted small" style="margin-top:6px">Order: ${seq.map((pid,i)=>{const pp=profById(pid);const done=i<picks.length;const now=i===turn;return `<span style="color:${pp?pp.color:''};${now?'font-weight:800;text-decoration:underline':done?'opacity:.45':''}">${esc(pp?pp.name:'?')}</span>`;}).join(' &rarr; ')}</div>
   </div>`;
 }
+let _draftBusy=false;
 async function lobbyDraftPick(gid){
   const g=S.gauntlet, dr=(g.lobby&&g.lobby.draft)||{}; const seq=dr.seq||[],turn=dr.turn||0,picks=(dr.picks||[]).slice();
   if(seq[turn]!==(S.me&&S.me.id)) return;
+  if(_draftBusy) return; _draftBusy=true; setTimeout(()=>{_draftBusy=false;},4000); // blocks a 2nd tap before realtime confirms; snake order can give the same player back-to-back turns
   picks.push(gid); const count=(g.lobby&&g.lobby.count)||seq.length;
   if(picks.length>=count){
     await sb.from('gauntlets').update({game_ids:picks,status:'active',round_meta:{}}).eq('id',g.id);
@@ -1115,6 +1104,7 @@ async function openGauntlet(id){
   subscribeGauntlet(id);
   routeGauntlet();
 }
+/* ---- REALTIME + ROUTING @sec:realtime (subscribeGauntlet, routeGauntlet, onGauntletUpdate) ---- */
 function subscribeGauntlet(id){
   if(S.chan) sb.removeChannel(S.chan);
   S.chan=sb.channel('g-'+id)
@@ -1173,7 +1163,7 @@ function onGauntletUpdate(prev){
 function roundDoneMap(g){ const m=(g&&g.round_meta)||{}; const out={}; Object.keys(m).forEach(k=>{ if(m[k]&&m[k].done) out[k]=true; }); return out; }
 function newlyDoneRounds(prev){ const before=roundDoneMap(prev),after=roundDoneMap(S.gauntlet); return Object.keys(after).filter(ri=>!before[ri]).map(Number); }
 
-/* ---- BOARD ---- */
+/* ---- BOARD @sec:board (score entry, realtime refresh, round locking) ---- */
 function rawFor(roundIdx, pid){ const s=S.scores.find(x=>x.round_index===roundIdx&&x.profile_id===pid); return s?s.raw:{}; }
 function metaFor(roundIdx){ return (S.gauntlet.round_meta||{})[roundIdx]||{}; }
 function handicapFor(pid){ return (S.gauntlet.handicaps||{})[pid]||0; }
@@ -1325,7 +1315,7 @@ function toggleGearMenu(){
   </div>`;
 }
 function closeGear(){ const m=document.getElementById('gearMenu'); if(m)m.innerHTML=''; }
-function switchProfile(){ S.me=null; S.myDrops=[]; localStorage.removeItem('rzgg_me'); applyCursorCSS(null); applyThemeCSS(null); go('character',{next:'landing'}); }
+function switchProfile(){ S.me=null; localStorage.removeItem('rzgg_me'); go('character',{next:'continue'}); }
 async function resetTheme(){ if(!S.me)return; await sb.from('profiles').update({theme:null}).eq('id',S.me.id); S.me.theme=null; const i=S.profiles.findIndex(p=>p.id===S.me.id); if(i>=0)S.profiles[i].theme=null; applyThemeCSS(''); toast('Theme reset'); }
 async function resetCursor(){ if(!S.me)return; await sb.from('profiles').update({cursor:null}).eq('id',S.me.id); S.me.cursor=null; const i=S.profiles.findIndex(p=>p.id===S.me.id); if(i>=0)S.profiles[i].cursor=null; applyCursorCSS(''); toast('Cursor reset'); }
 async function toggleBadge(){
@@ -1340,6 +1330,7 @@ function fmtChatTime(iso){ if(!iso) return ''; const d=new Date(iso); if(isNaN(d
   return sameDay?tm:d.toLocaleDateString([],{month:'numeric',day:'numeric'})+' '+tm; }
 function fmtDate(iso){ if(!iso) return ''; const d=new Date(iso); if(isNaN(d)) return '';
   return d.toLocaleDateString([],{month:'numeric',day:'numeric',year:'2-digit'}); }
+/* ---- CHAT @sec:chat (collapsible side panel) ---- */
 function renderChat(){
   const dock=document.getElementById('chatdock');
   const wide=window.matchMedia&&window.matchMedia('(min-width:1001px)').matches;
@@ -1536,7 +1527,7 @@ function refreshBoardLive(){
   });
 }
 
-/* ---- EDIT GAUNTLET ---- */
+/* ---- EDIT GAUNTLET @sec:edit-gauntlet ---- */
 /* ---- EDIT GAUNTLET (host only) ---- */
 function editGauntlet(){
   const g=S.gauntlet;
@@ -1561,49 +1552,22 @@ function editGauntlet(){
   <button class="btn pink lg" style="margin-top:14px" onclick="boardScreen()">Done</button>`;
 }
 
-/* ---- SHOP (tabbed) ---- */
-function shopOwnedCounts(myOwned){
-  const has=id=>myOwned.includes(id);
-  return {
-    chars:[SHOP_CHARS.filter(c=>has(c.id)).length,SHOP_CHARS.length],
-    cursors:[CURSORS.filter(c=>has(c.id)).length+RARE_CURSORS.filter(c=>ownsRare(c.id)).length,CURSORS.length+RARE_CURSORS.length],
-    plates:[NAMEPLATES.filter(n=>has(n.id)).length,NAMEPLATES.length],
-    anims:[WIN_ANIMS.filter(a=>has(a.id)).length,WIN_ANIMS.length],
-    themes:[THEMES.filter(t=>has(t.id)).length,THEMES.length]
-  };
-}
-function zoomChar(id){
-  const c=SHOP_CHARS.find(x=>x.id===id); if(!c) return;
-  const owned=((S.me&&S.me.owned)||[]).includes(id);
-  const myCoins=S.me?S.me.coins||0:0;
-  const foot=owned?'<div style="color:var(--gold);font-weight:700">owned</div>'
-    :`<button class="btn gold pricebtn" ${myCoins<c.cost?'disabled':''} onclick="this.closest('.overlay').remove();buyShopChar('${c.id}','${c.name}',${c.cost})">${ICON_COIN} ${c.cost}</button>`;
-  const ov=document.createElement('div'); ov.className='overlay'; ov.onclick=e=>{if(e.target===ov)ov.remove();};
-  ov.innerHTML=`<div class="sd-card" style="border-color:var(--purple);max-width:440px;text-align:center">
-    <img src="./${id}.png" data-nm="${esc(c.name)}" onerror="imgRetry(this)" style="width:min(340px,72vw);height:min(340px,72vw);border-radius:24px;object-fit:cover;image-rendering:auto;background:var(--panel2)">
-    <div class="pixel" style="font-size:18px;margin:14px 0 10px">${esc(c.name)}</div>
-    ${foot}
-    <div><button class="btn ghost sm" style="margin-top:12px" onclick="this.closest('.overlay').remove()">Close</button></div>
-  </div>`;
-  document.body.appendChild(ov);
-}
+/* ---- SHOP @sec:shop (tabbed; buy flows, zoom, previews) ---- */
 function openShop(tab){
   if(tab) S._shopTab=tab; if(!S._shopTab) S._shopTab='powerups';
   const g=S.gauntlet; let t=S._shopTab;
   if(t==='powerups'&&!g){ t=S._shopTab='chars'; }
   const myCoins=S.me?S.me.coins||0:0; const myOwned=(S.me&&S.me.owned)||[];
-  const ct=shopOwnedCounts(myOwned);
-  const badge=k=>`<span class="tct">${ct[k][0]}/${ct[k][1]}</span>`;
   app.innerHTML=`<div class="topbar"><button class="btn ghost sm" onclick="${g?'boardScreen()':"go('landing')"}">&larr; ${g?'Board':'Home'}</button>
     <div class="pixel" style="font-size:18px"><img src="rz_logo.png" style="width:28px;height:28px;border-radius:50%;vertical-align:middle;margin-right:8px">SHOP</div>
-    <span style="color:#7fb0ff;font-weight:800;font-size:22px;display:inline-flex;align-items:center;gap:7px;background:var(--panel);border:2px solid var(--line);border-radius:999px;padding:6px 16px">${ICON_COIN} ${myCoins}</span></div>
+    <span style="color:#7fb0ff;font-weight:700;font-size:20px;display:inline-flex;align-items:center;gap:6px">${ICON_COIN} ${myCoins} gems</span></div>
   <div class="tabs">
     ${g?`<button class="tab ${t==='powerups'?'on':''}" onclick="openShop('powerups')">Power-ups</button>`:''}
-    <button class="tab ${t==='chars'?'on':''}" onclick="openShop('chars')">Characters ${badge('chars')}</button>
-    <button class="tab ${t==='cursors'?'on':''}" onclick="openShop('cursors')">Cursors ${badge('cursors')}</button>
-    <button class="tab ${t==='plates'?'on':''}" onclick="openShop('plates')">Nameplates ${badge('plates')}</button>
-    <button class="tab ${t==='anims'?'on':''}" onclick="openShop('anims')">Win animations ${badge('anims')}</button>
-    <button class="tab ${t==='themes'?'on':''}" onclick="openShop('themes')">Themes ${badge('themes')}</button>
+    <button class="tab ${t==='chars'?'on':''}" onclick="openShop('chars')">Characters</button>
+    <button class="tab ${t==='cursors'?'on':''}" onclick="openShop('cursors')">Cursors</button>
+    <button class="tab ${t==='plates'?'on':''}" onclick="openShop('plates')">Nameplates</button>
+    <button class="tab ${t==='anims'?'on':''}" onclick="openShop('anims')">Win animations</button>
+    <button class="tab ${t==='themes'?'on':''}" onclick="openShop('themes')">Themes</button>
   </div>
   <div id="shopBody">${
     t==='powerups'?shopPowerups(g,myCoins)
@@ -1620,36 +1584,27 @@ function shopPowerups(g,myCoins){
   const noScores=g?!g.game_ids.some((gid,ri)=>g.player_ids.some(p=>{
     const s=S.scores.find(x=>x.round_index===ri&&x.profile_id===p);
     return s&&Object.values(s.raw||{}).some(v=>v!==''&&v!=null&&v!==false&&v!==0);})):true;
-  const tile=(name,desc,cost,fn,enabled,note)=>`<div class="pw-tile" style="${enabled?'':'opacity:.55'}">
-    <h4>${name}</h4>
-    <div class="desc">${desc}${note&&!enabled?`<br><span style="color:var(--gold)">${note}</span>`:''}</div>
-    <button class="btn gold pricebtn" style="width:100%" ${enabled?'':'disabled'} onclick="${fn}">${ICON_COIN} ${cost}</button>
-  </div>`;
-  return `<div class="card"><h3 style="margin-bottom:4px">Power-ups</h3>
-    <div class="muted small" style="margin-bottom:12px">Mess with the current gauntlet. Spend gems, change fate.</div>
-    <div class="pw-grid">
-      ${tile('Re-roll round','Swap any round for a random game. Scores for that round are wiped.',COINS.reroll,'shopReroll()',myCoins>=COINS.reroll)}
-      ${tile('Re-play round','Add the game from any round again at the end of the gauntlet. Both plays count.',COINS.replay,'shopReplay()',myCoins>=COINS.replay)}
-      ${tile('Remove + random','Delete a round you dislike. A random game takes its place.',COINS.removeRandom,"shopRemove('random')",myCoins>=COINS.removeRandom)}
-      ${tile('Remove + choice','Delete a round and hand-pick its replacement yourself.',COINS.removeChoice,"shopRemove('choice')",myCoins>=COINS.removeChoice)}
-      ${tile('Re-roll gauntlet','Scrap the whole lineup for a fresh random set.',COINS.rerollAll,"shopRerollAll('random')",myCoins>=COINS.rerollAll&&noScores,'Only before any scores are entered')}
-      ${tile('Rebuild gauntlet','Scrap the lineup and hand-pick every game in order.',COINS.rerollAllChoice,"shopRerollAll('choice')",myCoins>=COINS.rerollAllChoice&&noScores,'Only before any scores are entered')}
-      ${tile('Give a shot','Drinking mode classic. Force an opponent to take a shot, no appeals.',COINS.shot,'spendShot()',myCoins>=COINS.shot)}
+  return `<div class="card"><h3 style="margin-bottom:12px">Power-ups</h3>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+      <button class="btn gold" ${myCoins<COINS.reroll?'disabled':''} onclick="shopReroll()">Re-roll round<br><span class="small">${COINS.reroll}</span></button>
+      <button class="btn" ${myCoins<COINS.replay?'disabled':''} onclick="shopReplay()">Re-play round<br><span class="small">${COINS.replay}</span></button>
+      <button class="btn" ${myCoins<COINS.removeRandom?'disabled':''} onclick="shopRemove('random')">Remove + random<br><span class="small">${COINS.removeRandom}</span></button>
+      <button class="btn" ${myCoins<COINS.removeChoice?'disabled':''} onclick="shopRemove('choice')">Remove + choice<br><span class="small">${COINS.removeChoice}</span></button>
+      <button class="btn" ${myCoins<COINS.rerollAll||!noScores?'disabled':''} onclick="shopRerollAll('random')">Re-roll all (random)<br><span class="small">${COINS.rerollAll}</span></button>
+      <button class="btn" ${myCoins<COINS.rerollAllChoice||!noScores?'disabled':''} onclick="shopRerollAll('choice')">Re-roll all (choice)<br><span class="small">${COINS.rerollAllChoice}</span></button>
     </div>
+    <button class="btn pink" style="width:100%;margin-top:8px" ${myCoins<COINS.shot?'disabled':''} onclick="spendShot()">Give a shot<span class="small" style="margin-left:8px">${COINS.shot}</span></button>
   </div>`;
 }
 function shopChars(myOwned,myCoins){
   return `<div class="card"><h3 style="margin-bottom:4px">Characters <span class="muted small">250 gems</span></h3>
-    <div class="muted small" style="margin-bottom:12px">Extra icons you can switch to from Change icon. Tap the art for a closer look.</div>
-    <div class="shop-grid big">${SHOP_CHARS.map(c=>{const owned=myOwned.includes(c.id);
+    <div class="muted small" style="margin-bottom:12px">Extra icons you can switch to from Change icon.</div>
+    <div class="shop-grid">${SHOP_CHARS.map(c=>{const owned=myOwned.includes(c.id);
       return `<div class="shop-tile ${owned?'active':''}">
-        <div class="swatch xl" onclick="zoomChar('${c.id}')">
-          <img src="./${c.id}.png" data-nm="${c.name}" onerror="imgRetry(this)" style="object-fit:cover;image-rendering:auto">
-          <span class="zoomhint">tap to zoom</span>
-        </div>
-        <div class="nm" style="font-size:18px">${c.name}</div>
-        ${owned?'<div class="small" style="color:var(--gold);font-weight:700">owned</div>'
-          :`<button class="btn sm gold pricebtn" style="width:100%" ${myCoins<c.cost?'disabled':''} onclick="buyShopChar('${c.id}','${c.name}',${c.cost})">${ICON_COIN} ${c.cost}</button>`}
+        <div class="swatch"><img src="./${c.id}.png" onerror="this.style.background='var(--panel2)'" style="width:74px;height:74px;border-radius:50%;image-rendering:pixelated;object-fit:cover"></div>
+        <div class="nm">${c.name}</div>
+        ${owned?'<div class="small" style="color:var(--gold)">owned</div>'
+          :`<button class="btn sm gold" ${myCoins<250?'disabled':''} onclick="buyShopChar('${c.id}','${c.name}',250)">250</button>`}
       </div>`;}).join('')}</div></div>`;
 }
 function shopCursors(myOwned,myCoins){
@@ -1657,7 +1612,7 @@ function shopCursors(myOwned,myCoins){
     const ownedShop=myOwned.includes(c.id); const ownedRare=ownsRare(c.id); const owned=ownedShop||ownedRare;
     const active=S.me&&S.me.cursor===c.id;
     return `<div class="shop-tile ${active?'active':''} ${rare&&!owned?'locked':''}">
-      <div class="swatch" style="width:100%;height:96px;border-radius:14px"><img src="data:image/svg+xml,${c.svg}" style="width:60px;height:60px"></div>
+      <div class="swatch"><img src="data:image/svg+xml,${c.svg}" style="width:38px;height:38px"></div>
       <div class="nm">${c.name}${rare?' <span class="small" style="color:var(--gold)">rare</span>':''}</div>
       ${owned?(active?'<div class="small" style="color:var(--gold)">active</div>':`<button class="btn sm" onclick="applyCursor('${c.id}')">Use</button>`)
         :rare?'<div class="small muted">win to earn</div>'
@@ -1716,14 +1671,9 @@ function shopThemes(myOwned,myCoins){
   return `<div class="card"><h3 style="margin-bottom:4px">Themes <span class="muted small">1000 gems</span></h3>
     <div class="muted small" style="margin-bottom:12px">Recolors the whole app. One distinct hue each.</div>
     <div class="shop-grid">${THEMES.map(t=>{const owned=myOwned.includes(t.id); const active=S.me&&S.me.theme===t.id;
+      const sw=[t.vars['--pink'],t.vars['--blue'],t.vars['--purple'],t.vars['--bg2']].filter(Boolean);
       return `<div class="shop-tile ${active?'active':''}">
-        <div class="theme-prev" style="background:${t.vars['--bg']||'#14102a'}">
-          <div class="tp-bar" style="background:${t.vars['--purple']||'#9d6fd9'}"></div>
-          <div class="tp-panel" style="background:${t.vars['--panel2']||t.vars['--panel']||'#241a44'}">
-            <span class="tp-btn" style="background:${t.vars['--pink']||'#f076a0'}"></span>
-            <span class="tp-btn" style="background:${t.vars['--blue']||'#6090e8'}"></span>
-          </div>
-        </div>
+        <div class="swatch" style="background:${t.vars['--bg']||'var(--bg2)'};gap:4px">${sw.map(v=>`<span style="width:16px;height:30px;border-radius:4px;background:${v}"></span>`).join('')}</div>
         <div class="nm">${t.name}</div>
         ${owned?(active?'<div class="small" style="color:var(--gold)">active</div>':`<button class="btn sm" onclick="applyTheme('${t.id}')">Use</button>`)
           :`<button class="btn sm gold" ${myCoins<1000?'disabled':''} onclick="buyTheme('${t.id}','${t.name}',1000)">1000</button>`}
@@ -1936,7 +1886,7 @@ async function freeRemove(i){ S.gauntlet.game_ids.splice(i,1);
   S.scores=S.scores.filter(s=>s.round_index!==i);
   await persistGames(); editGauntlet(); }
 
-/* ---- UNLOCK ENGINE ---- */
+/* ---- UNLOCK ENGINE @sec:unlocks (drop rolls, gem awards) ---- */
 function dropToast(d){
   const p=profById(d.profile_id); const nm=p?p.name:'Someone'; const col=p?p.color:'#fff';
   const how=(d.source&&d.source!=='gauntlet')?('winning a round of '+esc((defById(d.source)||{}).name||d.source)):'winning the gauntlet';
@@ -1975,7 +1925,7 @@ async function processUnlocks(g, roundWinnersArr, gauntletWinner){
   return newDrops;
 }
 
-/* ---- FINISH + RESULT ---- */
+/* ---- FINISH + RESULT @sec:result ---- */
 async function finishGauntlet(){
   const g=S.gauntlet;
   const hasAny=g.game_ids.some((gid,ri)=>g.player_ids.some(p=>{
@@ -2041,7 +1991,7 @@ function resultScreen(){
 }
 async function playAgain(){ Object.assign(setup,{players:S.gauntlet.num_players}); go('setup'); }
 
-/* ---- SUDDEN DEATH (cross-screen vote) ---- */
+/* ---- SUDDEN DEATH @sec:sudden-death (cross-screen vote + SD round) ---- */
 async function proposeSD(){
   const t=totals(),g=S.gauntlet;
   const ranked=[...g.player_ids].sort((a,b)=>t[b]-t[a]);
@@ -2190,7 +2140,7 @@ async function finishSD(){
     <button class="btn ghost lg" onclick="go('landing')">Quit</button></div>`;
 }
 
-/* ---- HISCORES ---- */
+/* ---- HISCORES @sec:hiscores ---- */
 async function hiscoresScreen(tab){
   if(tab) S._hsTab=tab; if(!S._hsTab) S._hsTab='overall';
   const t=S._hsTab;
@@ -2280,7 +2230,7 @@ async function hiscoresScreen(tab){
   </div>`;
 }
 
-/* ---- CELEBRATION ENGINE (fireworks + trumpets + confetti, sound-ready) ---- */
+/* ---- CELEBRATION @sec:celebration (fireworks + trumpets + confetti) ---- */
 function prefersReducedMotion(){ return window.matchMedia&&window.matchMedia('(prefers-reduced-motion:reduce)').matches; }
 /* sound hooks: intentionally silent. Wire audio here later (winner profile + round index available). */
 function playWinSound(/*winnerProfile*/_w,/*ri*/_ri){ /* TODO audio: fanfare keyed to winner.win_anim */ }
@@ -2398,7 +2348,7 @@ function burstConfetti(palette){ confettiBurst(palette&&palette.length?palette:[
 function fireConfetti(){ playGauntletSound(); confettiBurst(['#f06b9a','#5b8def','#9d6fd9','#f5c451','#7fe0a3'],160,210); if(!prefersReducedMotion()) trumpetsIn(); }
 
 /* ============ BOOT ============ */
-(async function(){ await loadCore(); await loadBadges(); if(S.me&&S.me.cursor) applyCursorCSS(S.me.cursor); if(S.me&&S.me.theme) applyThemeCSS(S.me.theme); go('landing'); })();
+(async function(){ await loadCore(); await loadBadges(); if(S.me&&S.me.cursor) applyCursorCSS(S.me.cursor); if(S.me&&S.me.theme) applyThemeCSS(S.me.theme); landing(); })();
 </script>
 </body>
 </html>
