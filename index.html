@@ -331,6 +331,18 @@ canvas#confetti{position:fixed;inset:0;pointer-events:none;z-index:90;}
    MAP @sec:map -- grep any @sec: tag below to jump to that section.
    CSS has no anchors; grep the class name (e.g. .lobby-pl, .pw-tile).
 
+   CONVENTIONS (for future sessions, human or AI):
+   - Don't read this whole file. Grep the anchor for the section you
+     need and read only that region. Startup greps: @sec:map, then
+     the task-relevant sections.
+   - Any NEW section gets an @sec: tag in its header comment AND a
+     one-line entry in this map. Keep tags lowercase-hyphenated.
+   - Multi-touchpoint changes get a shared grep token in a comment
+     at every spot (existing example: GAMECOUNT_PICKER) plus a
+     checklist at the primary spot (see @sec:scoring, @sec:characters).
+   - If a section is removed or renamed, update this map in the
+     same edit. A stale map is worse than no map.
+
    @sec:config        Supabase URL/key/client
    @sec:characters    roster, rares, GAME_RARES, drop rate  [ADD-A-CHARACTER notes]
    @sec:shop-defs     themes, shop chars, cursors, nameplates, win anims, COINS prices
