@@ -278,12 +278,21 @@ canvas#confetti{position:fixed;inset:0;pointer-events:none;z-index:90;}
   transition:transform .4s cubic-bezier(.2,.9,.3,1.5),opacity .3s;pointer-events:none;}
 .sbcard .hsbanner.in{transform:translateX(-50%) translateY(0);opacity:1;}
 .winfx{position:absolute;left:-6%;right:-6%;top:-65%;height:170%;z-index:5;pointer-events:none;}
-.medal{position:relative;display:inline-flex;width:24px;height:24px;vertical-align:middle;flex:none;}
-.medal .medal-logo{position:absolute;inset:0;filter:drop-shadow(0 1px 1px rgba(0,0,0,.55));}
-.medal .medal-fallback{position:absolute;inset:0;display:none;}
-.medal .medal-probe{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none;}
+.medal{position:relative;display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;vertical-align:middle;flex:none;border-radius:50%;background:#0d0b18;border:2.5px solid;box-sizing:border-box;}
+.medal.gold{border-color:#f5c451;box-shadow:0 0 6px #f5c45177,inset 0 0 4px #f5c45133;}
+.medal.silver{border-color:#cfd4dd;box-shadow:0 0 6px #cfd4dd66,inset 0 0 4px #cfd4dd2c;}
+.medal.bronze{border-color:#cd8b54;box-shadow:0 0 6px #cd8b5466,inset 0 0 4px #cd8b542c;}
+.medal .medal-logo{width:80%;height:80%;object-fit:contain;filter:drop-shadow(0 1px 1px rgba(0,0,0,.55));}
+.medal .medal-fallback{display:none;font-weight:900;font-size:13px;color:var(--muted);}
 .medal.nologo .medal-logo{display:none;}
 .medal.nologo .medal-fallback{display:block;}
+.medal .medal-rank{position:absolute;right:-5px;bottom:-5px;width:14px;height:14px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:9px;font-weight:900;color:#3a2700;border:1px solid #0006;}
+.medal.gold .medal-rank{background:linear-gradient(145deg,#fff3c0,#f5c451 55%,#b07d12);}
+.medal.silver .medal-rank{background:linear-gradient(145deg,#fff,#cfd4dd 55%,#7f8693);color:#2a2f38;}
+.medal.bronze .medal-rank{background:linear-gradient(145deg,#f3cda3,#cd8b54 55%,#7a4a22);color:#3a2008;}
+.medal.big{width:72px;height:72px;border-width:4px;}
+.medal.big .medal-rank{width:26px;height:26px;font-size:14px;right:-7px;bottom:-7px;}
+.medal.big .medal-fallback{font-size:28px;}
 
 /* ---- lock / round complete ---- */
 .lockbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:10px 16px;border-top:2px solid var(--line);background:var(--panel);}
@@ -320,6 +329,85 @@ canvas#confetti{position:fixed;inset:0;pointer-events:none;z-index:90;}
 .trumpet.in.l{transform:translateY(-50%) translateX(6%);}
 .trumpet.in.r{transform:translateY(-50%) translateX(-6%) scaleX(-1);}
 @media(prefers-reduced-motion:reduce){ .trumpet{transition:opacity .2s;} .spin{animation:none;} }
+
+/* ---- landing profile-first ---- */
+.landme{margin-top:18px;display:flex;flex-direction:column;align-items:center}
+.landme-card{position:relative;min-width:280px;border:2px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:0 0 22px color-mix(in srgb,var(--pc) 35%,transparent)}
+.landme-in{display:flex;align-items:center;gap:14px;padding:14px 20px}
+.landme-mid{text-align:left}
+.landme-name{font-weight:800;font-size:22px}
+.landme-gems{display:flex;align-items:center;gap:6px;color:var(--gold);font-weight:700;font-size:15px;margin-top:2px}
+.landprofs{display:flex;gap:14px;flex-wrap:wrap;justify-content:center}
+.landprof{position:relative;width:140px;border:2px solid var(--line);border-radius:14px;overflow:hidden;cursor:pointer;transition:transform .12s,border-color .12s}
+.landprof:hover{transform:translateY(-3px);border-color:var(--pink)}
+.landprof-in{display:flex;flex-direction:column;align-items:center;gap:8px;padding:16px 10px}
+.landprof .charimg{width:76px;height:76px;border-radius:50%}
+.landprof.new{border-style:dashed}
+.landplus{width:76px;height:76px;border-radius:50%;background:var(--panel2);display:flex;align-items:center;justify-content:center;font-size:34px;color:var(--muted)}
+.landme-card .np,.landprof .np{position:absolute;inset:0;opacity:.35;z-index:0}
+.landme-card .npc,.landprof .npc{position:relative;z-index:1}
+/* ---- closet ---- */
+.cl-card{max-width:640px;width:min(94vw,640px);max-height:84vh;overflow-y:auto;border-color:var(--purple)}
+.cl-head{display:flex;align-items:center;justify-content:space-between}
+.cl-sub{font-size:11px;font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:.5px;margin:12px 0 6px;text-align:left}
+.cl-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:10px}
+.cl-tile{position:relative;border:2px solid var(--line);border-radius:12px;padding:10px 6px 8px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:6px;background:var(--panel);transition:border-color .12s,transform .12s}
+.cl-tile:hover{border-color:var(--pink);transform:translateY(-2px)}
+.cl-tile.eq{border-color:var(--gold);box-shadow:0 0 12px #f5c45144}
+.cl-tile.locked{opacity:.55;cursor:pointer}
+.cl-tile.locked:hover{opacity:.8}
+.cl-art{width:56px;height:56px;display:flex;align-items:center;justify-content:center}
+.cl-art.img{border-radius:50%;object-fit:cover}
+.cl-q{width:48px;height:48px;border-radius:50%;background:var(--panel2);display:flex;align-items:center;justify-content:center;font-size:22px;color:var(--muted)}
+.cl-eq{font-size:9px;font-weight:900;color:var(--gold);letter-spacing:.6px}
+.cl-cost{font-size:10px;color:var(--gold);font-weight:700}
+.cl-dots{display:flex;gap:3px;flex-wrap:wrap;justify-content:center;align-items:center}
+.cl-dots span{width:12px;height:12px;border-radius:50%}
+/* ---- BLIND_SCORES ---- */
+.blindrow td{opacity:.85}
+.blindmask{display:inline-block;min-width:44px;padding:5px 8px;border-radius:8px;background:var(--panel2);color:var(--muted);font-weight:800;letter-spacing:2px;text-align:center}
+.gblock.reveal .sc{animation:revealPop .9s ease}
+.gblock.reveal{animation:revealGlow 1.4s ease}
+@keyframes revealPop{0%{transform:scale(.4);opacity:0}55%{transform:scale(1.3);color:var(--gold)}100%{transform:scale(1)}}
+@keyframes revealGlow{0%{box-shadow:0 0 0 transparent}30%{box-shadow:0 0 26px #f5c45188}100%{box-shadow:0 0 0 transparent}}
+/* ---- WAGER ---- */
+.wagerchip{font-size:11px;font-weight:800;color:var(--gold);border:1.5px solid var(--gold);border-radius:999px;padding:3px 9px;background:#f5c45114}
+.wagerbtn{color:var(--gold);border-color:var(--gold)}
+/* ---- hiscores podium + stat cards ---- */
+.podium{display:flex;align-items:flex-end;justify-content:center;gap:18px;margin:8px 0 20px}
+.pod{display:flex;flex-direction:column;align-items:center;gap:4px}
+.pod-av{border:3px solid;border-radius:50%;padding:3px}
+.pod-name{font-weight:800;font-size:16px}
+.pod-wins{font-size:26px;color:var(--gold)}
+.pod-lbl{font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:.5px}
+.pod-base{width:110px;border-radius:10px 10px 0 0;display:flex;align-items:flex-start;justify-content:center;font-weight:900;font-size:20px;color:#1a0f2e;padding-top:6px}
+.pod-base.r1{height:74px;background:linear-gradient(180deg,#f5c451,#b07d12)}
+.pod-base.r2{height:52px;background:linear-gradient(180deg,#cfd4dd,#7f8693)}
+.pod-base.r3{height:38px;background:linear-gradient(180deg,#cd8b54,#7a4a22)}
+.statgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-bottom:14px}
+.statcard{border:2px solid var(--line);border-radius:14px;padding:12px 14px;background:var(--panel);border-top:3px solid var(--pc)}
+.statcard-h{display:flex;align-items:center;gap:8px;margin-bottom:8px;font-size:16px}
+.statrow{display:flex;justify-content:space-between;font-size:13px;padding:3px 0;color:var(--muted)}
+.statrow b{color:var(--ink)}
+.hs-table tbody tr:nth-child(odd){background:#ffffff08}
+/* ---- trophy case ---- */
+.trophy-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:14px;margin-top:10px}
+.trophy{display:flex;flex-direction:column;align-items:center;gap:5px;border:2px solid var(--line);border-radius:14px;padding:16px 8px 12px;background:var(--panel)}
+.trophy-game{font-weight:800;font-size:13px;margin-top:6px;text-align:center}
+.trophy-ord{font-size:11px;font-weight:900;letter-spacing:.5px;text-transform:uppercase}
+.trophy-ord.g{color:#f5c451}.trophy-ord.s{color:#cfd4dd}.trophy-ord.b{color:#cd8b54}
+.trophy-score{font-size:15px;color:var(--gold)}
+/* ---- rivalry ---- */
+.riv-pick{display:flex;align-items:center;gap:12px;justify-content:center;margin-bottom:14px}
+.riv-face{display:flex;align-items:center;justify-content:center;gap:26px}
+.riv-p{display:flex;flex-direction:column;align-items:center;gap:4px}
+.riv-nm{font-weight:800;font-size:17px}
+.riv-w{font-size:24px;color:var(--gold)}
+.riv-mid{display:flex;flex-direction:column;align-items:center;gap:2px}
+.riv-bar{display:flex;height:12px;border-radius:999px;overflow:hidden;margin:14px auto 10px;max-width:420px;border:1.5px solid var(--line)}
+.riv-fill{height:100%}
+.riv-chips{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.riv-chip{font-size:11.5px;font-weight:700;border:1.5px solid var(--line);border-radius:999px;padding:4px 10px;color:var(--ink)}
 </style>
 </head>
 <body>
@@ -366,8 +454,13 @@ canvas#confetti{position:fixed;inset:0;pointer-events:none;z-index:90;}
    @sec:unlocks       drop engine, gem awards
    @sec:result        finish + result screen
    @sec:sudden-death  SD vote + round
-   @sec:hiscores      all-time stats
+   @sec:hiscores      all-time stats, tabs incl rivalry head-to-head
+   @sec:closet        unified inventory/equip overlay (chars, cursors, plates, themes, win fx)
    @sec:celebration   confetti/trumpets
+
+   Shared grep tokens: GAMECOUNT_PICKER (game count segs),
+   BLIND_SCORES (online secret scores until all locked),
+   WAGER (per-round gem stakes, escrow + settle).
    ================================================================ */
 /* ============ CONFIG @sec:config ============ */
 const SUPABASE_URL='https://yebmefxppbmlqrbiaeez.supabase.co';
@@ -601,18 +694,57 @@ async function render(screen, opt){
   if(screen==='hiscores') return hiscoresScreen();
 }
 
-/* ---- LANDING @sec:landing ---- */
+/* ---- LANDING @sec:landing (profile-first: pick who you are, then play) ---- */
 function landing(){
+  const me=S.me;
+  const others=S.profiles.filter(p=>!me||p.id!==me.id);
   app.innerHTML=`<div class="center">
     <img src="rz_logo.png" class="logo" alt="RZ">
     <div class="title" style="font-size:clamp(32px,7vw,56px)">RIFT &amp; ZINGO'S<br>GAMING GAUNTLET</div>
-    <div class="row" style="margin-top:16px">
-      <button class="btn lg pink" style="font-size:28px;padding:24px 44px" onclick="go('character',{next:'mode'})">Create New Gauntlet</button>
-      <button class="btn lg blue" style="font-size:28px;padding:24px 44px" onclick="go('character',{next:'continue'})">Join or Resume</button>
+    ${me?`
+    <div class="landme">
+      <div class="landme-card" style="--pc:${me.color}">
+        <div class="np" style="background:${nameplateCSS(me.nameplate,me.color)}"></div>
+        <div class="npc landme-in">
+          ${avatar(me,'md')}
+          <div class="landme-mid">
+            <div class="landme-name" style="color:${me.color}">${esc(me.name)}${badgeHtml(me.id)}</div>
+            <div class="landme-gems">${ICON_COIN} ${me.coins||0} gems</div>
+          </div>
+        </div>
+      </div>
+      <div class="row" style="gap:8px;margin-top:10px">
+        <button class="btn ghost sm" onclick="openCloset()">Closet</button>
+        <button class="btn ghost sm" onclick="editProfile()">Edit</button>
+        <button class="btn ghost sm" onclick="switchProfile()">Switch</button>
+      </div>
     </div>
-    <button class="btn ghost" style="font-size:22px;margin-top:10px" onclick="go('character',{next:'hiscores'})">HiScores</button>
-    ${S.me?`<button class="btn ghost sm" style="margin-top:8px" onclick="editProfile()">Edit Profile (${esc(S.me.name)})</button>`:''}
+    <div class="row" style="margin-top:18px">
+      <button class="btn lg pink" style="font-size:28px;padding:24px 44px" onclick="go('mode')">Create New Gauntlet</button>
+      <button class="btn lg blue" style="font-size:28px;padding:24px 44px" onclick="go('continue')">Join or Resume</button>
+    </div>
+    <button class="btn ghost" style="font-size:22px;margin-top:10px" onclick="go('hiscores')">HiScores</button>`
+    :`
+    <div class="pixel muted" style="font-size:13px;margin:18px 0 10px">WHO'S PLAYING?</div>
+    <div class="landprofs">
+      ${others.map(p=>`<div class="landprof" onclick="pickProfileHome('${p.id}')">
+        <div class="np" style="background:${nameplateCSS(p.nameplate,p.color)}"></div>
+        <div class="npc landprof-in">
+          <img class="charimg" src="./${p.sprite||'rz_logo'}.png" onerror="this.style.display='none'">
+          <div class="nm" style="color:${p.color}">${esc(p.name)}</div>
+        </div>
+      </div>`).join('')}
+      <div class="landprof new" onclick="go('character',{next:'landing'})">
+        <div class="landprof-in npc"><div class="landplus">+</div><div class="nm muted">New profile</div></div>
+      </div>
+    </div>`}
   </div>`;
+}
+async function pickProfileHome(id){
+  S.me=profById(id); localStorage.setItem('rzgg_me',id);
+  await loadMyDrops();
+  applyCursorCSS(S.me.cursor||''); applyThemeCSS(S.me.theme||'');
+  landing();
 }
 /* ---- MODE CHOOSER @sec:mode (online lobby vs pass-and-play on one device) ---- */
 function modeScreen(){
@@ -738,6 +870,98 @@ async function setIcon(id){
   document.querySelector('.overlay')?.remove(); boardScreen();
 }
 
+/* ---- CLOSET @sec:closet (unified inventory: equip characters, cursors, nameplates, themes, win fx) ---- */
+function ownsShop(id){ return !!(S.me&&(S.me.owned||[]).includes(id)); }
+function openCloset(tab){
+  if(!S.me) return toast('Pick a profile first');
+  S._clTab=tab||S._clTab||'chars';
+  document.querySelector('.overlay.closet')?.remove();
+  const t=S._clTab, me=S.me;
+  const tabs=[['chars','Characters'],['cursors','Cursors'],['plates','Nameplates'],['themes','Themes'],['anims','Win FX'],['trophies','Trophies']];
+  let body='';
+  const lockTile=(name,cost,shopTab)=>`<div class="cl-tile locked" onclick="document.querySelector('.overlay.closet').remove();openShop('${shopTab}')">
+    <div class="cl-art"><div class="cl-q">?</div></div><div class="nm muted">${esc(name)}</div><div class="cl-cost">${cost} gems</div></div>`;
+  if(t==='chars'){
+    const rareOwned=S.myDrops.map(d=>d.character_id).filter(id=>RARE_NAMES[id]);
+    body=`<div class="cl-sub">Free roster</div><div class="cl-grid">
+      ${CHARACTERS.map(c=>clCharTile(c.id,c.name,me.sprite===c.id)).join('')}</div>
+    <div class="cl-sub">Shop characters</div><div class="cl-grid">
+      ${SHOP_CHARS.map(c=>ownsShop(c.id)?clCharTile(c.id,c.name,me.sprite===c.id):lockTile(c.name,c.cost,'chars')).join('')}</div>
+    <div class="cl-sub">Rare drops</div><div class="cl-grid">
+      ${ALL_RARES.map(id=>rareOwned.includes(id)?clCharTile(id,RARE_NAMES[id],me.sprite===id,true)
+        :`<div class="cl-tile locked"><div class="cl-art"><div class="cl-q">?</div></div><div class="nm muted">???</div><div class="cl-cost">1 in 200</div></div>`).join('')}</div>`;
+  }
+  if(t==='cursors'){
+    const rareCur=S.myDrops.map(d=>d.character_id).filter(id=>ALL_RARE_CURSOR_IDS.includes(id));
+    body=`<div class="cl-grid">
+      <div class="cl-tile ${!me.cursor?'eq':''}" onclick="closetEquip('cursor',null)"><div class="cl-art" style="font-size:24px">&#8598;</div><div class="nm">Default</div>${!me.cursor?'<div class="cl-eq">EQUIPPED</div>':''}</div>
+      ${CURSORS.map(c=>ownsShop(c.id)?clSvgTile(c,'cursor',me.cursor===c.id):lockTile(c.name,c.cost,'cursors')).join('')}
+      ${RARE_CURSORS.map(c=>rareCur.includes(c.id)?clSvgTile(c,'cursor',me.cursor===c.id)
+        :`<div class="cl-tile locked"><div class="cl-art"><div class="cl-q">?</div></div><div class="nm muted">???</div><div class="cl-cost">rare drop</div></div>`).join('')}</div>`;
+  }
+  if(t==='plates'){
+    body=`<div class="cl-grid">
+      <div class="cl-tile ${!me.nameplate?'eq':''}" onclick="closetEquip('nameplate',null)"><div class="cl-art" style="background:${me.color};border-radius:8px"></div><div class="nm">Default</div>${!me.nameplate?'<div class="cl-eq">EQUIPPED</div>':''}</div>
+      ${NAMEPLATES.map(n=>ownsShop(n.id)
+        ?`<div class="cl-tile ${me.nameplate===n.id?'eq':''}" onclick="closetEquip('nameplate','${n.id}')"><div class="cl-art" style="background:${n.css(me.color)};border-radius:8px"></div><div class="nm">${esc(n.name)}</div>${me.nameplate===n.id?'<div class="cl-eq">EQUIPPED</div>':''}</div>`
+        :lockTile(n.name,n.cost,'plates')).join('')}</div>`;
+  }
+  if(t==='themes'){
+    body=`<div class="cl-grid">
+      <div class="cl-tile ${!me.theme?'eq':''}" onclick="closetEquip('theme',null)"><div class="cl-art" style="background:linear-gradient(135deg,#160e2b,#2a1a4a);border-radius:8px"></div><div class="nm">Default</div>${!me.theme?'<div class="cl-eq">EQUIPPED</div>':''}</div>
+      ${THEMES.map(th=>ownsShop(th.id)
+        ?`<div class="cl-tile ${me.theme===th.id?'eq':''}" onclick="closetEquip('theme','${th.id}')"><div class="cl-art" style="background:linear-gradient(135deg,${th.vars['--bg2']},${th.vars['--panel2']} 55%,${th.vars['--pink']});border-radius:8px"></div><div class="nm">${esc(th.name)}</div>${me.theme===th.id?'<div class="cl-eq">EQUIPPED</div>':''}</div>`
+        :lockTile(th.name,th.cost,'themes')).join('')}</div>`;
+  }
+  if(t==='anims'){
+    body=`<div class="cl-grid">
+      ${WIN_ANIMS.map(a=>{const owned=ownsShop(a.id)||a.id==='anim_multi';const eq=(me.win_anim||'anim_multi')===a.id;
+        return owned?`<div class="cl-tile ${eq?'eq':''}" onclick="closetEquip('win_anim','${a.id}')"><div class="cl-art cl-dots">${a.colors.map(c=>`<span style="background:${c}"></span>`).join('')}</div><div class="nm">${esc(a.name)}</div>${eq?'<div class="cl-eq">EQUIPPED</div>':''}</div>`
+        :lockTile(a.name,a.cost,'anims');}).join('')}</div>`;
+  }
+  if(t==='trophies'){
+    const mine=(S.badges&&S.badges[me.id])||[];
+    body=mine.length?`<div class="cl-sub">Top-3 all-time single-round scores. Hold the spot, keep the medal.</div>
+    <div class="trophy-grid">${mine.map(m=>{const d=defById(m.game);const ord=m.rank===1?'1st':m.rank===2?'2nd':'3rd';
+      return `<div class="trophy">
+        ${medalSVG(m.rank,m.game,true)}
+        <div class="trophy-game">${esc(d?d.name:m.game)}</div>
+        <div class="trophy-ord ${m.rank===1?'g':m.rank===2?'s':'b'}">${ord} place</div>
+        <div class="trophy-score pixel">${m.score}</div>
+      </div>`;}).join('')}</div>`
+    :`<div class="muted" style="padding:20px 0">No medals yet. Land a top-3 all-time score in any game and it hangs here.</div>`;
+  }
+  const ov=document.createElement('div'); ov.className='overlay closet'; ov.onclick=e=>{if(e.target===ov)ov.remove();};
+  ov.innerHTML=`<div class="sd-card cl-card">
+    <div class="cl-head"><div class="pixel" style="font-size:16px">CLOSET</div>
+      <span class="coin">${ICON_COIN} ${me.coins||0}</span></div>
+    <div class="tabs" style="margin:10px 0">${tabs.map(([id,nm])=>`<button class="tab ${t===id?'on':''}" onclick="openCloset('${id}')">${nm}</button>`).join('')}</div>
+    <div class="cl-body">${body}</div>
+    <button class="btn ghost sm" style="margin-top:12px" onclick="this.closest('.overlay').remove()">Close</button>
+  </div>`;
+  document.body.appendChild(ov);
+}
+function clCharTile(id,name,eq,gold){
+  return `<div class="cl-tile ${eq?'eq':''}" onclick="closetEquip('sprite','${id}')">
+    <img class="cl-art img" src="./${id}.png" onerror="this.style.background='var(--panel2)'">
+    <div class="nm" ${gold?'style="color:var(--gold)"':''}>${esc(name)}</div>${eq?'<div class="cl-eq">EQUIPPED</div>':''}</div>`;
+}
+function clSvgTile(c,kind,eq){
+  return `<div class="cl-tile ${eq?'eq':''}" onclick="closetEquip('cursor','${c.id}')">
+    <div class="cl-art"><img src="data:image/svg+xml,${c.svg}" style="width:34px;height:34px"></div>
+    <div class="nm">${esc(c.name)}</div>${eq?'<div class="cl-eq">EQUIPPED</div>':''}</div>`;
+}
+async function closetEquip(field,val){
+  if(!S.me) return;
+  await sb.from('profiles').update({[field]:val}).eq('id',S.me.id);
+  S.me[field]=val; const i=S.profiles.findIndex(p=>p.id===S.me.id); if(i>=0)S.profiles[i][field]=val;
+  if(field==='cursor') applyCursorCSS(val||'');
+  if(field==='theme') applyThemeCSS(val||'');
+  const tabMap={sprite:'chars',cursor:'cursors',nameplate:'plates',theme:'themes',win_anim:'anims'};
+  openCloset(tabMap[field]);
+  if(S.screen==='landing') landing(); else if(S.screen==='board') boardScreen();
+}
+
 /* ---- SETUP @sec:setup (pass-and-play config; game count picker lives here) ---- */
 const setup={players:2, drinking:false, switch:false, count:4, method:'random', title:'', slots:[], handicaps:{}, draftPicks:[], mode:'local'};
 /* pass-and-play: existing single-device flow */
@@ -798,6 +1022,23 @@ function renderSlots(){
     <div class="muted small" style="margin-top:-6px">Need a profile that isn't listed? Create it from the character screen first.</div>`;
   renderHC();
 }
+/* suggest CS2 handicaps from all-time average scaled CS2 scores (gap to the leader, rounded to 50) */
+async function suggestCS2(ids){
+  const {data}=await sb.from('scores').select('profile_id,scaled').eq('game_id','cs2').in('profile_id',ids);
+  const sum={},n={}; ids.forEach(i=>{sum[i]=0;n[i]=0;});
+  (data||[]).forEach(r=>{ if(r.scaled>0&&sum[r.profile_id]!=null){sum[r.profile_id]+=r.scaled;n[r.profile_id]++;} });
+  const avg={}; ids.forEach(i=>avg[i]=n[i]?sum[i]/n[i]:0);
+  const top=Math.max(...ids.map(i=>avg[i]));
+  const out={}; ids.forEach(i=>out[i]=Math.round((top-avg[i])/50)*50);
+  return out;
+}
+async function suggestSetupHC(){
+  const ids=setup.slots.filter(x=>x);
+  if(ids.length<2) return toast('Pick players first');
+  const out=await suggestCS2(ids);
+  if(Object.values(out).every(v=>!v)) return toast('No CS2 history to go on yet');
+  Object.assign(setup.handicaps,out); renderHC(); toast('Suggested from CS2 history');
+}
 function renderHC(){
   const hc=$('#cs2hc'); if(!hc)return;
   const named=setup.slots.filter(s=>s).map(profById).filter(Boolean);
@@ -807,7 +1048,8 @@ function renderHC(){
       <span class="small" style="width:110px;color:${p.color};font-weight:700">${esc(p.name)}</span>
       <input type="number" style="width:100px" value="${setup.handicaps[p.id]||0}" oninput="setup.handicaps['${p.id}']=+this.value" placeholder="e.g. 600">
     </div>`).join('')}
-    <div class="muted small">Added to final score after scaling. Enter 300 = +300 points.</div></div></details>`;
+    <button class="btn ghost sm" onclick="suggestSetupHC()">Suggest from history</button>
+    <div class="muted small" style="margin-top:6px">Added to final score after scaling. Enter 300 = +300 points.</div></div></details>`;
 }
 function pool(){ return S.defs.filter(d=>setup.switch||!d.is_switch); }
 function beginSelection(){
@@ -983,7 +1225,7 @@ function renderLobbyHC(){
     <div style="margin-top:8px">${named.map(p=>`<div class="row" style="justify-content:flex-start;margin-bottom:6px">
       <span class="small" style="width:110px;color:${p.color};font-weight:700">${esc(p.name)}</span>
       <input type="number" style="width:100px" value="${handi[p.id]||0}" onfocus="S._typingLobby=true" onblur="S._typingLobby=false;lobbyScreen()" oninput="setLobbyHandicap('${p.id}',+this.value)" placeholder="e.g. 600">
-    </div>`).join('')}<div class="muted small">Added to CS2 score after scaling.</div></div></details>`;
+    </div>`).join('')}${isLobbyHost()?`<button class="btn ghost sm" onclick="suggestLobbyHC()">Suggest from history</button>`:''}<div class="muted small" style="margin-top:6px">Added to CS2 score after scaling.</div></div></details>`;
 }
 async function setLobbyCap(n){ if(!isLobbyHost())return; await sb.from('gauntlets').update({num_players:n}).eq('id',S.gauntlet.id); }
 async function setLobbyCount(n){ if(!isLobbyHost())return; await sb.rpc('lobby_merge',{g_id:S.gauntlet.id,patch:{count:n,ready:{}}}); }
@@ -991,6 +1233,16 @@ async function setLobbySwitch(v){ if(!isLobbyHost())return; await sb.from('gaunt
 async function setLobbyMethod(m){ if(!isLobbyHost())return; await sb.rpc('lobby_merge',{g_id:S.gauntlet.id,patch:{method:m,ready:{}}}); }
 let lobbyTitleTimer;
 function setLobbyTitle(v){ if(!isLobbyHost())return; clearTimeout(lobbyTitleTimer); lobbyTitleTimer=setTimeout(()=>sb.from('gauntlets').update({title:v.trim()||('Gaming Gauntlet, '+dateLabel())}).eq('id',S.gauntlet.id),450); }
+async function suggestLobbyHC(){
+  if(!isLobbyHost()) return;
+  const ids=S.gauntlet.player_ids||[];
+  if(ids.length<2) return toast('Need at least 2 players');
+  const out=await suggestCS2(ids);
+  if(Object.values(out).every(v=>!v)) return toast('No CS2 history to go on yet');
+  S.gauntlet.handicaps={...(S.gauntlet.handicaps||{}),...out};
+  await sb.from('gauntlets').update({handicaps:S.gauntlet.handicaps}).eq('id',S.gauntlet.id);
+  lobbyScreen(); toast('Suggested from CS2 history');
+}
 let lobbyHCTimer={};
 function setLobbyHandicap(pid,val){ if(!isLobbyHost())return; const h={...(S.gauntlet.handicaps||{}),[pid]:val}; S.gauntlet.handicaps=h; clearTimeout(lobbyHCTimer[pid]); lobbyHCTimer[pid]=setTimeout(()=>sb.from('gauntlets').update({handicaps:h}).eq('id',S.gauntlet.id),450); }
 async function toggleReady(){ if(!S.me)return; const cur=(S.gauntlet.lobby&&S.gauntlet.lobby.ready&&S.gauntlet.lobby.ready[S.me.id])||false; await sb.rpc('lobby_set_ready',{g_id:S.gauntlet.id,p_id:S.me.id,val:!cur}); }
@@ -1168,7 +1420,9 @@ function onGauntletUpdate(prev){
   if(S.screen==='lobby'||S.screen==='draft'){ go('board'); return; }
   if(S.screen==='board'){
     const newly=newlyDoneRounds(prev);
+    const revealed=isOnlineG()?newlyAllLocked(prev):[]; /* BLIND_SCORES */
     boardScreen();
+    revealed.filter(ri=>!newly.includes(ri)).forEach(ri=>revealRound(ri));
     newly.forEach(ri=>celebrateRound(ri));
   }
 }
@@ -1179,6 +1433,15 @@ function newlyDoneRounds(prev){ const before=roundDoneMap(prev),after=roundDoneM
 function rawFor(roundIdx, pid){ const s=S.scores.find(x=>x.round_index===roundIdx&&x.profile_id===pid); return s?s.raw:{}; }
 function metaFor(roundIdx){ return (S.gauntlet.round_meta||{})[roundIdx]||{}; }
 function handicapFor(pid){ return (S.gauntlet.handicaps||{})[pid]||0; }
+/* BLIND_SCORES: online rounds keep other players' entries + scores hidden until everyone locks. */
+function isOnlineG(){ const g=S.gauntlet; return !!(g&&g.lobby&&g.lobby.mode==='online'); }
+function allLockedFor(ri){ const g=S.gauntlet; const locks=metaFor(ri).locks||{}; return g.player_ids.length>0&&g.player_ids.every(pid=>locks[pid]); }
+function blindRound(ri){ const m=metaFor(ri); return isOnlineG()&&!m.done&&!allLockedFor(ri); }
+function lockedMap(g){ const m=(g&&g.round_meta)||{}; const out={}; const ids=(g&&g.player_ids)||[];
+  Object.keys(m).forEach(k=>{ const l=(m[k]||{}).locks||{}; if(ids.length&&ids.every(p=>l[p])) out[k]=true; }); return out; }
+function newlyAllLocked(prev){ const b=lockedMap(prev),a=lockedMap(S.gauntlet); return Object.keys(a).filter(k=>!b[k]).map(Number); }
+function revealRound(ri){ const blocks=document.querySelectorAll('.rounds-grid .gblock'); const b=blocks[ri]; if(!b) return;
+  b.classList.add('reveal'); setTimeout(()=>b.classList.remove('reveal'),1600); }
 function mergeMatchRaw(gid, raw, meta){
   const mc=MATCHES[gid]; if(!mc) return raw||{};
   const merged={}; const base=raw||{}; const isFn=gid==='fn';
@@ -1201,6 +1464,17 @@ function mergeMatchRaw(gid, raw, meta){
 function scaledFor(roundIdx, gid, pid){ return scaled(gid, mergeMatchRaw(gid, rawFor(roundIdx,pid), metaFor(roundIdx)), metaFor(roundIdx), gid==='cs2'?handicapFor(pid):0); }
 function totals(){ const g=S.gauntlet; const t={}; g.player_ids.forEach(p=>t[p]=0);
   g.game_ids.forEach((gid,ri)=>{g.player_ids.forEach(p=>{t[p]+=scaledFor(ri,gid,p);});}); return t; }
+/* BLIND_SCORES: what the scoreboard shows -- blinded rounds excluded so nothing leaks */
+function totalsShown(){ const g=S.gauntlet; const t={}; g.player_ids.forEach(p=>t[p]=0);
+  g.game_ids.forEach((gid,ri)=>{ if(blindRound(ri)) return; g.player_ids.forEach(p=>{t[p]+=scaledFor(ri,gid,p);});}); return t; }
+function roundsWonShown(){ const g=S.gauntlet; const w={}; g.player_ids.forEach(p=>w[p]=0);
+  g.game_ids.forEach((gid,ri)=>{ if(blindRound(ri)) return;
+    let max=-1,winners=[]; let any=false;
+    g.player_ids.forEach(p=>{const sObj=S.scores.find(x=>x.round_index===ri&&x.profile_id===p);
+      if(sObj&&Object.keys(sObj.raw||{}).length)any=true;
+      const v=scaledFor(ri,gid,p); if(v>max){max=v;winners=[p];}else if(v===max)winners.push(p);});
+    if(any&&max>0) winners.forEach(p=>w[p]++);
+  }); return w; }
 function roundsWon(){ const g=S.gauntlet; const w={}; g.player_ids.forEach(p=>w[p]=0);
   g.game_ids.forEach((gid,ri)=>{
     let max=-1,winners=[]; let any=false;
@@ -1231,7 +1505,7 @@ function roundProgress(){
     <span class="count">${done}/${total}</span></div>`;
 }
 function boardScreen(){
-  const g=S.gauntlet; const t=totals(); const w=roundsWon();
+  const g=S.gauntlet; const t=totalsShown(); const w=roundsWonShown(); /* BLIND_SCORES */
   const ps=g.player_ids.map(profById).filter(Boolean);
   const maxTot=Math.max(0,...Object.values(t));
   const isHost=S.me&&g.player_ids[0]===S.me.id;
@@ -1271,23 +1545,16 @@ function ribbonHeader(isHost,coins){
   </div>`;
 }
 function gemsHtml(p,n){ return n?Array.from({length:n}).map(()=>`<span class="gem" style="background:${p.color}"></span>`).join(''):''; }
-function medalSVG(rank,gameId){
+/* medals: the logo PNG renders as-is (real colors) inside a metallic ring, rank bubble bottom-right.
+   Any transparent-background logo works; no stencil prep needed. big=true for the closet trophy case. */
+function medalSVG(rank,gameId,big){
   const metal=rank===1?'gold':rank===2?'silver':'bronze';
-  const grad={gold:'linear-gradient(145deg,#fff3c0,#f5c451 45%,#b07d12)',
-              silver:'linear-gradient(145deg,#ffffff,#cfd4dd 45%,#7f8693)',
-              bronze:'linear-gradient(145deg,#f3cda3,#cd8b54 45%,#7a4a22)'}[metal];
-  const col=rank===1?'#f5c451':rank===2?'#cfd4dd':'#cd8b54';
   const dn=(defById(gameId)||{}).name||gameId;
   const ord=rank===1?'1st':rank===2?'2nd':'3rd';
-  const num=`<svg width="24" height="24" viewBox="0 0 24 24">
-    <path d="M8 2 L11 10 L9 10 Z M16 2 L13 10 L15 10 Z" fill="${col}" opacity=".85"/>
-    <circle cx="12" cy="15" r="7" fill="${col}" stroke="#0003" stroke-width="1"/>
-    <text x="12" y="18.5" text-anchor="middle" font-size="9" font-weight="bold" fill="#3a2700" font-family="sans-serif">${rank}</text></svg>`;
-  const mask=`-webkit-mask:url(./medal_${gameId}.png) center/contain no-repeat;mask:url(./medal_${gameId}.png) center/contain no-repeat`;
-  return `<span class="medal ${metal}" title="${ord} place all-time in ${esc(dn)}">
-    <span class="medal-logo" style="background:${grad};${mask}"></span>
-    <span class="medal-fallback">${num}</span>
-    <img class="medal-probe" src="./medal_${gameId}.png" alt="" onerror="this.closest('.medal').classList.add('nologo')"></span>`;
+  return `<span class="medal ${metal}${big?' big':''}" title="${ord} place all-time in ${esc(dn)}">
+    <img class="medal-logo" src="./medal_${gameId}.png" alt="" onerror="this.closest('.medal').classList.add('nologo')">
+    <span class="medal-fallback">${esc(dn[0])}</span>
+    <span class="medal-rank">${rank}</span></span>`;
 }
 function badgeHtml(pid){
   const b=S.badges&&S.badges[pid]; if(!b||!b.length) return '';
@@ -1318,7 +1585,7 @@ function toggleGearMenu(){
   if(m.firstChild){ m.innerHTML=''; return; }
   m.innerHTML=`<div class="gearmenu">
     <button onclick="closeGear();editProfile()">Edit profile</button>
-    <button onclick="closeGear();changeIcon()">Change icon</button>
+    <button onclick="closeGear();openCloset()">Closet</button>
     <button onclick="closeGear();switchProfile()">Switch profile</button>
     <hr>
     <button onclick="closeGear();toggleBadge()">${(S.me&&S.me.show_badge===false)?'Show my medal':'Hide my medal'}</button>
@@ -1327,7 +1594,7 @@ function toggleGearMenu(){
   </div>`;
 }
 function closeGear(){ const m=document.getElementById('gearMenu'); if(m)m.innerHTML=''; }
-function switchProfile(){ S.me=null; localStorage.removeItem('rzgg_me'); go('character',{next:'continue'}); }
+function switchProfile(){ S.me=null; localStorage.removeItem('rzgg_me'); applyThemeCSS(''); applyCursorCSS(''); go('landing'); }
 async function resetTheme(){ if(!S.me)return; await sb.from('profiles').update({theme:null}).eq('id',S.me.id); S.me.theme=null; const i=S.profiles.findIndex(p=>p.id===S.me.id); if(i>=0)S.profiles[i].theme=null; applyThemeCSS(''); toast('Theme reset'); }
 async function resetCursor(){ if(!S.me)return; await sb.from('profiles').update({cursor:null}).eq('id',S.me.id); S.me.cursor=null; const i=S.profiles.findIndex(p=>p.id===S.me.id); if(i>=0)S.profiles[i].cursor=null; applyCursorCSS(''); toast('Cursor reset'); }
 async function toggleBadge(){
@@ -1393,7 +1660,7 @@ async function sendChat(){
 }
 function gameBlock(gid,ri,ps){
   const d=defById(gid); const inputs=d.inputs;
-  const winners=roundWinners(ri,gid);
+  const winners=blindRound(ri)?[]:roundWinners(ri,gid); /* BLIND_SCORES */
   const isFn=gid==='fn';
   const meta=metaFor(ri);
   const locks=meta.locks||{}; const done=!!meta.done;
@@ -1402,7 +1669,9 @@ function gameBlock(gid,ri,ps){
   const headerInputs=inputs;
   const wide=!!(MATCHES[gid]||inputs.length>3);
   const froz=pid=>done||!!locks[pid];
-  const dis=pid=>froz(pid)?'disabled':'';
+  const blind=blindRound(ri); /* BLIND_SCORES */
+  const hideP=pid=>blind&&S.me&&pid!==S.me.id;
+  const dis=pid=>(froz(pid)||hideP(pid))?'disabled':'';
   const cur=currentRoundIndex();
   const isCurrent=!done&&ri===cur;
   const stateCls=done?' done':(isCurrent?' current':' future');
@@ -1417,13 +1686,14 @@ function gameBlock(gid,ri,ps){
       <th class="pl">Player</th>${mc>1?'<th></th>':''}${headerInputs.map(f=>`<th>${esc(f.label)}</th>`).join('')}${isCS2?'<th>Bonus</th>':''}<th>Score</th><th>Win</th></tr></thead>
     <tbody>${ps.map(p=>{const raw=rawFor(ri,p.id); const sc=scaledFor(ri,gid,p.id); const won=winners.includes(p.id);
       const hc=isCS2?handicapFor(p.id):0; const dz=dis(p.id);
+      const hid=hideP(p.id); /* BLIND_SCORES: mask everything for other players */
       if(mc===1){
-        return `<tr><td class="pl" style="color:${p.color}"><div style="display:flex;align-items:center;gap:6px">${avatar(p,"sm")} ${esc(p.name)}</div></td>
+        return `<tr class="${hid?'blindrow':''}"><td class="pl" style="color:${p.color}"><div style="display:flex;align-items:center;gap:6px">${avatar(p,"sm")} ${esc(p.name)}</div></td>
         ${headerInputs.map(f=>f.type==='bool'
-          ? `<td><input type="checkbox" ${raw[f.key]?'checked':''} ${dz} onchange="setRaw(${ri},'${p.id}','${f.key}',this.checked)"></td>`
-          : `<td><input type="number" inputmode="decimal" ${dz} value="${raw[f.key]!=null?raw[f.key]:''}" oninput="setRaw(${ri},'${p.id}','${f.key}',this.value)"></td>`).join('')}
+          ? `<td>${hid?'<span class="blindmask">?</span>':`<input type="checkbox" ${raw[f.key]?'checked':''} ${dz} onchange="setRaw(${ri},'${p.id}','${f.key}',this.checked)">`}</td>`
+          : `<td>${hid?'<span class="blindmask">???</span>':`<input type="number" inputmode="decimal" ${dz} value="${raw[f.key]!=null?raw[f.key]:''}" oninput="setRaw(${ri},'${p.id}','${f.key}',this.value)">`}</td>`).join('')}
         ${isCS2?`<td class="muted" style="font-weight:700">+${hc}</td>`:''}
-        <td class="sc" style="color:${p.color}">${sc}</td>
+        <td class="sc" style="color:${p.color}">${hid?'?':sc}</td>
         <td class="wincell">${won?`<span class="winchip" style="background:${p.color};color:#1a0f2e">WIN</span>`:''}</td></tr>`;
       }
       let rows='';
@@ -1431,14 +1701,15 @@ function gameBlock(gid,ri,ps){
         const isFirst=m===1;
         const matchMode=isFn?(meta['mode_'+m]||'OG'):'';
         const isReload=matchMode==='Reload';
-        rows+=`<tr>${isFirst?`<td rowspan="${mc}" class="pl" style="color:${p.color}"><div style="display:flex;align-items:center;gap:6px">${avatar(p,"sm")} ${esc(p.name)}</div></td>`:''}
+        rows+=`<tr class="${hid?'blindrow':''}">${isFirst?`<td rowspan="${mc}" class="pl" style="color:${p.color}"><div style="display:flex;align-items:center;gap:6px">${avatar(p,"sm")} ${esc(p.name)}</div></td>`:''}
           <td style="white-space:nowrap">${isFn?`<div class="seg" style="font-size:11px"><button class="${!isReload?'on':''}" ${dz} onclick="setMatchMode(${ri},${m},'OG')" style="padding:3px 5px">OG</button><button class="${isReload?'on':''}" ${dz} onclick="setMatchMode(${ri},${m},'Reload')" style="padding:3px 5px">RL</button></div>`:`<span class="muted small">Gm${m}</span>`}</td>
           ${headerInputs.map(f=>{const key=f.key+'_'+m;
             const hidden=isFn&&isReload&&(f.key==='rev'||f.key==='reb');
+            if(hid) return hidden?'<td></td>':'<td><span class="blindmask">???</span></td>'; /* BLIND_SCORES */
             return hidden?'<td></td>':f.type==='bool'
               ? `<td><input type="checkbox" ${raw[key]?'checked':''} ${dz} onchange="setRaw(${ri},'${p.id}','${key}',this.checked)"></td>`
               : `<td><input type="number" inputmode="decimal" ${dz} value="${raw[key]!=null?raw[key]:''}" oninput="setRaw(${ri},'${p.id}','${key}',this.value)"></td>`;}).join('')}
-          ${isFirst?`<td rowspan="${mc}" class="sc" style="color:${p.color};vertical-align:middle">${sc}</td>
+          ${isFirst?`<td rowspan="${mc}" class="sc" style="color:${p.color};vertical-align:middle">${hid?'?':sc}</td>
           <td rowspan="${mc}" class="wincell" style="vertical-align:middle">${won?`<span class="winchip" style="background:${p.color};color:#1a0f2e">WIN</span>`:''}</td>`:''}</tr>`;
       }
       return rows;
@@ -1459,17 +1730,23 @@ function lockBar(ri,gid){
     const label=win.length?(win.length>1?win.map(p=>p.name).join(' & ')+' tie':win[0].name+' wins'):'no scores';
     right=`<span class="donebadge">ROUND COMPLETE · ${esc(label)}</span>${isHost?`<button class="btn ghost sm" onclick="reopenRound(${ri})">Reopen</button>`:''}`;
   } else {
+    if(mineIn&&!(meta.wagers&&meta.wagers[S.me.id])) right+=`<button class="btn ghost sm wagerbtn" onclick="openWager(${ri})">Wager</button> `; /* WAGER */
     if(mineIn) right+=`<button class="btn ${locks[S.me.id]?'ghost':'blue'} sm" onclick="${locks[S.me.id]?`unlockMine(${ri})`:`lockMine(${ri})`}">${locks[S.me.id]?'Unlock my score':'Lock my score'}</button> `;
     if(isHost) right+=`<button class="btn gold sm" ${allLocked?'':'disabled'} onclick="roundComplete(${ri})">Round complete</button>`;
   }
-  return `<div class="lockbar">${pills}<span style="margin-left:auto;display:flex;gap:8px;align-items:center;flex-wrap:wrap">${right}</span></div>`;
+  /* WAGER: show stakes on this round */
+  const wag=meta.wagers||{}; const wchips=Object.entries(wag).map(([pid,amt])=>{const pr=profById(pid);
+    return `<span class="wagerchip" style="border-color:${pr?pr.color:'var(--gold)'}">${esc(pr?pr.name:'?')} staked ${amt}</span>`;}).join('');
+  return `<div class="lockbar">${pills}${wchips}<span style="margin-left:auto;display:flex;gap:8px;align-items:center;flex-wrap:wrap">${right}</span></div>`;
 }
 async function setLock(ri,pid,val){
+  const wasAll=allLockedFor(ri); /* BLIND_SCORES */
   const rm={...(S.gauntlet.round_meta||{})}; const r={...(rm[ri]||{})}; const locks={...(r.locks||{})};
   if(val) locks[pid]=true; else delete locks[pid];
   r.locks=locks; rm[ri]=r; S.gauntlet.round_meta=rm;
   await sb.from('gauntlets').update({round_meta:rm}).eq('id',S.gauntlet.id);
   boardScreen();
+  if(!wasAll&&allLockedFor(ri)&&isOnlineG()) revealRound(ri); /* BLIND_SCORES */
 }
 function lockMine(ri){ if(S.me) setLock(ri,S.me.id,true); }
 function unlockMine(ri){ if(S.me) setLock(ri,S.me.id,false); }
@@ -1477,9 +1754,62 @@ async function roundComplete(ri){
   const g=S.gauntlet; if(!(S.me&&g.player_ids[0]===S.me.id)) return;
   const rm={...(g.round_meta||{})}; const r={...(rm[ri]||{})}; const locks=r.locks||{};
   if(!g.player_ids.every(pid=>locks[pid])) return toast('Everyone needs to lock their score first');
-  r.done=true; rm[ri]=r; S.gauntlet.round_meta=rm;
+  r.done=true;
+  await settleWagers(ri,r); /* WAGER: pays before the meta write so wagersPaid persists */
+  rm[ri]=r; S.gauntlet.round_meta=rm;
   await sb.from('gauntlets').update({round_meta:rm}).eq('id',g.id);
   boardScreen(); celebrateRound(ri);
+}
+/* WAGER: escrow already deducted at stake time; winner takes pot, ties and no-score rounds refund. */
+async function settleWagers(ri,r){
+  const g=S.gauntlet; const wag=r.wagers||{}; const entries=Object.entries(wag);
+  if(!entries.length||r.wagersPaid) return;
+  const pot=entries.reduce((a,[,v])=>a+v,0);
+  const winners=roundWinners(ri,g.game_ids[ri]);
+  async function credit(pid,amt){
+    const {data:pr}=await sb.from('profiles').select('coins').eq('id',pid).single();
+    const nc=((pr&&pr.coins)||0)+amt;
+    await sb.from('profiles').update({coins:nc}).eq('id',pid);
+    const local=profById(pid); if(local)local.coins=nc; if(S.me&&S.me.id===pid)S.me.coins=nc;
+  }
+  if(winners.length===1){
+    await credit(winners[0],pot);
+    const pr=profById(winners[0]);
+    toast(esc(pr?pr.name:'Winner')+' takes the '+pot+' gem pot');
+  } else {
+    for(const [pid,amt] of entries) await credit(pid,amt);
+    toast('Round tied, wagers refunded');
+  }
+  r.wagersPaid=true;
+}
+function openWager(ri){
+  if(!S.me) return;
+  const coins=S.me.coins||0;
+  if(coins<50) return toast('Need at least 50 gems to wager');
+  const ov=document.createElement('div'); ov.className='overlay'; ov.onclick=e=>{if(e.target===ov)ov.remove();};
+  ov.innerHTML=`<div class="sd-card" style="border-color:var(--gold);max-width:360px">
+    <div class="pixel" style="font-size:15px;margin-bottom:8px">WAGER ON YOURSELF</div>
+    <div class="muted small" style="margin-bottom:12px">Stake gems on winning Round ${ri+1}. Winner takes everyone's stakes. Tie refunds. You have ${coins} gems.</div>
+    <div class="field"><input type="number" id="wagAmt" min="50" max="${coins}" step="50" value="100" style="width:140px"></div>
+    <div class="row"><button class="btn gold" onclick="placeWager(${ri})">Stake it</button>
+    <button class="btn ghost" onclick="this.closest('.overlay').remove()">Cancel</button></div>
+  </div>`;
+  document.body.appendChild(ov);
+}
+async function placeWager(ri){
+  const amt=Math.floor(+document.getElementById('wagAmt').value||0);
+  if(amt<50) return toast('Minimum 50 gems');
+  const {data:pr}=await sb.from('profiles').select('coins').eq('id',S.me.id).single();
+  const cur=(pr&&pr.coins)||0;
+  if(amt>cur) return toast('Not enough gems');
+  await sb.from('profiles').update({coins:cur-amt}).eq('id',S.me.id); /* WAGER escrow */
+  S.me.coins=cur-amt; const i=S.profiles.findIndex(p=>p.id===S.me.id); if(i>=0)S.profiles[i].coins=cur-amt;
+  const rm={...(S.gauntlet.round_meta||{})}; const r={...(rm[ri]||{})};
+  r.wagers={...(r.wagers||{}),[S.me.id]:amt}; rm[ri]=r; S.gauntlet.round_meta=rm;
+  await sb.from('gauntlets').update({round_meta:rm}).eq('id',S.gauntlet.id);
+  document.querySelector('.overlay')?.remove();
+  toast(amt+' gems staked on Round '+(ri+1));
+  boardScreen();
 }
 async function reopenRound(ri){
   const g=S.gauntlet; if(!(S.me&&g.player_ids[0]===S.me.id)) return;
@@ -1517,7 +1847,7 @@ async function setMatchMode(ri,matchNum,mode){
 }
 /* live refresh without full rerender: update scores, gems, totals */
 function refreshBoardLive(){
-  const g=S.gauntlet,t=totals(),w=roundsWon(),maxTot=Math.max(0,...Object.values(t));
+  const g=S.gauntlet,t=totalsShown(),w=roundsWonShown(),maxTot=Math.max(0,...Object.values(t)); /* BLIND_SCORES */
   g.player_ids.forEach(pid=>{
     const card=document.getElementById('sb-'+pid); if(!card)return;
     const pr=profById(pid); const lead=t[pid]===maxTot&&maxTot>0;
@@ -1532,8 +1862,11 @@ function refreshBoardLive(){
   });
   document.querySelectorAll('.rounds-grid .gblock').forEach((block,ri)=>{
     const gid=g.game_ids[ri]; if(!gid)return;
-    const winners=roundWinners(ri,gid);
-    block.querySelectorAll('.sc').forEach((sc,si)=>{ const pid=g.player_ids[si]; if(!pid)return; sc.textContent=scaledFor(ri,gid,pid); });
+    const blind=blindRound(ri); /* BLIND_SCORES: live updates never repaint hidden cells */
+    const winners=blind?[]:roundWinners(ri,gid);
+    block.querySelectorAll('.sc').forEach((sc,si)=>{ const pid=g.player_ids[si]; if(!pid)return;
+      if(blind&&S.me&&pid!==S.me.id){ sc.textContent='?'; return; }
+      sc.textContent=scaledFor(ri,gid,pid); });
     block.querySelectorAll('.wincell').forEach((wc,si)=>{ const pid=g.player_ids[si]; if(!pid)return;
       wc.innerHTML=winners.includes(pid)?`<span class="winchip" style="background:${profById(pid).color};color:#1a0f2e">WIN</span>`:''; });
   });
@@ -2189,8 +2522,10 @@ async function hiscoresScreen(tab){
   const header=`<div class="topbar"><button class="btn ghost sm" onclick="go(S.gauntlet?'board':'landing')">&larr; Back</button>
     <div class="pixel" style="font-size:18px"><img src="rz_logo.png" style="width:28px;height:28px;border-radius:50%;vertical-align:middle;margin-right:8px">HISCORES</div><div></div></div>
     <div class="tabs"><button class="tab ${t==='overall'?'on':''}" onclick="hiscoresScreen('overall')">Overall</button>
+    <button class="tab ${t==='rivalry'?'on':''}" onclick="hiscoresScreen('rivalry')">Rivalry</button>
     <button class="tab ${t==='bygame'?'on':''}" onclick="hiscoresScreen('bygame')">By game</button>
     <button class="tab ${t==='pbests'?'on':''}" onclick="hiscoresScreen('pbests')">Personal bests</button></div>`;
+  if(t==='rivalry'){ app.innerHTML=header+rivalryHtml(res||[]); return; }
   if(t==='pbests'){
     app.innerHTML=`${header}
     <div class="muted small" style="margin-bottom:12px">Each player's best single-round score in every game, and when they set it.</div>
@@ -2215,12 +2550,26 @@ async function hiscoresScreen(tab){
     </div>`).join('')}`;
     return;
   }
+  /* podium: winners get the spotlight, everything else becomes stat chips */
+  const podOrder=ranked.length>=3?[ranked[1],ranked[0],ranked[2]]:ranked.length===2?[ranked[1],ranked[0]]:ranked.slice(0,1);
+  const podRank=p=>ranked.indexOf(p)+1;
   app.innerHTML=`${header}
-  <div class="card"><h3 style="margin-bottom:12px">Gauntlet wins</h3>
-    <table class="hs-table"><thead><tr><th></th><th>Player</th><th>Wins</th><th>Played</th><th>Total pts</th><th>SD called</th><th>SD wins</th></tr></thead>
-    <tbody>${ranked.map(p=>`<tr><td>${avatar(p,'sm')}</td><td style="color:${p.color};font-weight:700">${esc(p.name)}${badgeHtml(p.id)}</td>
-      <td class="pixel">${wins[p.id]||0}</td><td>${played[p.id]||0}</td><td class="pixel" style="color:var(--gold)">${ptsTotal[p.id]||0}</td><td>${sdInit[p.id]||0}</td><td>${sdWins[p.id]||0}</td></tr>`).join('')}</tbody></table>
-  </div>
+  <div class="podium">${podOrder.map(p=>{const r=podRank(p);
+    return `<div class="pod r${r}">
+      <div class="pod-av" style="border-color:${p.color}">${avatar(p,'lg')}</div>
+      <div class="pod-name" style="color:${p.color}">${esc(p.name)}${badgeHtml(p.id)}</div>
+      <div class="pod-wins pixel">${wins[p.id]||0}</div>
+      <div class="pod-lbl">gauntlet win${(wins[p.id]||0)===1?'':'s'}</div>
+      <div class="pod-base r${r}">${r}</div>
+    </div>`;}).join('')}</div>
+  <div class="statgrid">${ranked.map(p=>{const pl=played[p.id]||0;const wr=pl?Math.round((wins[p.id]||0)/pl*100):0;
+    return `<div class="statcard" style="--pc:${p.color}">
+      <div class="statcard-h">${avatar(p,'sm')}<span style="color:${p.color};font-weight:800">${esc(p.name)}</span></div>
+      <div class="statrow"><span>Played</span><b>${pl}</b></div>
+      <div class="statrow"><span>Win rate</span><b>${wr}%</b></div>
+      <div class="statrow"><span>Total points</span><b style="color:var(--gold)">${ptsTotal[p.id]||0}</b></div>
+      <div class="statrow"><span>SD called / won</span><b>${sdInit[p.id]||0} / ${sdWins[p.id]||0}</b></div>
+    </div>`;}).join('')}</div>
   <div class="card" style="margin-top:14px"><h3 style="margin-bottom:12px">Total points by game</h3>
     <div style="overflow-x:auto"><table class="hs-table"><thead><tr><th>Game</th>${S.profiles.map(p=>`<th style="color:${p.color}">${esc(p.name)}</th>`).join('')}</tr></thead>
     <tbody>${S.defs.map(d=>`<tr><td style="text-align:left;font-weight:700">${esc(d.name)}</td>${S.profiles.map(p=>`<td class="pixel">${ptsGame[d.id][p.id]||0}</td>`).join('')}</tr>`).join('')}</tbody></table></div>
@@ -2239,6 +2588,61 @@ async function hiscoresScreen(tab){
       <div class="av sm" style="background:var(--panel2)">${dropVisual(d.character_id)}</div>
       <span><b style="color:${p?p.color:'#fff'}">${esc(p?p.name:'?')}</b> unlocked <b style="color:var(--gold)">${esc(dropName(d.character_id))}</b> on roll #${d.won_on_roll}</span>
       <span class="muted small" style="margin-left:auto">${new Date(d.created_at).toLocaleDateString()}</span></div>`;}).join(''):'<div class="muted small">No drops yet. Win games to roll.</div>'}
+  </div>`;
+}
+
+/* rivalry head-to-head: reads finished results, two most active players by default */
+function rivalryHtml(res){
+  const played={}; S.profiles.forEach(p=>played[p.id]=0);
+  res.forEach(r=>{ if(r.totals)Object.keys(r.totals).forEach(pid=>{ if(played[pid]!=null)played[pid]++; }); });
+  const active=[...S.profiles].sort((a,b)=>played[b.id]-played[a.id]);
+  if(active.length<2) return '<div class="card"><div class="muted">Need at least two profiles with history for a rivalry.</div></div>';
+  const A=S._rivA?profById(S._rivA):active[0], B=S._rivB?profById(S._rivB):active[1];
+  if(!A||!B||A.id===B.id) return '<div class="card"><div class="muted">Pick two different players.</div></div>';
+  const sel=(id,cur)=>`<select onchange="S._riv${id}=this.value;hiscoresScreen('rivalry')">${S.profiles.map(p=>`<option value="${p.id}" ${p.id===cur.id?'selected':''}>${esc(p.name)}</option>`).join('')}</select>`;
+  /* head-to-head: gauntlets where both appear in totals */
+  const h2h=res.filter(r=>r.totals&&r.totals[A.id]!=null&&r.totals[B.id]!=null);
+  let aW=0,bW=0,ties=0,blowout=null,streakP=null,streakN=0,form=[];
+  const perGame={}; S.defs.forEach(d=>perGame[d.id]={a:0,b:0});
+  h2h.forEach(r=>{
+    const w=r.winner_id===A.id?'a':r.winner_id===B.id?'b':'t';
+    if(w==='a')aW++; else if(w==='b')bW++; else ties++;
+    const margin=Math.abs((r.totals[A.id]||0)-(r.totals[B.id]||0));
+    if(w!=='t'&&(!blowout||margin>blowout.margin)) blowout={margin,winner:w==='a'?A:B,title:r.title};
+    if(r.per_game_winners)Object.entries(r.per_game_winners).forEach(([gid,pid])=>{
+      if(!perGame[gid])return; if(pid===A.id)perGame[gid].a++; else if(pid===B.id)perGame[gid].b++; });
+  });
+  /* recent form, newest first (res arrives desc) */
+  for(const r of h2h){ if(form.length>=5) break; form.push(r.winner_id===A.id?A:r.winner_id===B.id?B:null); }
+  /* current streak: consecutive wins by the most recent winner */
+  for(const r of h2h){
+    const wid=r.winner_id;
+    if(wid!==A.id&&wid!==B.id) break;
+    if(!streakP){streakP=wid===A.id?A:B;streakN=1;}
+    else if((streakP.id===A.id&&wid===A.id)||(streakP.id===B.id&&wid===B.id))streakN++;
+    else break;
+  }
+  const total=aW+bW+ties;
+  const pct=total?Math.round(aW/(aW+bW||1)*100):50;
+  return `<div class="card riv-head">
+    <div class="riv-pick">${sel('A',A)} <span class="pixel" style="font-size:14px;color:var(--gold)">VS</span> ${sel('B',B)}</div>
+    <div class="riv-face">
+      <div class="riv-p" style="--pc:${A.color}">${avatar(A,'lg')}<div class="riv-nm" style="color:${A.color}">${esc(A.name)}</div><div class="riv-w pixel">${aW}</div></div>
+      <div class="riv-mid"><div class="pixel muted" style="font-size:11px">LIFETIME</div><div class="pixel" style="font-size:22px;color:var(--gold)">${aW} - ${bW}</div>${ties?`<div class="muted small">${ties} tie${ties>1?'s':''}</div>`:''}</div>
+      <div class="riv-p" style="--pc:${B.color}">${avatar(B,'lg')}<div class="riv-nm" style="color:${B.color}">${esc(B.name)}</div><div class="riv-w pixel">${bW}</div></div>
+    </div>
+    <div class="riv-bar"><div class="riv-fill" style="width:${pct}%;background:${A.color}"></div><div class="riv-fill r" style="width:${100-pct}%;background:${B.color}"></div></div>
+    <div class="riv-chips">
+      ${streakP&&streakN>1?`<span class="riv-chip" style="border-color:${streakP.color}">${esc(streakP.name)} on a ${streakN} gauntlet streak</span>`:''}
+      ${blowout?`<span class="riv-chip" style="border-color:var(--gold)">Biggest blowout: ${esc(blowout.winner.name)} by ${blowout.margin}</span>`:''}
+      <span class="riv-chip">Recent: ${form.length?form.map(w=>w?`<b style="color:${w.color}">${esc(w.name[0])}</b>`:'<b class="muted">T</b>').join(' '):'no games yet'}</span>
+    </div>
+  </div>
+  <div class="card" style="margin-top:14px"><h3 style="margin-bottom:12px">Round wins by game (head-to-head gauntlets)</h3>
+    <table class="hs-table"><thead><tr><th style="text-align:left">Game</th><th style="color:${A.color}">${esc(A.name)}</th><th style="color:${B.color}">${esc(B.name)}</th><th>Edge</th></tr></thead>
+    <tbody>${S.defs.map(d=>{const g=perGame[d.id]||{a:0,b:0};const edge=g.a>g.b?A:g.b>g.a?B:null;
+      return `<tr><td style="text-align:left;font-weight:700">${esc(d.name)}</td><td class="pixel">${g.a}</td><td class="pixel">${g.b}</td>
+      <td>${edge?`<span style="color:${edge.color};font-weight:800">${esc(edge.name)}</span>`:'<span class="muted">even</span>'}</td></tr>`;}).join('')}</tbody></table>
   </div>`;
 }
 
