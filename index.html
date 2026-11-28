@@ -746,6 +746,22 @@ body.retro .playbtn,body.retro .findbtn{font-size:12px;letter-spacing:.06em}
 @keyframes cardIn{0%{opacity:0;transform:translateY(26px) scale(.92);filter:brightness(2.4)}60%{filter:brightness(1.5)}100%{opacity:1;transform:none;filter:none}}
 @keyframes fadeUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 
+/* game logos */
+.gicon{display:inline-flex;align-items:center;justify-content:center;flex:none;width:30px;height:30px;border-radius:50%;vertical-align:middle;
+  background:linear-gradient(160deg,color-mix(in srgb,var(--pink) 82%,white),color-mix(in srgb,var(--purple) 80%,black));
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.4),inset 0 -2px 4px rgba(0,0,0,.25),0 2px 6px rgba(0,0,0,.4),0 0 12px color-mix(in srgb,var(--pink) 35%,transparent)}
+.gicon img{width:62%;height:62%;object-fit:contain;filter:drop-shadow(0 1px 1px rgba(0,0,0,.35))}
+.gicon.md{width:40px;height:40px} .gicon.lg{width:96px;height:96px}
+.gicon.none{background:rgba(255,255,255,.08);box-shadow:none}
+.rcard .gicon{width:84px;height:84px;box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 0 30px var(--glow)}
+
+/* hover never moves or resizes anything (a card that lifts away from the cursor flickers at its edge); glow only */
+.showoff:hover,.tile:hover,.rtile:hover,.pick:hover,.cta:hover,.nav-logo:hover img,.btn:hover{transform:none}
+.lrow:hover{padding-left:6px}
+.playbtn:hover,.findbtn:not(:disabled):hover{letter-spacing:.2em}
+@media(max-width:860px){.playbtn:hover{letter-spacing:.14em}}
+body.retro .playbtn:hover,body.retro .findbtn:not(:disabled):hover{letter-spacing:.06em}
+
 </style>
 </head>
 <body>
@@ -1043,7 +1059,8 @@ function avatar(p,size,opts){
 }
 function nameHtml(p,extra){ if(!p) return '?'; const n=nameStyle(p); return `<span class="${n.cls}" style="${n.style}${extra?';'+extra:''}">${esc(p.name)}</span>`; }
 function medalImg(rank,gid,size){ const big=size==='lg'; return `<img class="medal ${size||''}" src="./img/medals/${gid}-${rank}${big?'-lg':''}.png" alt="" title="${['','1st','2nd','3rd'][rank]} place all-time in ${esc(gameName(gid))}" onerror="this.remove()">`; }
-function gameIcon(gid,size){ return `<img class="medal ${size||''}" src="./img/medals/${gid}-1.png" alt="" onerror="this.remove()">`; }
+/* game logo: white glyph on a disc in the theme's colors (the gold coins are only for 1st/2nd/3rd place medals) */
+function gameIcon(gid,size){ return `<span class="gicon ${size||''}"><img src="./img/games/${gid}.png" alt="" onerror="this.parentNode.classList.add('none');this.remove()"></span>`; }
 function bestBadge(pid){ const b=(S.badges[pid])||[]; if(!b.length) return null; const pr=profById(pid);
   if(pr&&pr.badge_pick){const pk=b.find(m=>m.game===pr.badge_pick); if(pk) return pk;}
   return [...b].sort((a,x)=>a.rank-x.rank||x.score-a.score)[0]; }
@@ -1378,7 +1395,7 @@ async function loadHomeFeeds(){
       <p class="muted">${lobby?`Lobby open · ${ps.length}/${top.num_players||4} players`:`Round ${Math.min(done+1,n)} of ${n}`}</p>
       <div class="row" style="gap:10px;margin:14px 0">${ps.map(p=>`<div class="row" style="gap:8px;flex-wrap:nowrap">${avatar(p,46)}<b>${nameHtml(p)}</b></div>`).join('<span class="cmp-vs" style="font-size:14px">VS</span>')}</div>
       ${n?`<div class="chips" style="margin-bottom:16px">${top.game_ids.map((gid,i)=>`<span class="chip ${((top.round_meta||{})[i]||{}).done?'on':''}">${esc(gameName(gid))}</span>`).join('')}</div>`:''}
-      <div class="row"><button class="btn primary lg" onclick="${lobby&&!mine?`joinLobby('${top.id}')`:`openGauntlet('${top.id}')`}">${lobby?(mine?'Re-enter lobby':'Join lobby'):'Resume'}</button></div>
+      <div class="row"><button class="btn primary lg" onclick="${lobby&&!mine?`joinLobby('${top.id}')`:`openGauntlet('${top.id}')`}">${lobby?(mine?'Re-enter lobby':'Join lobby'):'Resume'}</button><button class="btn ghost lg" onclick="go('play')">All gauntlets</button></div>
       ${live.length>1?`<div id="liveList" class="stack" style="gap:0;margin-top:20px">${live.slice(1).map(liveItem).join('')}</div>`:''}`; }
   const sl=document.getElementById('socialList'); if(sl) sl.innerHTML=socialHtml(gs||[]);
   /* mini hiscores: gauntlet wins */
@@ -1461,7 +1478,7 @@ async function playScreen(){
   const join=(lobbies||[]).filter(g=>g.lobby&&g.lobby.mode==='online'&&(g.lobby.phase||'setup')==='setup');
   const el=document.getElementById('playLists'); if(!el||!['continue','play','mode'].includes(S.screen)) return;
   el.innerHTML=`<div class="home-cols three">
-    <section><div class="sh"><h3>Open lobbies</h3></div>${join.length?join.map(liveItem).join(''):'<div class="empty">No open lobbies.</div>'}</section>
+    <section><div class="sh"><h3>Open lobbies</h3></div>${join.length?join.map(g=>`<div class="row" style="gap:8px;flex-wrap:nowrap"><div style="flex:1;min-width:0">${liveItem(g)}</div><button class="iconbtn" title="Delete" aria-label="Delete" onclick="deleteGauntlet('${g.id}')">✕</button></div>`).join(''):'<div class="empty">No open lobbies.</div>'}</section>
     <section><div class="sh"><h3>In progress</h3></div>${(active||[]).length?active.map(g=>`<div class="row" style="gap:8px;flex-wrap:nowrap"><div style="flex:1;min-width:0">${liveItem(g)}</div><button class="iconbtn" title="Delete" aria-label="Delete" onclick="deleteGauntlet('${g.id}')">✕</button></div>`).join(''):'<div class="empty">Nothing in progress.</div>'}</section>
     <section><div class="sh"><h3>Finished</h3></div>${(finished||[]).length?finished.map(g=>`<div class="live-item" onclick="openGauntlet('${g.id}')"><div style="flex:1"><div class="t">${esc(g.title)}</div><div class="s">${(g.game_ids||[]).length} games · ${fmtDate(g.created_at)}</div></div><span class="pill">View</span></div>`).join(''):'<div class="empty">None yet.</div>'}</section>
   </div>`;
@@ -1536,9 +1553,14 @@ function draftSequence(players,count){ const n=players.length,seq=[]; if(n<=2){f
   let i=0,d=1; while(seq.length<count){seq.push(players[i]);i+=d;if(i===n){i=n-1;d=-1;}else if(i<0){i=0;d=1;}} return seq; }
 
 function deleteGauntlet(id){
-  confirmBox('Delete gauntlet','This removes the gauntlet, its scores, and its chat. Gems already earned stay earned.','Delete',async()=>{
+  confirmBox('Delete gauntlet','This removes the gauntlet, its scores, and its chat for everyone. Gems already earned stay earned.','Delete',async()=>{
+    await flushSaves();
     await sb.from('chat').delete().eq('gauntlet_id',id); await sb.from('scores').delete().eq('gauntlet_id',id);
-    const {error}=await sb.from('gauntlets').delete().eq('id',id); if(error) toast('Couldn\'t delete: '+esc(error.message),'err'); else toast('Deleted'); playScreen(); });
+    const {error}=await sb.from('gauntlets').delete().eq('id',id);
+    if(error){ toast('Couldn\'t delete: '+esc(error.message),'err'); return; }
+    toast('Deleted');
+    if(S.gauntlet&&S.gauntlet.id===id){ if(S.chan){ sb.removeChannel(S.chan); S.chan=null; } S.gauntlet=null; S._edit=null; S._lobbyLoaded=false; }
+    go('play'); });
 }
 
 /* =====================================================================
@@ -1548,7 +1570,7 @@ function deleteGauntlet(id){
    ===================================================================== */
 const HOME_SLICE={id:'home',name:'Food at Home',home:true};
 function sliceId(){return 's'+Math.random().toString(36).slice(2,9);}
-async function loadPlaces(){ const {data}=await sb.from('food_places').select('*').order('times_won',{ascending:false}); S.places=data||[]; }
+async function loadPlaces(){ const {data}=await sb.from('food_places').select('*').order('times_won',{ascending:false}); S.places=data||[]; S._placesLoaded=true; }
 async function rememberPlace(name,pid){
   name=String(name||'').trim(); if(!name) return;
   if(S.places.some(p=>p.name.toLowerCase()===name.toLowerCase())) return;
@@ -1565,7 +1587,8 @@ function activeSlices(food){ return (food.slices||[]).filter(s=>!s.out); }
 
 function foodSetupHtml(ctx){
   const f=foodOf(ctx), host=ctx==='local'||isHost(), n=foodCount(ctx);
-  if(!S.places.length&&!S._placesLoading){ S._placesLoading=true; loadPlaces().then(()=>{ S._placesLoading=false; if(ctx==='local') setupScreen(); else if(S.screen==='lobby') lobbyScreen(); }); }
+  /* load saved places once. (Bug fix: with no saved places yet this used to reload and redraw the lobby forever, which ate clicks.) */
+  if(!S._placesLoaded&&!S._placesLoading){ S._placesLoading=true; loadPlaces().then(()=>{ S._placesLoading=false; if(ctx==='local') setupScreen(); else if(S.screen==='lobby') lobbyScreen(); }); }
   const head=`<div class="panel-h"><h3>Food wheel</h3></div>
     <label class="switch" style="margin-bottom:12px"><input type="checkbox" ${f.enabled?'checked':''} ${host?'':'disabled'} onchange="foodToggle('${ctx}',this.checked)"><span class="track"></span><span class="small">Spin for dinner after each round</span></label>`;
   if(!f.enabled) return head+`<div class="note">Turn it on and the wheel gets one slice per round, plus <b>Food at Home</b>. The round winner spins, and whatever it lands on is out. The last one left is dinner.</div>`;
@@ -1865,7 +1888,7 @@ function lobbyDraftRender(){
   const g=S.gauntlet, lob=g.lobby||{}, dr=lob.draft||{seq:[],turn:0,picks:[]}, seq=dr.seq||[], picks=dr.picks||[], foods=dr.food||[];
   const count=lob.count||seq.length, cur=profById(seq[dr.turn||0]), myTurn=S.me&&cur&&cur.id===S.me.id;
   const needGame=(lob.method||'random')==='draft', needFood=(g.food||{}).enabled&&(g.food||{}).method==='draft';
-  if(!S.places.length) loadPlaces();
+  if(!S._placesLoaded) loadPlaces();
   app().innerHTML=`<div class="page-title"><h1>Draft</h1><span class="sub">Pick ${picks.length+1} of ${count}</span></div>
     ${myTurn?draftPickerHtml(cur,needGame,needFood,g.include_switch,'onlineDraftPick')
       :`<div class="panel" style="text-align:center;padding:40px"><div class="row center" style="margin-bottom:14px">${cur?avatar(cur,72):''}</div><div style="font-size:20px">Waiting for <b>${cur?nameHtml(cur):'someone'}</b> to pick…</div></div>`}
@@ -1937,7 +1960,7 @@ function boardScreen(){
   const canFinish=!isOnlineG()||g.game_ids.every((_,i)=>metaFor(i).done), sdOn=sdActive(g);
   document.querySelector('.overlay.sd')?.remove();
   app().innerHTML=`<div class="page-title"><h1>${esc(g.title)}</h1>${sdOn?'<span class="pill red">Sudden death</span>':`<span class="sub">${done} of ${total} rounds done</span>`}<span class="spacer"></span>
-      ${sdOn?(sdAllDone()?`<button class="btn sm danger" onclick="finishSD()">Finish sudden death</button>`:''):`<button class="btn sm ghost" onclick="openPowerups()">Power-ups</button>${host?`<button class="btn sm" onclick="editScreen()">Edit gauntlet</button>`:''}
+      ${sdOn?(sdAllDone()?`<button class="btn sm danger" onclick="finishSD()">Finish sudden death</button>`:''):`<button class="btn sm ghost" onclick="openPowerups()">Power-ups</button>${host||inGauntlet()?`<button class="btn sm" onclick="editScreen()">Edit gauntlet</button>`:''}
       ${host?`<button class="btn sm primary" id="finBtn" ${canFinish?'':'disabled title="Unlocks when every round is complete"'} onclick="finishGauntlet()">Finish gauntlet</button>`:''}`}</div>
     <div class="score-strip">${ps.map(p=>scoreCard(p,t,w,maxTot)).join('')}</div>
     ${sdOn?`<div id="sdBanner">${sdBannerHtml()}</div>`:''}
@@ -2118,7 +2141,7 @@ function renderEdit(){
         ${changed&&has?'<div class="warn">Changing the game clears the scores entered for this round.</div>':''}</div>`; }).join('')}</div>
     <div class="row" style="margin-top:12px;gap:8px;flex-wrap:nowrap"><select id="edAdd"><option value="">Add a round…</option>${S.defs.map(d=>`<option value="${d.id}">${esc(d.name)}</option>`).join('')}</select><button class="btn sm" onclick="const v=$('#edAdd').value;if(v){S._edit.rounds.push({gid:v,from:null,key:'n'+Date.now()});renderEdit();}">Add</button></div>
     ${(()=>{ const removed=g.game_ids.map((_,i)=>i).filter(i=>!E.rounds.some(r=>r.from===i)&&S.scores.some(s=>s.round_index===i&&Object.keys(s.raw||{}).length)); return removed.length?`<div class="note" style="color:var(--red);margin-top:12px">Removing ${removed.map(i=>'Round '+(i+1)).join(', ')} deletes the scores entered there.</div>`:''; })()}
-    <div class="row end" style="margin-top:18px"><button class="btn ghost" onclick="cancelEdit()">Cancel</button><button class="btn primary" onclick="saveEdit(this)">Save changes</button></div>
+    <div class="row" style="margin-top:18px"><button class="btn danger sm" onclick="deleteGauntlet('${g.id}')">Delete gauntlet</button><span class="spacer"></span><button class="btn ghost" onclick="cancelEdit()">Cancel</button><button class="btn primary" onclick="saveEdit(this)">Save changes</button></div>
   </div>`;
 }
 let _edFrom=null;
