@@ -762,6 +762,13 @@ body.retro .playbtn,body.retro .findbtn{font-size:12px;letter-spacing:.06em}
 @media(max-width:860px){.playbtn:hover{letter-spacing:.14em}}
 body.retro .playbtn:hover,body.retro .findbtn:not(:disabled):hover{letter-spacing:.06em}
 
+/* food wheel perk: half / double a slice */
+.slice-item.big .nm::after{content:' (double size)';color:var(--muted);font-size:12px}
+.perk{margin-bottom:14px;padding:12px 0 4px;border-top:1px solid rgba(255,255,255,.10);border-bottom:1px solid rgba(255,255,255,.10)}
+.perk-row{display:flex;align-items:center;gap:8px;padding:5px 0}
+.perk-row .dot{width:10px;height:10px;border-radius:50%;flex:none}
+.perk-row .nm{flex:1;min-width:0;font-weight:600}
+
 </style>
 </head>
 <body>
@@ -1566,7 +1573,8 @@ function deleteGauntlet(id){
 /* =====================================================================
    FOOD WHEEL — saved places, lobby setup, draft picks, live spins
    Rounds + 1 slices; the +1 is always Food at Home. After each round the
-   winner spins (and may shrink Food at Home or one of their own picks).
+   winner spins, and first may make any one slice half size (protect it) or
+   double size (target it), because the wheel knocks out what it lands on.
    ===================================================================== */
 const HOME_SLICE={id:'home',name:'Food at Home',home:true};
 function sliceId(){return 's'+Math.random().toString(36).slice(2,9);}
@@ -1584,6 +1592,9 @@ async function saveFood(ctx,food,fn){
 }
 function sliceColor(s){ if(s.home) return '#8b8aa3'; const p=profById(s.by); return p?p.color:'#9d6fd9'; }
 function activeSlices(food){ return (food.slices||[]).filter(s=>!s.out); }
+/* how big a slice is on the wheel: 1 normal, .5 half, 2 double (s.shrunk is the older half-size flag) */
+function sliceW(s){ const w=Number(s.w); return w>0?w:(s.shrunk?.5:1); }
+function sliceSizeClass(s){ const w=sliceW(s); return w<1?'shrunk':w>1?'big':''; }
 
 function foodSetupHtml(ctx){
   const f=foodOf(ctx), host=ctx==='local'||isHost(), n=foodCount(ctx);
@@ -1652,11 +1663,11 @@ function dpConfirm(needGame,needFood){
 }
 
 /* ---------- wheel drawing ---------- */
-function wheelMids(slices){ const tot=slices.reduce((t,s)=>t+(s.shrunk?.5:1),0)||1; let a0=-90; const m={}; slices.forEach(s=>{ const sw=(s.shrunk?.5:1)/tot*360; m[s.id]=a0+sw/2; a0+=sw; }); return m; }
+function wheelMids(slices){ const tot=slices.reduce((t,s)=>t+sliceW(s),0)||1; let a0=-90; const m={}; slices.forEach(s=>{ const sw=sliceW(s)/tot*360; m[s.id]=a0+sw/2; a0+=sw; }); return m; }
 function wheelSVG(slices,rot,big){
   slices=slices.map(s=>({...s}));
-  const tot=slices.reduce((t,s)=>t+(s.shrunk?.5:1),0)||1; let a0=-90; const R=100, parts=[];
-  slices.forEach(s=>{ const sw=(s.shrunk?.5:1)/tot*360, a1=a0+sw; const large=sw>180?1:0;
+  const tot=slices.reduce((t,s)=>t+sliceW(s),0)||1; let a0=-90; const R=100, parts=[];
+  slices.forEach(s=>{ const sw=sliceW(s)/tot*360, a1=a0+sw; const large=sw>180?1:0;
     const p=(a)=>[Math.cos(a*Math.PI/180)*R,Math.sin(a*Math.PI/180)*R];
     const [x0,y0]=p(a0),[x1,y1]=p(a1); const c=sliceColor(s);
     parts.push(slices.length===1?`<circle r="${R}" fill="${c}"/>`:`<path d="M0 0 L${x0.toFixed(2)} ${y0.toFixed(2)} A${R} ${R} 0 ${large} 1 ${x1.toFixed(2)} ${y1.toFixed(2)} Z" fill="${c}" stroke="#0b0716" stroke-width="1.5"/>`);
@@ -1678,24 +1689,30 @@ function spinState(ri){
 function nextSpinRound(){ const g=S.gauntlet; if(!g||!(g.food||{}).enabled) return -1; for(let i=0;i<g.game_ids.length;i++){ if(spinState(i)) return i; } return -1; }
 function openSpin(ri){
   const st=spinState(ri); if(!st) return; const f=S.gauntlet.food; const act=activeSlices(f);
-  const who=S.me?S.me.id:null; const shrinkable=act.filter(s=>!s.shrunk&&(s.home||(isOnlineG()?s.by===who:st.spinners.includes(s.by))));
   document.querySelectorAll('.overlay.spinask').forEach(o=>o.remove());
   modal(`Round ${ri+1} food spin`,`<div class="wheel-wrap" style="margin-bottom:14px"><div class="wheel-pointer"></div>${wheelSVG(act,0)}</div>
-    ${!st.shrinkUsed&&shrinkable.length?`<div class="panel tight flat" style="margin-bottom:14px"><label class="lbl">Winner's perk: shrink one slice (half as likely to land)</label>
-      <div class="chips">${shrinkable.map(s=>`<span class="chip click" onclick="shrinkSlice(${ri},'${s.id}',this)">${esc(s.name)}</span>`).join('')}</div></div>`:''}
+    ${!st.shrinkUsed?`<div class="perk"><label class="lbl">Winner's perk: resize one place (once per spin)</label>
+      <div class="tiny muted" style="margin-bottom:8px">The wheel knocks out what it lands on. <b>Half size</b> protects a place, <b>double size</b> targets it.</div>
+      ${act.map(s=>{ const w=sliceW(s); return `<div class="perk-row"><span class="dot" style="background:${sliceColor(s)}"></span><span class="nm">${esc(s.name)}${w<1?' <span class="tiny muted">(half size)</span>':w>1?' <span class="tiny muted">(double size)</span>':''}</span>
+        <button class="btn sm ghost" ${w<=.5?'disabled':''} onclick="resizeSlice(${ri},'${s.id}',.5,this)">Half</button><button class="btn sm ghost" ${w>=2?'disabled':''} onclick="resizeSlice(${ri},'${s.id}',2,this)">Double</button></div>`; }).join('')}</div>`
+      :'<div class="tiny muted" style="margin-bottom:12px;text-align:center">Perk used for this spin.</div>'}
     <div class="row end"><button class="btn ghost" onclick="closeModal(this)">Later</button><button class="btn primary lg" onclick="doSpin(${ri},this)">Spin</button></div>`,{cls:'spinask'});
 }
-async function shrinkSlice(ri,id,el){
-  closeModal(el);
-  const ok=await patchFood(f=>{ if((f.shrink||{})[ri]) return false; f.slices.forEach(s=>{ if(s.id===id) s.shrunk=true; }); f.shrink={...(f.shrink||{}),[ri]:id}; });
-  if(ok){ toast('Slice shrunk'); } openSpin(ri);
+/* mult: .5 = half size, 2 = double size. A half-size slice doubled goes back to normal, and the other way round. */
+async function resizeSlice(ri,id,mult,el){
+  closeModal(el); let name='';
+  const ok=await patchFood(f=>{ if((f.shrink||{})[ri]) return false; const s=(f.slices||[]).find(x=>x.id===id&&!x.out); if(!s) return false;
+    const w=Math.max(.5,Math.min(2,sliceW(s)*mult)); if(w===sliceW(s)) return false;
+    s.w=w; s.shrunk=w<1; name=s.name; f.shrink={...(f.shrink||{}),[ri]:id}; });
+  if(ok) toast(esc(name)+(mult<1?' is now smaller':' is now bigger')); openSpin(ri);
 }
+function shrinkSlice(ri,id,el){ return resizeSlice(ri,id,.5,el); }
 async function doSpin(ri,el){
   if(el) closeModal(el); const before=JSON.parse(JSON.stringify(S.gauntlet.food||{})); let left=[];
   const f=await patchFood(f=>{ if((f.spun||{})[ri]) return false;
-    const act=f.slices.filter(s=>!s.out); if(act.length<=1) return false; const tot=act.reduce((t,s)=>t+(s.shrunk?.5:1),0);
+    const act=f.slices.filter(s=>!s.out); if(act.length<=1) return false; const tot=act.reduce((t,s)=>t+sliceW(s),0);
     let r=Math.random()*tot, target=act[act.length-1];
-    for(const s of act){ r-=(s.shrunk?.5:1); if(r<=0){target=s;break;} }
+    for(const s of act){ r-=sliceW(s); if(r<=0){target=s;break;} }
     f.slices.forEach(s=>{ if(s.id===target.id){ s.out=true; s.outRound=ri; } });
     left=f.slices.filter(s=>!s.out); f.spun={...(f.spun||{}),[ri]:true};
     f.last={at:Date.now(),by:S.me?S.me.id:null,ri,target:target.id,order:act.map(s=>s.id)};
@@ -1732,7 +1749,7 @@ function foodPanelHtml(){
     <div class="wheel-wrap" style="max-width:220px;margin-bottom:12px"><div class="wheel-pointer"></div>${wheelSVG(act.length?act:[{name:'—',home:true}],0)}</div>
     ${st?(st.canSpin?`<button class="btn primary block" style="margin-bottom:12px" onclick="openSpin(${ri})">Spin for round ${ri+1}</button>`
       :`<div class="note" style="text-align:center;margin-bottom:12px">Waiting for ${st.spinners.map(p=>esc((profById(p)||{}).name||'?')).join(' or ')} to spin</div>`):''}
-    <div class="slice-list">${(f.slices||[]).map(s=>`<div class="slice-item ${s.out?'out':''} ${s.shrunk?'shrunk':''}"><span class="dot" style="background:${sliceColor(s)}"></span><span class="nm">${esc(s.name)}</span>${s.out?`<span class="tiny muted" style="margin-left:auto">out R${s.outRound+1}</span>`:''}</div>`).join('')}</div></div>`;
+    <div class="slice-list">${(f.slices||[]).map(s=>`<div class="slice-item ${s.out?'out':''} ${sliceSizeClass(s)}"><span class="dot" style="background:${sliceColor(s)}"></span><span class="nm">${esc(s.name)}</span>${s.out?`<span class="tiny muted" style="margin-left:auto">out R${s.outRound+1}</span>`:''}</div>`).join('')}</div></div>`;
 }
 
 /* =====================================================================
@@ -2124,6 +2141,7 @@ function revealRound(ri){ if(S.selRound!==ri) return; S._reveal=ri; selectRound(
 function editScreen(){
   const g=S.gauntlet; S.screen='edit'; renderNav();
   S._edit={title:g.title,rounds:g.game_ids.map((gid,i)=>({gid,from:i,key:'r'+i}))};
+  if((g.food||{}).enabled&&!S._placesLoaded) loadPlaces().then(()=>{ if(S.screen==='edit') renderEdit(); });
   renderEdit();
 }
 function renderEdit(){
@@ -2138,8 +2156,10 @@ function renderEdit(){
         <select onchange="S._edit.rounds[${i}].gid=this.value;renderEdit()">${S.defs.map(d=>`<option value="${d.id}" ${d.id===r.gid?'selected':''}>${esc(d.name)}</option>`).join('')}</select>
         <div class="row" style="gap:4px"><button class="iconbtn" aria-label="Move up" ${i===0?'disabled':''} onclick="edMove(${i},-1)">↑</button><button class="iconbtn" aria-label="Move down" ${i===E.rounds.length-1?'disabled':''} onclick="edMove(${i},1)">↓</button></div>
         <button class="iconbtn" aria-label="Remove" onclick="S._edit.rounds.splice(${i},1);renderEdit()">✕</button>
+        ${r.food?`<span class="chip" style="color:var(--ink)">+ wheel: ${esc(r.food)} <a href="#" onclick="event.preventDefault();delete S._edit.rounds[${i}].food;renderEdit()" style="color:var(--muted);text-decoration:none" aria-label="Don't add this place">✕</a></span>`:''}
         ${changed&&has?'<div class="warn">Changing the game clears the scores entered for this round.</div>':''}</div>`; }).join('')}</div>
-    <div class="row" style="margin-top:12px;gap:8px;flex-wrap:nowrap"><select id="edAdd"><option value="">Add a round…</option>${S.defs.map(d=>`<option value="${d.id}">${esc(d.name)}</option>`).join('')}</select><button class="btn sm" onclick="const v=$('#edAdd').value;if(v){S._edit.rounds.push({gid:v,from:null,key:'n'+Date.now()});renderEdit();}">Add</button></div>
+    <div class="row" style="margin-top:12px;gap:8px;flex-wrap:nowrap"><select id="edAdd"><option value="">Add a round…</option>${S.defs.map(d=>`<option value="${d.id}">${esc(d.name)}</option>`).join('')}</select>${(g.food||{}).enabled?`<input type="text" id="edFood" list="edPlaces" placeholder="Food place for the wheel (optional)" maxlength="40" onkeydown="if(event.key==='Enter')edAddRound()"><datalist id="edPlaces">${(S.places||[]).map(pl=>`<option value="${esc(pl.name)}">`).join('')}</datalist>`:''}<button class="btn sm" onclick="edAddRound()">Add</button></div>
+    ${(g.food||{}).enabled?'<div class="tiny muted" style="margin-top:6px">A new round can bring a new place onto the food wheel, so there is still something to spin for.</div>':''}
     ${(()=>{ const removed=g.game_ids.map((_,i)=>i).filter(i=>!E.rounds.some(r=>r.from===i)&&S.scores.some(s=>s.round_index===i&&Object.keys(s.raw||{}).length)); return removed.length?`<div class="note" style="color:var(--red);margin-top:12px">Removing ${removed.map(i=>'Round '+(i+1)).join(', ')} deletes the scores entered there.</div>`:''; })()}
     <div class="row" style="margin-top:18px"><button class="btn danger sm" onclick="deleteGauntlet('${g.id}')">Delete gauntlet</button><span class="spacer"></span><button class="btn ghost" onclick="cancelEdit()">Cancel</button><button class="btn primary" onclick="saveEdit(this)">Save changes</button></div>
   </div>`;
@@ -2148,13 +2168,27 @@ let _edFrom=null;
 function edDrag(e,i){ _edFrom=i; e.dataTransfer.effectAllowed='move'; e.currentTarget.classList.add('drag'); }
 function edOver(e,i){ e.preventDefault(); e.currentTarget.classList.add('over'); }
 function edDrop(e,i){ e.preventDefault(); if(_edFrom==null||_edFrom===i) return renderEdit(); const r=S._edit.rounds.splice(_edFrom,1)[0]; S._edit.rounds.splice(i,0,r); _edFrom=null; renderEdit(); }
+function edAddRound(){
+  const v=$('#edAdd').value; if(!v) return toast('Pick a game first');
+  const fi=$('#edFood'), food=fi?fi.value.trim():'', f=S.gauntlet.food||{};
+  if(food){ const low=food.toLowerCase();
+    if((f.slices||[]).some(x=>x.name.toLowerCase()===low)||S._edit.rounds.some(r=>r.food&&r.food.toLowerCase()===low)) return toast('That place is already on the wheel'); }
+  S._edit.rounds.push({gid:v,from:null,key:'n'+Date.now(),...(food?{food}:{})}); renderEdit();
+}
 function edMove(i,d){ const R=S._edit.rounds, j=i+d; if(j<0||j>=R.length) return; [R[i],R[j]]=[R[j],R[i]]; renderEdit(); }
 function cancelEdit(){ S._edit=null; S.screen='board'; boardScreen(); }
 async function saveEdit(btn){
   if(!S._edit.rounds.length) return toast('Keep at least one round');
   btn.disabled=true; btn.textContent='Saving…';
   const t=S._edit.title.trim(); if(t&&t!==S.gauntlet.title) await sb.from('gauntlets').update({title:t}).eq('id',S.gauntlet.id);
+  const foods=S._edit.rounds.filter(r=>r.from==null&&r.food).map(r=>r.food);
   const ok=await applyRounds(S._edit.rounds); S._edit=null;
+  if(ok&&foods.length&&(S.gauntlet.food||{}).enabled){      // new rounds bring their places onto the wheel
+    await patchFood(cur=>{ cur.slices=cur.slices||[];
+      foods.forEach(name=>{ if(!cur.slices.some(x=>x.name.toLowerCase()===name.toLowerCase())) cur.slices.push({id:sliceId(),name,by:S.me?S.me.id:null}); });
+      if(cur.slices.filter(x=>!x.out).length>1) delete cur.dinner; });
+    foods.forEach(name=>rememberPlace(name,S.me&&S.me.id));
+  }
   if(ok) toast('Gauntlet updated'); S.screen='board'; S.selRound=null; boardScreen();
 }
 /* Moves scores and round settings with their rounds. list = [{gid, from: old index or null}] */
