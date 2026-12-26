@@ -290,6 +290,50 @@ input[type=checkbox]{width:20px;height:20px;accent-color:var(--accent);cursor:po
 .blindmask{display:inline-block;min-width:44px;padding:5px 8px;border-radius:6px;background:var(--panel2);color:var(--muted);font-weight:800;letter-spacing:2px}
 .reveal .sc{animation:revealPop .9s ease}
 @keyframes revealPop{0%{transform:scale(.4);opacity:0}55%{transform:scale(1.3);color:var(--accent)}100%{transform:scale(1)}}
+.bp-pool{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;max-height:260px;overflow:auto}
+.bp-chip{font:inherit;font-size:12px;font-weight:600;padding:6px 10px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--muted);cursor:pointer}
+.bp-chip.on{color:#1a1030;background:var(--accent);border-color:var(--accent)} .bp-chip:disabled{cursor:default;opacity:.7}
+.wr-hero{display:flex;align-items:center;gap:22px;padding:18px 22px;margin-bottom:18px;border:1px solid color-mix(in srgb,var(--pc) 55%,transparent);border-radius:var(--r);background:radial-gradient(120% 140% at 0% 0%,color-mix(in srgb,var(--pc) 22%,transparent),transparent 70%)}
+.wr-cup{width:92px;height:100px;flex:none;filter:drop-shadow(0 0 18px color-mix(in srgb,var(--pc) 60%,transparent))} .wr-name{font-family:var(--display);font-weight:800;font-size:34px;line-height:1.1;margin:2px 0 4px}
+.wr-tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px} @media(max-width:760px){.wr-tiles{grid-template-columns:1fr 1fr}}
+.wr-tile{border:1px solid var(--line);border-radius:var(--r);padding:12px 14px} .wr-tile .k{font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+.wr-tile .v{font-family:var(--display);font-weight:800;font-size:22px;margin:4px 0 2px;color:var(--accent);white-space:nowrap;overflow:hidden;text-overflow:ellipsis} .wr-tile{min-height:92px} .wr-tile .s{font-size:12px;color:var(--muted)}
+.wr-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.wr-card{border:1px solid var(--line);border-top:3px solid var(--pc);border-radius:var(--r);padding:12px 14px}
+.wr-card dl{display:grid;grid-template-columns:auto 1fr;gap:5px 14px;margin:0;font-size:13px} .wr-card dt{color:var(--muted)} .wr-card dd{margin:0;text-align:right;font-weight:600}
+.bp-picktop{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px;margin:4px 0 10px}
+.bp-pick{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:6px}
+.bp-opt{display:flex;align-items:center;gap:9px;font:inherit;font-size:13px;font-weight:600;text-align:left;padding:6px 10px;border-radius:6px;border:1px solid var(--line);background:rgba(255,255,255,.02);color:var(--muted);cursor:pointer;min-height:34px}
+.bp-opt .box{flex:none;width:16px;height:16px;border-radius:4px;border:2px solid var(--muted);display:grid;place-items:center;font-size:11px;font-weight:900;line-height:1;color:#1a1030}
+.bp-opt.radio .box{border-radius:50%} .bp-opt .nm{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bp-opt:hover{border-color:var(--accent);color:var(--ink)}
+.bp-opt.on{background:color-mix(in srgb,var(--accent) 22%,transparent);border-color:var(--accent);color:#fff;box-shadow:inset 0 0 0 1px var(--accent)}
+.bp-opt.on .box{background:var(--accent);border-color:var(--accent)}
+.bp-opt.taken{opacity:.45;cursor:default;text-decoration:line-through} .bp-opt .tk{font-size:10px;letter-spacing:.1em;text-transform:uppercase;text-decoration:none}
+.bp-cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
+.bp-col{border:1px solid var(--line);border-radius:var(--r);padding:12px 14px;border-top:3px solid var(--pc)}
+.bp-head{display:flex;align-items:center;gap:10px;margin-bottom:8px} .bp-head .sc{font-family:var(--display);font-weight:800;font-size:22px}
+.bp-prog{display:flex;gap:4px;margin:2px 0 10px} .bp-prog i{flex:1;height:6px;border-radius:3px;background:var(--line)} .bp-prog i.on{background:var(--pc)} .bp-prog i.at{background:color-mix(in srgb,var(--pc) 40%,var(--line))}
+.bp-now{display:flex;align-items:baseline;gap:8px;min-height:28px} .bp-now b{font-size:15px}
+.bp-mini{font:inherit;font-size:11px;font-weight:700;padding:3px 9px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer;white-space:nowrap}
+.bp-mini:hover:not(:disabled){border-color:var(--accent)} .bp-mini:disabled{opacity:.4;cursor:default}
+.bp-ladder{width:100%;border-collapse:collapse;margin-top:14px;font-size:14px;table-layout:fixed} .bp-ladder th.l{width:34%}
+.bp-ladder th{font-size:11px;letter-spacing:.14em;text-transform:uppercase;text-align:center;padding:6px 10px;border-bottom:1px solid var(--line)} .bp-ladder th.l,.bp-ladder td.l{text-align:left}
+.bp-ladder td{padding:7px 10px;border-bottom:1px solid color-mix(in srgb,var(--line) 55%,transparent);text-align:center;white-space:nowrap;height:36px;color:var(--muted)}
+.bp-ladder td.l{color:var(--ink);font-weight:600} .bp-ladder .n{display:inline-block;min-width:22px;font-family:var(--pixel);font-size:9px;color:var(--muted)}
+.bp-ladder td.done{color:var(--ink)} .bp-ladder td.click{cursor:pointer} .bp-ladder td.click:hover{text-decoration:underline} .bp-ladder td.at b{color:var(--accent)} .bp-ladder td.done b{color:var(--accent);font-weight:600}
+.bp-ladder .tick{display:inline-grid;place-items:center;width:16px;height:16px;border-radius:50%;font-size:10px;font-weight:900;color:#1a1030;margin-right:7px;vertical-align:-2px}
+.bp-ladder td.at{color:var(--ink);font-weight:700;background:color-mix(in srgb,var(--pc) 16%,transparent);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--pc) 60%,transparent)}
+.bp-ladder .dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:7px} .bp-ladder tr.end td{border-bottom:0;font-size:12px}
+.bp-timer{margin-left:auto;display:inline-flex;align-items:baseline;gap:10px;white-space:nowrap}
+.bp-timer .up{font-family:var(--pixel);font-size:16px;color:var(--ink)} .bp-timer .left{font-family:var(--pixel);font-size:12px;color:var(--accent);min-width:58px;text-align:right}
+.bp-timer.free .left{color:var(--green)} .bp-timer.idle .up{color:var(--muted)} .bp-timer{gap:6px} .bp-timer .up{margin-left:6px} .bp-mini.go{background:var(--accent);border-color:var(--accent);color:#1a1030} .bp-mini.ic{align-self:center;width:28px;height:24px;padding:0;font-size:11px;line-height:1}
+.bp-acts{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:8px} .bp-acts .btn{width:100%;justify-content:center;min-width:0;white-space:nowrap}
+.bp-foot{display:flex;align-items:center;gap:6px;margin-top:8px;padding-top:8px;border-top:1px solid var(--line);min-height:26px}
+.bp-items{display:flex;flex-direction:column;gap:4px;max-height:300px;overflow:auto}
+.bp-item{display:flex;justify-content:space-between;gap:12px;font:inherit;font-size:14px;text-align:left;padding:8px 10px;border-radius:4px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer}
+.bp-item:hover,.bp-item.on{border-color:var(--accent)} .bp-item .gp,.bp-confirm .gp{color:var(--accent);font-size:12px;white-space:nowrap}
+.bp-confirm{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:12px;padding-top:12px;border-top:1px solid var(--line)}
 .rstimer{display:flex;align-items:center;gap:12px;padding:10px 14px;border-radius:var(--r);border:1px solid var(--line);margin-bottom:12px}
 .rstimer-count{font-family:var(--pixel);font-size:20px;color:var(--accent);min-width:96px}
 .rstimer-count.low{color:var(--red);animation:rsPulse 1s ease-in-out infinite}
@@ -795,7 +839,8 @@ const SD_RESULT_ROW=false;
 
 /* ---- prices: tiers (approved Nov 28) ---- */
 const TIERS={common:{name:'Common',cost:600},rare:{name:'Rare',cost:1200},epic:{name:'Epic',cost:2500},legendary:{name:'Legendary',cost:4000}};
-const COINS={reroll:300, shot:300, replay:400, removeRandom:500, removeChoice:600, rerollAll:800, rerollAllChoice:1000};
+/* power-ups raised Dec 23 (were 300-1000): a shot is about 2-3 rounds of earnings */
+const COINS={reroll:750, shot:750, replay:1000, removeRandom:1250, removeChoice:1500, rerollAll:2000, rerollAllChoice:2500};
 const DROP_RATE=1/200;
 
 /* ---- characters ---- */
@@ -963,6 +1008,23 @@ const COLORS=['#f06b9a','#5b8def','#9d6fd9','#f5c451','#7fe0a3','#ff8a5b','#5fd0
 const GRADES={'':1,'S-':1.05,'S':1.10,'S+':1.15};
 const STS2_MOD_URL='https://steamcommunity.com/sharedfiles/filedetails/?id=3747736591';
 /* Head start units: CS2 in damage (added before halving); every other game in points. */
+/* ---- RS3 Boss Path: its own game (game_defs id 'bosspath'), separate from the 1-hour RuneScape 3 round ----
+   PATH points are split evenly across the path; progress decides the winner: the drops at one boss add at most DROP_FRAC of that boss's points (reached at DROP_FULL gp, square-root scale), so loot narrows a gap but never beats a boss. Big drops pay out in gems instead (GEM_PER_MIL per million, GEM_MAX a drop); FIRST = first to finish. */
+const BP_GID='bosspath';
+const BP={PATH:1000,DROP_FRAC:0.9,DROP_FULL:100e6,GEM_PER_MIL:10,GEM_MAX:2000,FIRST:150,BONUS_GP:50e6,FULL_MS:3600000,HALF_MS:1800000};
+const BP_WIKI='https://runescape.wiki/api.php', BP_GE='https://api.weirdgloop.org/exchange/history/rs/latest';
+/* names match the section headings on the wiki's "Boss collection log" page, which is where each boss's drop list comes from */
+/* starter list of saved bosses (the ones from the old spreadsheet) until the rs_bosses table has rows */
+const BP_SEED=["Vindicta & Gorvek","Nex","Araxxi","Barrows","Helwyr","Rex Matriarchs","Croesus","Commander Zilyana","Gregorovic","Queen Black Dragon","Dagannoth Kings","Giant Mole","Kree'arra","Kalphite Queen","Twin Furies","Kerapac","Arch-Glacor","King Black Dragon","Hermod, the Spirit of War"];
+const BP_BOSSES=["Amascut, the Devourer","Araxxi","Arch-Glacor","Barrows","Rise of the Six","Chaos Elemental","Commander Zilyana","Corporeal Beast","Croesus","Dagannoth Kings","Dragonkin Laboratory","Flesh-hatcher Mhekarnahz","The Gate of Elidinis","General Graardor","The Ghrazi Blood Knights","Giant Mole","Gregorovic","Helwyr","Hermod, the Spirit of War","Ivar, King of Bones","Kalphite King","Kalphite Queen","Kerapac","King Black Dragon","Kree'arra","K'ril Tsutsaroth","Legiones","Liberation of Mazcab","The Magister","Nex","Nex, Angel of Death","Queen Black Dragon","Raksha","Rasial, the First Necromancer","Rex Matriarchs","Rex Matriarch: Osseous","Sanctum of Rebirth","Silverquill, the Dreadhog","The Shadow Reef","Solak","Telos","Temple of Aminishi","Twin Furies","TzKal-Zuk","TzTok-Jad and Har-Aken","Vindicta & Gorvek","Vorago","Zamorak, Lord of Chaos","Zemouregal & Vorkath"];
+function bpOn(meta){ return !!(meta&&meta.bp&&meta.bp.on); }
+function bpState(raw){ const b=(raw&&raw.bp)||{}; return {i:Math.max(0,Math.floor(+b.i||0)),t0:b.t0||null,acc:+b.acc||0,half:!!b.half,cur:b.cur||[],log:b.log||[],u30:+b.u30||0,uF:+b.uF||0,b30:+b.b30||0,bF:+b.bF||0,fin:b.fin||null,first:!!b.first}; }
+function bpGp(s){ const sum=a=>(a||[]).reduce((t,d)=>t+(+d.gp||0)*(+d.q||1),0); return s.log.reduce((t,e)=>t+sum(e.drops),0)+sum(s.cur); }
+function bpScore(raw,meta,head){ const b=meta.bp||{}, n=(b.path||[]).length||1, s=bpState(raw);
+  return Math.round(Math.min(s.i,n)*BP.PATH/n + bpDropPts(s,BP.PATH/n) + (s.first?BP.FIRST:0) + head); }
+function bpDropPts(s,bossVal){ const gp=a=>(a||[]).reduce((t,d)=>t+(+d.gp||0)*(+d.q||1),0), one=g=>bossVal*BP.DROP_FRAC*Math.min(1,Math.sqrt(g/BP.DROP_FULL));
+  return s.log.reduce((t,e)=>t+one(gp(e.drops)),0)+one(gp(s.cur)); }
+function bpDropGems(s){ const one=d=>Math.min(BP.GEM_MAX,Math.round((+d.gp||0)*(+d.q||1)/1e6*BP.GEM_PER_MIL)), sum=a=>(a||[]).reduce((t,d)=>t+one(d),0); return s.log.reduce((t,e)=>t+sum(e.drops),0)+sum(s.cur); }
 function headUnit(gid){ return gid==='cs2'?'dmg':'pts'; }
 
 /* ---- scoring (one function per game) ----
@@ -983,6 +1045,7 @@ function scoreFor(gid,raw,meta,head,legacy){
     case 'smash': return Math.round(v('stocks')*100+head);
     case 'cs2': return Math.round((v('dmg')+head)/2+legacy);
     case 'rs3': return Math.round(Math.min(v('mil'),17)*100+head);
+    case BP_GID: return bpOn(meta)?bpScore(raw,meta,head):Math.round(head);
     case 'osrs': return Math.round(Math.min(v('mil'),5)*340+head);
     case 'lol':{
       const multi=Object.keys(raw).some(k=>/_\d+$/.test(k));
@@ -1065,9 +1128,9 @@ function avatar(p,size,opts){
   return `<div class="avw" style="width:${size}px;height:${size}px"><div class="av" style="width:${size}px;height:${size}px;background:${esc(p.color)};font-size:${Math.max(9,size/3.4)}px">${img||initial}</div>${crest}${lvl}</div>`;
 }
 function nameHtml(p,extra){ if(!p) return '?'; const n=nameStyle(p); return `<span class="${n.cls}" style="${n.style}${extra?';'+extra:''}">${esc(p.name)}</span>`; }
-function medalImg(rank,gid,size){ const big=size==='lg'; return `<img class="medal ${size||''}" src="./img/medals/${gid}-${rank}${big?'-lg':''}.png" alt="" title="${['','1st','2nd','3rd'][rank]} place all-time in ${esc(gameName(gid))}" onerror="this.remove()">`; }
+function medalImg(rank,gid,size){ const big=size==='lg'; return `<img class="medal ${size||''}" src="./img/medals/${gid===BP_GID?'rs3':gid}-${rank}${big?'-lg':''}.png" alt="" title="${['','1st','2nd','3rd'][rank]} place all-time in ${esc(gameName(gid))}" onerror="this.remove()">`; }
 /* game logo: white glyph on a disc in the theme's colors (the gold coins are only for 1st/2nd/3rd place medals) */
-function gameIcon(gid,size){ return `<span class="gicon ${size||''}"><img src="./img/games/${gid}.png" alt="" onerror="this.parentNode.classList.add('none');this.remove()"></span>`; }
+function gameIcon(gid,size){ return `<span class="gicon ${size||''}"><img src="./img/games/${gid===BP_GID?'rs3':gid}.png" alt="" onerror="this.parentNode.classList.add('none');this.remove()"></span>`; }
 function bestBadge(pid){ const b=(S.badges[pid])||[]; if(!b.length) return null; const pr=profById(pid);
   if(pr&&pr.badge_pick){const pk=b.find(m=>m.game===pr.badge_pick); if(pk) return pk;}
   return [...b].sort((a,x)=>a.rank-x.rank||x.score-a.score)[0]; }
@@ -1191,7 +1254,7 @@ function roundWinners(ri){ const g=S.gauntlet; let best=-Infinity,w=[];
   roundPlayers(ri).forEach(p=>{ const v=scoreAt(ri,p); if(v>best){best=v;w=[p];} else if(v===best) w.push(p); });
   return best>0?w:[]; }
 function lockedAll(ri){ const ps=roundPlayers(ri),l=metaFor(ri).locks||{}; return ps.length>0&&ps.every(p=>l[p]); }
-function blindRound(ri){ return isOnlineG()&&!metaFor(ri).done&&!lockedAll(ri); }
+function blindRound(ri){ return isOnlineG()&&!metaFor(ri).done&&!lockedAll(ri)&&!bpOn(metaFor(ri)); }   // Boss Path is a live race, so nothing is hidden
 function totals(shown){ const g=S.gauntlet,t={}; g.player_ids.forEach(p=>t[p]=0);
   g.game_ids.forEach((_,ri)=>{ if(ri>=baseCount(g)||(shown&&blindRound(ri))) return; g.player_ids.forEach(p=>t[p]+=scoreAt(ri,p)); }); return t; }
 function roundsWon(shown){ const g=S.gauntlet,w={}; g.player_ids.forEach(p=>w[p]=0);
@@ -1499,8 +1562,8 @@ async function startOnlineCreate(){
 }
 
 /* ---------- pass-and-play setup ---------- */
-const setup={players:2,count:4,method:'random',switch:false,drinking:false,title:'',slots:[],head:{},food:{enabled:false,method:'random',slices:[]}};
-function startLocal(){ setup.slots=[S.me.id]; setup.head={}; setup.food={enabled:false,method:'random',slices:[]}; setup.title=''; go('setup'); }
+const setup={players:2,count:4,method:'random',switch:false,drinking:false,title:'',slots:[],head:{},food:{enabled:false,method:'random',slices:[]},bp:{}};
+function startLocal(){ setup.slots=[S.me.id]; setup.head={}; setup.food={enabled:false,method:'random',slices:[]}; setup.bp={}; setup.title=''; go('setup'); }
 function setupScreen(){
   while(setup.slots.length<setup.players) setup.slots.push(null); setup.slots=setup.slots.slice(0,setup.players);
   const seg=(opts,cur,fn)=>`<div class="seg">${opts.map(([v,l])=>`<button class="${v===cur?'on':''}" onclick="${fn}(${JSON.stringify(v).replace(/"/g,"'")})">${l}</button>`).join('')}</div>`;
@@ -1520,38 +1583,39 @@ function setupScreen(){
     </div>
   </div>
   <div class="panel" style="margin-top:16px">${foodSetupHtml('local')}</div>
+  <div class="panel" style="margin-top:16px">${bpSetupHtml('local')}</div>
   <div class="row end" style="margin-top:18px"><button class="btn primary lg" onclick="beginLocal()">Start gauntlet</button></div>`;
 }
 function setPlayers(n){setup.players=n;setupScreen();}
 function setCount(n){setup.count=n;setupScreen();}
 function setMethod(v){setup.method=v;setupScreen();}
-function gamePool(sw){return S.defs.filter(d=>sw||!d.is_switch);}
+function gamePool(sw){return S.defs.filter(d=>(sw||!d.is_switch)&&d.id!==BP_GID);}   // Boss Path only enters a lineup through its lobby switch
 function beginLocal(){
   if(setup.slots.some(s=>!s)) return toast('Pick a profile for every player');
   if(new Set(setup.slots).size!==setup.slots.length) return toast('Each player needs a different profile');
   const pl=gamePool(setup.switch); if(!pl.length) return toast('No games available');
-  const foodDraft=setup.food.enabled&&setup.food.method==='draft';
-  if(setup.method==='random'&&!foodDraft){ return createLocal(Array.from({length:setup.count},()=>pl[Math.floor(Math.random()*pl.length)].id)); }
-  setup._seq=draftSequence(setup.slots,setup.count); setup._picks=[]; setup._food=[]; renderLocalDraft();
+  const foodDraft=setup.food.enabled&&setup.food.method==='draft'; setup._boss=[];
+  if(setup.method==='random'&&!foodDraft&&!bpDraftOn('local')){ return createLocal(bpEnsure(Array.from({length:setup.count},()=>pl[Math.floor(Math.random()*pl.length)].id),bpCfg('local'))); }
+  setup._seq=draftSequence(setup.slots,setup.count); setup._picks=[]; setup._food=[]; if(!S._bossesLoaded) loadBosses(); renderLocalDraft();
 }
 function renderLocalDraft(){
   const turn=setup._picks.length, pid=setup._seq[turn], p=profById(pid);
   const needGame=setup.method==='draft', needFood=setup.food.enabled&&setup.food.method==='draft';
   app().innerHTML=`<div class="page-title"><button class="btn ghost sm" onclick="setupScreen()">&larr; Back</button><h1>Draft</h1><span class="sub">Pick ${turn+1} of ${setup.count}</span></div>
-    ${draftPickerHtml(p,needGame,needFood,setup.switch,'localDraftPick')}
-    <div class="panel tight" style="margin-top:14px"><div class="small muted">Picked so far: ${setup._picks.map((g,i)=>`${g?esc(gameName(g)):'Random game'}${setup._food[i]?' + '+esc(setup._food[i]):''}`).join(', ')||'none yet'}</div></div>`;
+    ${draftPickerHtml(p,needGame,needFood,setup.switch,'localDraftPick',bpDraftOn('local'))}
+    <div class="panel tight" style="margin-top:14px"><div class="small muted">Picked so far: ${setup._picks.map((g,i)=>`${g?esc(gameName(g)):'Random game'}${setup._food[i]?' + '+esc(setup._food[i]):''}${setup._boss[i]?' + '+esc(setup._boss[i]):''}`).join(', ')||'none yet'}</div></div>`;
 }
-function localDraftPick(gid,food){
+function localDraftPick(gid,food,boss){
   const pid=setup._seq[setup._picks.length];
-  setup._picks.push(gid||null); setup._food.push(food||null);
+  setup._picks.push(gid||null); setup._food.push(food||null); setup._boss.push(boss?rememberBoss(boss,pid):null);
   if(food){ setup.food.slices.push({id:sliceId(),name:food,by:pid}); rememberPlace(food,pid); }
-  if(setup._picks.length>=setup.count){ const pl=gamePool(setup.switch); return createLocal(setup._picks.map(g=>g||pl[Math.floor(Math.random()*pl.length)].id)); }
+  if(setup._picks.length>=setup.count){ const pl=gamePool(setup.switch); let ids=setup._picks.map(g=>g||pl[Math.floor(Math.random()*pl.length)].id); if(setup.method!=='draft') ids=bpEnsure(ids,bpCfg('local')); return createLocal(ids); }
   renderLocalDraft();
 }
 async function createLocal(gameIds){
   const food=finalizeFood(setup.food,gameIds.length);
   const {data,error}=await sb.from('gauntlets').insert({title:setup.title.trim()||`Gaming Gauntlet, ${dateLabel()}`,num_players:setup.players,drinking:setup.drinking,
-    include_switch:setup.switch,player_ids:setup.slots,game_ids:gameIds,status:'active',sd_multiplier:0.5,handicaps:{},round_meta:{},sd:{state:'none'},
+    include_switch:setup.switch,player_ids:setup.slots,game_ids:gameIds,status:'active',sd_multiplier:0.5,handicaps:{},round_meta:bpStampMeta(gameIds,bpCfg('local'),setup._boss),sd:{state:'none'},
     food,lobby:{mode:'local',head:setup.head}}).select().single();
   if(error) return toast('Couldn\'t create the gauntlet: '+esc(error.message),'err');
   openGauntlet(data.id,{reveal:setup.method!=='draft'});
@@ -1644,11 +1708,15 @@ function finalizeFood(food,rounds){
 }
 
 /* ---------- draft picker (game and/or food) ---------- */
-function draftPickerHtml(p,needGame,needFood,sw,fn){
-  window._dp={gid:null,food:''}; window._dpFn=fn;
-  const pool=gamePool(sw);
-  return `<div class="panel"><div class="row" style="gap:14px;margin-bottom:16px">${avatar(p,54)}<div><div style="font-family:var(--display);font-size:20px;font-weight:700">${nameHtml(p)}</div><div class="small muted">${needGame&&needFood?'Pick a game and a food place':needGame?'Pick a game':'Pick a food place'}</div></div></div>
+function draftPickerHtml(p,needGame,needFood,sw,fn,needBoss){
+  window._dp={gid:null,food:'',boss:''}; window._dpFn=fn; window._dpBoss=!!needBoss; window._dpTaken=(fn==='localDraftPick'?setup._boss:(((S.gauntlet||{}).lobby||{}).draft||{}).boss)||[]; const bpOnNow=bpCfg(fn==='localDraftPick'?'local':'online').on;
+  const pool=gamePool(sw).concat(bpOnNow&&defById(BP_GID)?[defById(BP_GID)]:[]);
+  return `<div class="panel"><div class="row" style="gap:14px;margin-bottom:16px">${avatar(p,54)}<div><div style="font-family:var(--display);font-size:20px;font-weight:700">${nameHtml(p)}</div><div class="small muted">Pick ${[needGame?'a game':'',needFood?'a food place':'',needBoss?'a boss':''].filter(Boolean).join(needGame&&needFood&&needBoss?', ':' and ').replace(/, ([^,]*)$/,' and $1')}</div></div></div>
     ${needGame?`<label class="lbl">Game (repeats allowed)</label><div class="tgrid" id="dpGames" style="grid-template-columns:repeat(auto-fill,minmax(130px,1fr));margin-bottom:16px">${pool.map(d=>`<button class="tile" data-g="${d.id}" onclick="window._dp.gid='${d.id}';document.querySelectorAll('#dpGames .tile').forEach(t=>t.classList.toggle('eq',t.dataset.g==='${d.id}'))">${gameIcon(d.id,'md')}<div class="nm">${esc(d.name)}</div></button>`).join('')}</div>`:''}
+    ${needBoss?`<div class="bp-picktop"><span class="lbl" style="margin:0">Boss for the RuneScape path</span><span class="spacer"></span><span class="small" id="dpBossNow">No boss picked yet</span></div>
+      <div class="bp-pick" id="dpBossGrid">${dpBossGrid(window._dpTaken||[])}</div>
+      <div class="row" style="gap:8px;flex-wrap:nowrap;max-width:560px;margin:12px 0 16px"><input type="text" id="dpBoss" style="flex:1;min-width:0" list="bossList2" placeholder="Other boss" maxlength="40" oninput="window._dp.boss=this.value;dpBossRefresh()">
+      <datalist id="bossList2">${BP_BOSSES.filter(x=>!bpHas(S.bosses||[],x)).map(x=>`<option value="${esc(x)}">`).join('')}</datalist><button class="btn sm blue" onclick="dpRandomBoss()">Random boss</button></div>`:''}
     ${needFood?`<label class="lbl">Food place</label><div class="row" style="gap:8px;flex-wrap:nowrap;margin-bottom:10px"><input type="text" id="dpFood" list="placeList2" placeholder="Type a place or pick one below" maxlength="40" oninput="window._dp.food=this.value">
       <datalist id="placeList2">${S.places.map(x=>`<option value="${esc(x.name)}">`).join('')}</datalist><button class="btn sm blue" onclick="dpRandomFood()">Random food</button></div>
       <div class="chips" style="margin-bottom:16px">${S.places.slice(0,24).map(x=>`<span class="chip click" onclick="window._dp.food=decodeURIComponent('${encodeURIComponent(x.name)}');document.getElementById('dpFood').value=window._dp.food">${esc(x.name)}</span>`).join('')}</div>`:''}
@@ -1659,7 +1727,11 @@ function dpRandomFood(){ const used=new Set(((S.gauntlet&&S.gauntlet.food&&S.gau
   window._dp.food=pool[Math.floor(Math.random()*pool.length)].name; document.getElementById('dpFood').value=window._dp.food; }
 function dpConfirm(needGame,needFood){
   const d=window._dp; if(needGame&&!d.gid) return toast('Pick a game'); if(needFood&&!String(d.food||'').trim()) return toast('Pick a food place');
-  window[window._dpFn](needGame?d.gid:null,needFood?String(d.food).trim():null);
+  if(window._dpBoss){ const v=String(d.boss||'').trim(); if(!v) return toast('Pick a boss'); const ex=bpExact(v);
+    if(!ex){ const r=bpResolve(v); if(!r) return toast('No boss on the RuneScape Wiki matches “'+esc(v)+'”','err');
+      return confirmBox('Did you mean '+esc(r)+'?','“'+esc(v)+'” isn\'t a boss name on the RuneScape Wiki.','Yes, '+esc(r),()=>{ dpPickBoss(r); }); }
+    if(bpHas(window._dpTaken||[],ex)) return toast(esc(ex)+' is already drafted'); d.boss=ex; }
+  window[window._dpFn](needGame?d.gid:null,needFood?String(d.food).trim():null,window._dpBoss?String(d.boss).trim():null);
 }
 
 /* ---------- wheel drawing ---------- */
@@ -1782,12 +1854,13 @@ function lineupReveal(){
   const n=g.game_ids.length, f=g.food||{};
   app().innerHTML=`<div class="reveal"><div class="eyebrow" style="text-align:center">${esc(g.title)}</div><h1>Tonight's gauntlet</h1>
     <div class="reveal-row">${g.game_ids.map((gid,i)=>`<div class="rcard" style="animation-delay:${(.35+i*.55).toFixed(2)}s"><div class="rn">Round ${i+1}</div>${gameIcon(gid,'lg')}<div class="nm">${esc(gameName(gid))}</div></div>`).join('')}</div>
+    ${g.game_ids.map((gid,i)=>bpOn(metaFor(i,g))?`<div class="small muted" style="text-align:center;margin-top:22px;animation:fadeUp .5s ${(.6+n*.55).toFixed(2)}s both">Boss path: ${(metaFor(i,g).bp.path||[]).map(esc).join(' &rarr; ')}</div>`:'').join('')}
     ${f.enabled?`<div class="small muted" style="text-align:center;margin-top:22px;animation:fadeUp .5s ${(.6+n*.55).toFixed(2)}s both">On the food wheel: ${(f.slices||[]).map(s=>esc(s.name)).join(' · ')}</div>`:''}
     <div class="stage-actions" style="margin-top:30px;animation:fadeUp .5s ${(.8+n*.55).toFixed(2)}s both"><button class="findbtn" onclick="go('board')"><span>Enter the gauntlet</span></button></div></div>`;
 }
 async function lobbyScreen(){
   const g=S.gauntlet; if(!g) return go('landing');
-  if(!S._lobbyLoaded){ S._lobbyLoaded=true; await Promise.all([refreshProfiles(),loadPlaces(),loadBadges()]); }
+  if(!S._lobbyLoaded){ S._lobbyLoaded=true; await Promise.all([refreshProfiles(),loadPlaces(),loadBadges(),loadBosses()]); }
   const lob=g.lobby||{}, host=isHost(), players=(g.player_ids||[]).map(profById).filter(Boolean);
   const ready=lob.ready||{}, cap=g.num_players||4, pending=(lob.pending||[]).map(profById).filter(Boolean);
   const allReady=players.length>=1&&players.every(p=>ready[p.id]), meReady=S.me&&ready[S.me.id];
@@ -1820,6 +1893,7 @@ async function lobbyScreen(){
         </div>
         <div class="sect">${headStartEditor('online')}</div>
         <div class="sect">${foodSetupHtml('online')}</div>
+        <div class="sect" style="grid-column:1/-1">${bpSetupHtml('online')}</div>
     </div>
     <div class="side"><div class="panel chat" id="chatdock"></div></div>
   </div>`;
@@ -1893,38 +1967,39 @@ async function startGauntletFromLobby(){
   await saveLobbyTitle(($('#lobbyTitle')||{}).value||g.title);
   const count=lob.count||4, method=lob.method||'random', pl=gamePool(g.include_switch); if(!pl.length) return toast('No games available');
   const foodDraft=(g.food||{}).enabled&&(g.food||{}).method==='draft';
-  if(method==='random'&&!foodDraft){
-    const picked=Array.from({length:count},()=>pl[Math.floor(Math.random()*pl.length)].id);
-    const {error}=await sb.from('gauntlets').update({game_ids:picked,status:'active',round_meta:{},food:finalizeFood(g.food,count)}).eq('id',g.id);
+  if(!S._bossesLoaded) await loadBosses();
+  if(method==='random'&&!foodDraft&&!bpDraftOn('online')){
+    const picked=bpEnsure(Array.from({length:count},()=>pl[Math.floor(Math.random()*pl.length)].id),bpCfg('online'));
+    const {error}=await sb.from('gauntlets').update({game_ids:picked,status:'active',round_meta:bpStampMeta(picked,bpCfg('online'),[]),food:finalizeFood(g.food,count)}).eq('id',g.id);
     if(error) toast('Couldn\'t start: '+esc(error.message),'err'); return;
   }
-  await lobbyMerge({phase:'draft',draft:{seq:draftSequence(players,count),turn:0,picks:[],food:[]}});
+  await lobbyMerge({phase:'draft',draft:{seq:draftSequence(players,count),turn:0,picks:[],food:[],boss:[]}});
 }
 function lobbyDraftRender(){
   closeChatDrawer(); _draftBusy=false;
-  const g=S.gauntlet, lob=g.lobby||{}, dr=lob.draft||{seq:[],turn:0,picks:[]}, seq=dr.seq||[], picks=dr.picks||[], foods=dr.food||[];
+  const g=S.gauntlet, lob=g.lobby||{}, dr=lob.draft||{seq:[],turn:0,picks:[]}, seq=dr.seq||[], picks=dr.picks||[], foods=dr.food||[], bosses=dr.boss||[];
   const count=lob.count||seq.length, cur=profById(seq[dr.turn||0]), myTurn=S.me&&cur&&cur.id===S.me.id;
   const needGame=(lob.method||'random')==='draft', needFood=(g.food||{}).enabled&&(g.food||{}).method==='draft';
-  if(!S._placesLoaded) loadPlaces();
+  if(!S._placesLoaded) loadPlaces(); if(!S._bossesLoaded&&!S._bossesLoading){ S._bossesLoading=true; loadBosses().then(()=>{ S._bossesLoading=false; if(S.screen==='draft'&&bpDraftOn('online')&&!String((window._dp||{}).boss||'')) lobbyDraftRender(); }); }
   app().innerHTML=`<div class="page-title"><h1>Draft</h1><span class="sub">Pick ${picks.length+1} of ${count}</span></div>
-    ${myTurn?draftPickerHtml(cur,needGame,needFood,g.include_switch,'onlineDraftPick')
+    ${myTurn?draftPickerHtml(cur,needGame,needFood,g.include_switch,'onlineDraftPick',bpDraftOn('online'))
       :`<div class="panel" style="text-align:center;padding:40px"><div class="row center" style="margin-bottom:14px">${cur?avatar(cur,72):''}</div><div style="font-size:20px">Waiting for <b>${cur?nameHtml(cur):'someone'}</b> to pick…</div></div>`}
     <div class="panel tight" style="margin-top:14px"><div class="small muted" style="margin-bottom:6px">Order: ${seq.map((pid,i)=>{const p=profById(pid);return `<span style="${i===dr.turn?'color:var(--accent);font-weight:800':i<picks.length?'opacity:.45':''}">${esc(p?p.name:'?')}</span>`;}).join(' &rarr; ')}</div>
-      <div class="small">Picked: ${picks.map((gid,i)=>`${gid?esc(gameName(gid)):'Random game'}${foods[i]?' + '+esc(foods[i]):''}`).join(', ')||'none yet'}</div></div>`;
+      <div class="small">Picked: ${picks.map((gid,i)=>`${gid?esc(gameName(gid)):'Random game'}${foods[i]?' + '+esc(foods[i]):''}${bosses[i]?' + '+esc(bosses[i]):''}`).join(', ')||'none yet'}</div></div>`;
 }
 let _draftBusy=false;
-async function onlineDraftPick(gid,food){
+async function onlineDraftPick(gid,food,boss){
   const g=S.gauntlet, lob=g.lobby||{}, dr=lob.draft||{}, seq=dr.seq||[], turn=dr.turn||0;
   if(seq[turn]!==(S.me&&S.me.id)||_draftBusy) return; _draftBusy=true; setTimeout(()=>_draftBusy=false,4000);
-  const picks=[...(dr.picks||[]),gid||null], foods=[...(dr.food||[]),food||null];
+  const picks=[...(dr.picks||[]),gid||null], foods=[...(dr.food||[]),food||null], bosses=[...(dr.boss||[]),boss?rememberBoss(boss,S.me.id):null];
   if(food) rememberPlace(food,S.me.id);
   const count=lob.count||seq.length;
   if(picks.length>=count){
-    const pl=gamePool(g.include_switch); const games=picks.map(x=>x||pl[Math.floor(Math.random()*pl.length)].id);
+    const pl=gamePool(g.include_switch); let games=picks.map(x=>x||pl[Math.floor(Math.random()*pl.length)].id); if((lob.method||'random')!=='draft') games=bpEnsure(games,bpCfg('online')); if(!S._bossesLoaded) await loadBosses();
     const f={...(g.food||{})}; if(f.enabled&&f.method==='draft') f.slices=foods.map((n,i)=>n?{id:sliceId(),name:n,by:seq[i]}:null).filter(Boolean);
-    const {error}=await sb.from('gauntlets').update({game_ids:games,status:'active',round_meta:{},food:finalizeFood(f,count)}).eq('id',g.id);
+    const {error}=await sb.from('gauntlets').update({game_ids:games,status:'active',round_meta:bpStampMeta(games,bpCfg('online'),bosses),food:finalizeFood(f,count)}).eq('id',g.id);
     if(error) toast('Couldn\'t start: '+esc(error.message),'err');
-  } else await lobbyMerge({draft:{seq,turn:turn+1,picks,food:foods}});
+  } else await lobbyMerge({draft:{seq,turn:turn+1,picks,food:foods,boss:bosses}});
 }
 
 /* ---------- chat (side panel on desktop, drawer on phones) ---------- */
@@ -2005,7 +2080,7 @@ function selectRound(ri){ S.selRound=ri; document.querySelectorAll('.rtile').for
 function roundPanel(ri){
   const g=S.gauntlet, gid=g.game_ids[ri], d=defById(gid)||{name:gid,inputs:[],scale_note:''}; if(gid==null) return '';
   const m=metaFor(ri), done=!!m.done, locks=m.locks||{}, mc=MATCHES[gid]||1, blind=blindRound(ri), ws=blind?[]:roundWinners(ri);
-  const ps=roundPlayers(ri).map(profById).filter(Boolean), isSD=isSDRound(ri);
+  const ps=roundPlayers(ri).map(profById).filter(Boolean), isSD=isSDRound(ri), bp=gid===BP_GID;
   const inputs=(d.inputs||[]).filter(f=>!f.shared), shared=(d.inputs||[]).filter(f=>f.shared);
   const showHead=ps.some(p=>headFor(ri,p.id)!==0)||lobbyHasHead(gid)||(m.head&&Object.keys(m.head).length);
   const froz=pid=>done||!!locks[pid], hide=pid=>blind&&S.me&&pid!==S.me.id&&isOnlineG();
@@ -2040,14 +2115,14 @@ function roundPanel(ri){
       return `<div class="field"><label class="lbl">${esc(f.label)}</label>${f.type==='bool'?`<label class="switch"><input type="checkbox" ${v===true?'checked':''} ${done?'disabled':''} onchange="setShared(${ri},'${f.key}',this.checked)"><span class="track"></span></label>`
         :`<input type="number" style="width:110px" value="${v!=null?esc(v):''}" ${done?'disabled':''} onfocus="S._typing=true" onblur="blurInput()" oninput="setShared(${ri},'${f.key}',this.value)">`}</div>`;}).join('')}
       <button class="help" style="margin-bottom:10px" onclick="showStsGuide()">?</button></div>`:''}
-    <div style="overflow-x:auto"><table class="stbl"><thead><tr><th class="pl">Player</th>${mc>1?'<th></th>':''}${inputs.map(f=>`<th>${esc(f.type==='grade'||(gid==='lol'&&f.key==='s')?'Grade':f.label)}</th>`).join('')}${showHead?`<th title="Head start">Head start</th>`:''}<th>Score</th><th></th></tr></thead><tbody>${rows}</tbody></table></div>
-    ${showHead?'':`<div class="tiny muted" style="margin-top:8px">${done?'':`<a href="#" onclick="event.preventDefault();addRoundHead(${ri})">+ Add a head start for this round</a>`}</div>`}
+    ${bp?`<div id="bpBody">${bpBody(ri)}</div>`:`<div style="overflow-x:auto"><table class="stbl"><thead><tr><th class="pl">Player</th>${mc>1?'<th></th>':''}${inputs.map(f=>`<th>${esc(f.type==='grade'||(gid==='lol'&&f.key==='s')?'Grade':f.label)}</th>`).join('')}${showHead?`<th title="Head start">Head start</th>`:''}<th>Score</th><th></th></tr></thead><tbody>${rows}</tbody></table></div>
+    ${showHead?'':`<div class="tiny muted" style="margin-top:8px">${done?'':`<a href="#" onclick="event.preventDefault();addRoundHead(${ri})">+ Add a head start for this round</a>`}</div>`}`}
     ${lockBar(ri)}</div>`;
 }
 function lobbyHasHead(gid){ const h=((S.gauntlet.lobby||{}).head||{})[gid]; return !!(h&&Object.values(h).some(v=>num(v)!==0)); }
 function breakdown(ri,pid){ const g=S.gauntlet, gid=g.game_ids[ri], h=headFor(ri,pid); if(!h) return '';
   return `<span class="brk">incl. ${h>0?'+':''}${fmt(h)} ${headUnit(gid)==='dmg'?'dmg':'pts'} head start</span>`; }
-function showScaleNote(gid){ const d=defById(gid)||{}; modal(esc(d.name||gid),`<p>${esc(d.scale_note||'No scoring note yet.')}</p>${(MATCHES[gid]||1)>1?`<p class="muted small">${MATCHES[gid]} matches per round, added together.</p>`:''}${gid==='sts2'?'<p class="muted small">Damage decides the winner. Floors climbed (each floor worth a bit more than the last) and beating the run (+500) are bonuses. Ascension multiplies the gems you earn: +10% per level.</p>':''}`); }
+function showScaleNote(gid){ if(gid===BP_GID&&S.selRound!=null) return showBpRules(S.selRound); const d=defById(gid)||{}; modal(esc(d.name||gid),`<p>${esc(d.scale_note||'No scoring note yet.')}</p>${(MATCHES[gid]||1)>1?`<p class="muted small">${MATCHES[gid]} matches per round, added together.</p>`:''}${gid==='sts2'?'<p class="muted small">Damage decides the winner. Floors climbed (each floor worth a bit more than the last) and beating the run (+500) are bonuses. Ascension multiplies the gems you earn: +10% per level.</p>':''}`); }
 function showStsGuide(){ modal('Slay the Spire II: what to enter',`<img src="./img/sts2-guide.png" alt="" style="width:100%;border-radius:6px;border:1px solid var(--line)">
   <ol class="small" style="margin:12px 0 0;padding-left:18px;line-height:1.8"><li><b>Floors climbed</b> from the end screen (shared)</li><li><b>Your damage</b> from the meter on <b>Cumulative</b> (each player)</li><li><b>Beat the run?</b> Victory = on (shared)</li><li><b>Ascension</b> level (shared, 0 if none). It boosts gems, not score.</li></ol>`,{wide:true}); }
 function blurInput(){ S._typing=false; if(S._dirty){ setTimeout(()=>{ if(!S._typing&&S.screen==='board') boardScreen(); },120); } }
@@ -2062,7 +2137,8 @@ function refreshBoardLive(){
     const gm=document.getElementById('gems-'+pid); if(gm&&p) gm.innerHTML=gemsRow(p,w[pid]||0); });
   g.game_ids.forEach((_,ri)=>{ const mi=document.getElementById('mini-'+ri); if(mi) mi.innerHTML=miniScores(ri); });
   const sdb=document.getElementById('sdBanner'); if(sdb&&sdActive(g)) sdb.innerHTML=sdBannerHtml();
-  const ri=S.selRound; if(ri==null) return; const blind=blindRound(ri), ws=blind?[]:roundWinners(ri);
+  const ri=S.selRound; if(ri==null) return; if(document.getElementById('bpBody')&&bpOn(metaFor(ri))){ bpRefresh(ri); return; }
+  const blind=blindRound(ri), ws=blind?[]:roundWinners(ri);
   g.player_ids.forEach(pid=>{ const p=profById(pid);
     const sc=document.getElementById(`sc-${ri}-${pid}`); if(sc) sc.innerHTML=(blind&&S.me&&pid!==S.me.id&&isOnlineG())?'?':fmt(scoreAt(ri,pid))+breakdown(ri,pid);
     const wc=document.getElementById(`win-${ri}-${pid}`); if(wc) wc.innerHTML=ws.includes(pid)?`<span class="winchip" style="background:${esc(p.color)}">${ws.length>1?'Tie':'Win'}</span>`:'';
@@ -2083,8 +2159,313 @@ async function setMatchMode(ri,k,mode){ await patchMeta(ri,r=>{ r['mode_'+k]=mod
 function rsTimer(ri){ const m=metaFor(ri);
   if(!m.timerStart) return m.done?'':`<div class="rstimer"><span class="lbl" style="margin:0">1 hour timer</span><button class="btn sm" onclick="patchMeta(${ri},r=>{r.timerStart=Date.now()}).then(()=>selectRound(${ri}))">Start</button></div>`;
   return `<div class="rstimer"><span class="lbl" style="margin:0">Time left</span><span class="rstimer-count" data-start="${m.timerStart}">--:--</span>${m.done?'':`<button class="btn sm ghost" onclick="patchMeta(${ri},r=>{delete r.timerStart}).then(()=>selectRound(${ri}))">Reset</button>`}</div>`; }
-function tickTimers(){ document.querySelectorAll('.rstimer-count').forEach(el=>{ const left=Math.max(0,+el.dataset.start+3600000-Date.now());
+function tickTimers(){ const mmss=ms=>{ const t=Math.floor(ms/1000), h=Math.floor(t/3600), m=Math.floor(t%3600/60), x=String(t%60).padStart(2,'0'); return h?h+':'+String(m).padStart(2,'0')+':'+x:String(m).padStart(2,'0')+':'+x; };
+  document.querySelectorAll('.bp-timer[data-acc]').forEach(el=>{ const t0=+el.dataset.t0||0, el0=(+el.dataset.acc||0)+(t0?Math.max(0,Date.now()-t0):0), left=Math.max(0,+el.dataset.req-el0), drop=el.dataset.drop==='1';
+    el.querySelector('.up').textContent=mmss(el0); const l=el.querySelector('.left'); l.textContent=left?'−'+mmss(left):'✓'; el.classList.toggle('free',!left||drop);
+    if(!left){ const go=document.getElementById(el.dataset.go); if(go) go.disabled=false; } });
+  document.querySelectorAll('.rstimer-count').forEach(el=>{ const left=Math.max(0,+el.dataset.start+3600000-Date.now());
   if(!left){ el.textContent="TIME'S UP"; return; } el.textContent=String(Math.floor(left/60000)).padStart(2,'0')+':'+String(Math.floor(left%60000/1000)).padStart(2,'0'); el.classList.toggle('low',left<300000); }); }
+
+/* =====================================================================
+   RS3 BOSS PATH CHALLENGE (a mode of the RuneScape 3 round)
+   round_meta[ri].bp = {on, pool:[boss], n, s30, full, path:[boss], first:profile_id}
+   scores.raw        = {mil: logged drops in millions, bp:{i,t0,half,cur:[drop],log:[{b,how,drops,t0,t1}],u30,uF,b30,bF,fin,first}}
+   Nothing in the database changes shape: both are new keys inside existing JSON.
+   ===================================================================== */
+function bpMeta(ri){ return metaFor(ri).bp||{}; }
+function bpAnyProgress(ri){ return roundPlayers(ri).some(p=>{ const s=bpState(rawFor(ri,p)); return s.i>0||s.t0||s.acc||s.cur.length||s.half; }); }
+function bpLeft(ri,pid){ const b=bpMeta(ri), s=bpState(rawFor(ri,pid)); return {s30:num(b.s30)+s.b30-s.u30, full:num(b.full)+s.bF-s.uF}; }
+function bpElapsed(s){ return s.acc+(s.t0?Math.max(0,Date.now()-s.t0):0); }   // acc = time banked before a pause, t0 = when it last started running
+function bpFree(s){ if(s.cur.length) return true; return bpElapsed(s)>=(s.half?BP.HALF_MS:BP.FULL_MS); }
+function fmtGp(n){ n=num(n); if(n>=1e9) return (n/1e9).toFixed(2)+'b'; if(n>=1e6) return (n/1e6).toFixed(n>=1e8?0:1)+'m'; if(n>=1e3) return Math.round(n/1e3)+'k'; return String(Math.round(n)); }
+function bpSave(ri,pid,s){ upsertLocal(ri,pid,{...rawFor(ri,pid),mil:Math.round(bpGp(s)/1e4)/100,bp:s}); refreshBoardLive(); bpRefresh(ri); }
+function bpRefresh(ri){ const el=document.getElementById('bpBody'); if(el&&S.selRound===ri&&!S._typing){ el.innerHTML=bpBody(ri); tickTimers(); } }
+function bpMine(ri,pid){ const m=metaFor(ri); if(m.done) return toast('This round is complete'),false; if((m.locks||{})[pid]) return toast('Unlock your score first'),false; if(!canAct(pid)) return false; return true; }
+function bpSay(pid,msg){ sb.from('chat').insert({gauntlet_id:S.gauntlet.id,profile_id:pid,msg}).then(()=>{}); }
+function bpOthers(ri,pid){ return roundPlayers(ri).filter(p=>p!==pid).map(p=>(profById(p)||{}).name||'?'); }
+
+function bpStart(ri,pid){ if(!bpMine(ri,pid)) return; const s=bpState(rawFor(ri,pid)); if(s.fin||s.t0) return; s.t0=Date.now(); bpSave(ri,pid,s); }
+function bpPause(ri,pid){ if(!bpMine(ri,pid)) return; const s=bpState(rawFor(ri,pid)); if(!s.t0) return; s.acc=bpElapsed(s); s.t0=null; bpSave(ri,pid,s); }
+function bpReset(ri,pid){ if(!bpMine(ri,pid)) return; const s=bpState(rawFor(ri,pid)); if(!s.t0&&!s.acc) return; s.acc=0; s.t0=null; bpSave(ri,pid,s); }
+function bpHalf(ri,pid){ if(!bpMine(ri,pid)) return; const s=bpState(rawFor(ri,pid)); if(s.fin||s.half) return;
+  if(bpLeft(ri,pid).s30<1) return toast('No 30-minute skips left'); s.half=true; s.u30++; bpSave(ri,pid,s);
+  const left=Math.max(0,BP.HALF_MS-bpElapsed(s)); toast(left?'30-minute skip used. You can leave in '+Math.ceil(left/60000)+' min.':'30-minute skip used. You can move on.'); }
+function bpFull(ri,pid){ if(!bpMine(ri,pid)) return; const s=bpState(rawFor(ri,pid)); if(s.fin) return;
+  if(bpLeft(ri,pid).full<1) return toast('No Full Skips left');
+  confirmBox('Full Skip','Use a Full Skip on '+esc(bpMeta(ri).path[s.i])+'?','Skip it',()=>bpAdvance(ri,pid,'full')); }
+function bpNext(ri,pid){ if(!bpMine(ri,pid)) return; const s=bpState(rawFor(ri,pid)); if(s.fin) return;
+  if(!bpFree(s)) return toast(s.t0||s.acc?'Not yet: get a drop or wait out the timer':'Start the timer first'); bpAdvance(ri,pid,s.cur.length?'drop':s.half?'half':'time'); }
+async function bpAdvance(ri,pid,how){
+  const path=bpMeta(ri).path||[], s=bpState(rawFor(ri,pid)); if(s.i>=path.length) return;
+  if(how==='full'){ if(s.half){ s.half=false; s.u30--; } s.uF++; }
+  s.log=[...s.log,{b:path[s.i],how,drops:s.cur,t0:s.t0,acc:s.acc,t1:Date.now()}]; s.i++; s.t0=null; s.acc=0; s.half=false; s.cur=[];
+  if(s.i>=path.length){ s.fin=Date.now();
+    await patchMeta(ri,r=>{ const b={...(r.bp||{})}; if(!b.first) b.first=pid; r.bp=b; });
+    s.first=bpMeta(ri).first===pid;
+    bpSay(pid,'finished the Boss Path'+(s.first?' first! (+'+BP.FIRST+' pts)':'')); }
+  bpSave(ri,pid,s);
+}
+async function bpUndo(ri,pid){ if(!bpMine(ri,pid)) return; const s=bpState(rawFor(ri,pid));
+  const unDrop=d=>{ if(d.b30) s.b30=Math.max(0,s.b30-1); if(d.bF) s.bF=Math.max(0,s.bF-1); };
+  if(s.cur.length&&!s.fin){ const d=s.cur[s.cur.length-1]; s.cur=s.cur.slice(0,-1); unDrop(d); toast('Removed '+esc(d.n)); }
+  else if(s.half){ s.half=false; s.u30=Math.max(0,s.u30-1); toast('30-minute skip returned'); }
+  else if(s.log.length){ const e=s.log[s.log.length-1]; s.log=s.log.slice(0,-1); s.i=Math.max(0,s.i-1); s.t0=e.t0||null; s.acc=+e.acc||0; s.cur=e.drops||[]; s.half=e.how==='half';
+    if(e.how==='full') s.uF=Math.max(0,s.uF-1);
+    if(s.fin){ s.fin=null; s.first=false; }   /* the first-finish claim stays yours if you finish again */
+    toast('Back at '+esc(e.b)); }
+  else if(s.t0||s.acc){ s.t0=null; s.acc=0; toast('Timer cleared'); }
+  else return;
+  bpSave(ri,pid,s);
+}
+
+
+/* ---- lobby / setup: saved bosses, the pool, random or draft (works like the food wheel) ---- */
+const BP_DEF={on:false,method:'random',pool:[],n:5,s30:2,full:1};
+function bpShuffle(a){ a=[...a]; for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; }
+function bpHas(list,name){ const k=String(name).toLowerCase(); return (list||[]).some(x=>String(x).toLowerCase()===k); }
+const BP_ALIAS={zilly:'Commander Zilyana',zilyana:'Commander Zilyana',sara:'Commander Zilyana',bandos:'General Graardor',graardor:'General Graardor',kril:"K'ril Tsutsaroth",kree:"Kree'arra",arma:"Kree'arra",armadyl:"Kree'arra",
+  qbd:'Queen Black Dragon',kbd:'King Black Dragon',kq:'Kalphite Queen',kk:'Kalphite King',dks:'Dagannoth Kings',dk:'Dagannoth Kings',aod:'Nex, Angel of Death',rots:'Rise of the Six',rax:'Araxxi',araxxor:'Araxxi',
+  vindy:'Vindicta & Gorvek',vindicta:'Vindicta & Gorvek',greg:'Gregorovic',furies:'Twin Furies',twins:'Twin Furies',glacor:'Arch-Glacor',ag:'Arch-Glacor',hermod:'Hermod, the Spirit of War',kera:'Kerapac',mole:'Giant Mole',
+  rago:'Vorago',zuk:'TzKal-Zuk',jad:'TzTok-Jad and Har-Aken',kiln:'TzTok-Jad and Har-Aken',corp:'Corporeal Beast',chaosele:'Chaos Elemental',bm:'Liberation of Mazcab',yaka:'Liberation of Mazcab',raids:'Liberation of Mazcab',
+  ed1:'Temple of Aminishi',ed2:'Dragonkin Laboratory',ed3:'The Shadow Reef',zammy:'Zamorak, Lord of Chaos',zamorak:'Zamorak, Lord of Chaos',vorkath:'Zemouregal & Vorkath',zemouregal:'Zemouregal & Vorkath',osseous:'Rex Matriarch: Osseous',
+  rex:'Rex Matriarchs',amascut:'Amascut, the Devourer',gate:'The Gate of Elidinis',sanctum:'Sanctum of Rebirth',legios:'Legiones',magister:'The Magister',raksha:'Raksha',rasial:'Rasial, the First Necromancer'};
+/* match what was typed to a boss on the RuneScape Wiki's collection log page, so its drop list connects; null = no match */
+/* each boss's pet, from the wiki's boss collection log page */
+const BP_PETS={"Amascut, the Devourer":"Amaskitty","Araxxi":"Barry","Arch-Glacor":"Gladys","Rise of the Six":"Dharok bobblehead","Chaos Elemental":"Ellie","Commander Zilyana":"Commander Miniana","Corporeal Beast":"Corporeal Puppy","Croesus":"Little Sus",
+  "Dagannoth Kings":"Prime hatchling","Dragonkin Laboratory":"Bisdi","Flesh-hatcher Mhekarnahz":"Flesh-hatchling Mhekarnahz","The Gate of Elidinis":"Edie","General Graardor":"General Awwdor","The Ghrazi Blood Knights":"Lady Karmini","Giant Mole":"Molly",
+  "Gregorovic":"Greg","Helwyr":"Lilwyr","Hermod, the Spirit of War":"Herman","Ivar, King of Bones":"Ivarsson","Kalphite King":"Kalphite Grubling","Kalphite Queen":"Kalphite Grublet","Kerapac":"Kerry","King Black Dragon":"King Black Dragonling",
+  "Kree'arra":"Chick'arra","K'ril Tsutsaroth":"K'ril Tinyroth","Legiones":"Legio Primulus","Liberation of Mazcab":"Lil' Tuzzy","The Magister":"The Minister","Nex":"Nexterminator","Nex, Angel of Death":"Reeves","Queen Black Dragon":"Queen Black Dragonling",
+  "Raksha":"Raklette","Rasial, the First Necromancer":"Miso","Rex Matriarchs":"Pavo","Rex Matriarch: Osseous":"Baby Osseous","Sanctum of Rebirth":"Neffie","Silverquill, the Dreadhog":"Needlemouse","The Shadow Reef":"Ambi","Solak":"Solly","Telos":"Tess",
+  "Temple of Aminishi":"Kuroryu","Twin Furies":"Ava","TzKal-Zuk":"Little Zuk","TzTok-Jad and Har-Aken":"Shrimpy","Vindicta & Gorvek":"Rawrvek","Vorago":"Vitalis","Zamorak, Lord of Chaos":"Zammo the rak","Zemouregal & Vorkath":"Vorki"};
+function bpPetOf(boss){ return BP_PETS[bpExact(boss)||boss]||null; }
+function bpNorm(x){ return String(x||'').toLowerCase().replace(/\(.*?\)/g,'').trim().replace(/^the /,'').replace(/[^a-z0-9]/g,''); }
+function bpWikiNames(){ return [...new Set([...BP_BOSSES,...(bpCache.names||[])])]; }
+function bpExact(name){ const k=bpNorm(name); return k?bpWikiNames().find(x=>bpNorm(x)===k)||null:null; }   // same boss, any spelling of case/punctuation
+function bpResolve(name){ const k=bpNorm(name); if(!k) return null; const all=bpWikiNames();
+  return all.find(x=>bpNorm(x)===k)||BP_ALIAS[k]||all.find(x=>bpNorm(x).startsWith(k))||all.find(x=>k.startsWith(bpNorm(x)))||(k.length>=3?all.find(x=>bpNorm(x).includes(k)):null)||null; }
+function bpClean(name){ return bpExact(name); }   // only wiki bosses are ever saved
+function bpLocalList(){ try{ const l=JSON.parse(localStorage.getItem('gg_bosses')||'null'); return Array.isArray(l)&&l.length?l:null; }catch(e){ return null; } }
+/* saved bosses live in the rs_bosses table; until that table exists they are kept on this device */
+async function loadBosses(){
+  let names=[]; try{ const {data,error}=await sb.from('rs_bosses').select('*').order('name'); if(!error&&data) names=data.map(r=>r.name).filter(Boolean); }catch(e){}
+  const local=bpLocalList()||[]; local.forEach(n=>{ if(!bpHas(names,n)) names.push(n); });
+  try{ await bpLoadLog(); }catch(e){}
+  /* keep only bosses that connect to the wiki, under the wiki's spelling; fix the saved row when the spelling was off */
+  const fixed=[]; names.forEach(n=>{ const c=bpResolve(n); if(!c) return; if(c!==n){ try{ sb.from('rs_bosses').update({name:c}).eq('name',n).then(()=>{},()=>{}); }catch(e){} } if(!bpHas(fixed,c)) fixed.push(c); });
+  S.bosses=fixed.length?fixed:[...BP_SEED]; S._bossesLoaded=true;
+}
+function rememberBoss(name,pid){ name=bpClean(name); if(!name) return name; S.bosses=S.bosses||[];
+  if(!bpHas(S.bosses,name)){ S.bosses.push(name); try{ sb.from('rs_bosses').insert({name,added_by:pid||null}).then(()=>{},()=>{}); }catch(e){} }
+  try{ localStorage.setItem('gg_bosses',JSON.stringify(S.bosses)); }catch(e){}
+  return name; }
+function bpCfg(ctx){ return {...BP_DEF,...((ctx==='local'?setup.bp:((S.gauntlet&&S.gauntlet.lobby)||{}).bp)||{})}; }
+async function saveBp(ctx,fn){
+  if(ctx==='local'){ const b=bpCfg('local'); b.pool=[...(b.pool||[])]; if(fn(b)===false) return; setup.bp=b; bpKeep(b); return setupScreen(); }
+  S._typing=false; const lob=(await fresh('lobby'))||S.gauntlet.lobby||{}; const b={...BP_DEF,...(lob.bp||{})}; b.pool=[...(b.pool||[])]; if(fn(b)===false) return;
+  S.gauntlet.lobby={...(S.gauntlet.lobby||{}),bp:b}; bpKeep(b); await lobbyMerge({bp:b}); if(S.screen==='lobby') lobbyScreen();
+}
+function bpKeep(b){ try{ localStorage.setItem('gg_bp_setup',JSON.stringify({n:b.n,s30:b.s30,full:b.full,method:b.method})); }catch(e){} }
+function bpKept(){ try{ return JSON.parse(localStorage.getItem('gg_bp_setup')||'null')||{}; }catch(e){ return {}; } }
+function bpToggle(ctx,v){ saveBp(ctx,b=>{ if(v&&!b.on) Object.assign(b,bpKept()); b.on=v; }); }
+function bpMethod(ctx,m){ saveBp(ctx,b=>{ b.method=m; }); }
+function bpNum(ctx,key,v){ const lo=key==='n'?1:0, hi=key==='n'?40:20, n=Math.max(lo,Math.min(hi,Math.floor(num(v)))); saveBp(ctx,b=>{ b[key]=n; }); }
+function bpPoolAdd(ctx,name){ name=rememberBoss(name,S.me&&S.me.id); if(!name) return;
+  saveBp(ctx,b=>{ if(bpHas(b.pool,name)){ toast('Already on the list'); return false; } b.pool.push(name); }); }
+async function bpPoolAddInput(ctx){ const i=document.getElementById('bossIn'); if(!i) return; const v=i.value.trim(); if(!v) return; i.value='';
+  try{ await bpLoadLog(); }catch(e){}
+  const ex=bpExact(v); if(ex) return bpPoolAdd(ctx,ex);
+  const r=bpResolve(v); if(!r) return toast('No boss on the RuneScape Wiki matches “'+esc(v)+'”','err');
+  confirmBox('Did you mean '+esc(r)+'?','“'+esc(v)+'” isn\'t a boss name on the RuneScape Wiki.','Yes, add '+esc(r),()=>bpPoolAdd(ctx,r)); }
+function bpPoolRemove(ctx,idx){ saveBp(ctx,b=>{ b.pool.splice(idx,1); }); }
+function bpPoolRandom(ctx){ const b=bpCfg(ctx), left=(S.bosses||[]).filter(x=>!bpHas(b.pool,x)); if(!left.length) return toast('No saved bosses left. Type one in.'); bpPoolAdd(ctx,left[Math.floor(Math.random()*left.length)]); }
+function bpPoolAll(ctx){ saveBp(ctx,b=>{ (S.bosses||[]).forEach(x=>{ if(!bpHas(b.pool,x)) b.pool.push(x); }); }); }
+function bpSetupHtml(ctx){
+  const b=bpCfg(ctx), host=ctx==='local'||isHost();
+  if(!S._bossesLoaded&&!S._bossesLoading){ S._bossesLoading=true; loadBosses().then(()=>{ S._bossesLoading=false; if(ctx==='local'){ if(S.screen==='setup') setupScreen(); } else if(S.screen==='lobby'&&!S._typing) lobbyScreen(); }); }
+  const saved=S.bosses||[], pool=b.pool||[], n=num(b.n)||5;
+  if(!defById(BP_GID)) return `<div class="panel-h"><h3>RS3 Boss Path</h3></div><div class="note">Not set up yet. Run supabase-boss-path.sql once in Supabase.</div>`;
+  const head=`<div class="panel-h"><h3>RS3 Boss Path</h3></div>
+    <label class="switch" style="margin-bottom:12px"><input type="checkbox" ${b.on?'checked':''} ${host?'':'disabled'} onchange="bpToggle('${ctx}',this.checked)"><span class="track"></span><span class="small">Include a Boss Path round</span></label>`;
+  if(!b.on) return head+`<div class="note">Its own round, separate from RuneScape 3. On: it can be drafted, and a random lineup gets one.</div>`;
+  const nums=`<div class="row" style="gap:14px;align-items:flex-end;margin-bottom:12px">${[['n','Bosses on the path',n],['s30','30-min skips each',num(b.s30)],['full','Full Skips each',num(b.full)]].map(([k,l,v])=>`<div class="field" style="margin:0"><label class="lbl">${l}</label><input type="number" min="${k==='n'?1:0}" style="width:96px" value="${v}" ${host?'':'disabled'} onfocus="S._typing=true" onblur="S._typing=false" onchange="bpNum('${ctx}','${k}',this.value)"></div>`).join('')}</div>`;
+  const method=`<div class="field"><label class="lbl">How bosses are picked</label><div class="seg">
+      <button class="${b.method!=='draft'?'on':''}" ${host?'':'disabled'} onclick="bpMethod('${ctx}','random')">Add in lobby</button>
+      <button class="${b.method==='draft'?'on':''}" ${host?'':'disabled'} onclick="bpMethod('${ctx}','draft')">Draft</button></div></div>`;
+  if(b.method==='draft') return head+method+nums+`<div class="note">Each draft pick includes a boss. The drafted bosses go on the path in a random order${n?`; if fewer than ${n} get drafted, the rest come from the saved list`:''}.</div>`;
+  const all=[...saved]; pool.forEach(x=>{ if(!bpHas(all,x)) all.push(x); }); all.sort((a,b)=>a.localeCompare(b));
+  return head+method+nums+`<div class="bp-picktop"><span><b>${pool.length}</b> of ${all.length} selected</span><span class="small muted">path: ${n}</span>
+      <span class="spacer"></span><a href="#" class="small" onclick="event.preventDefault();bpPoolAll('${ctx}')">Select all</a><a href="#" class="small" onclick="event.preventDefault();bpPoolClear('${ctx}')">Clear</a></div>
+    <div class="bp-pick">${all.map(x=>{ const on=bpHas(pool,x); return `<button class="bp-opt ${on?'on':''}" aria-pressed="${on}" onclick="bpPoolToggle('${ctx}',decodeURIComponent('${encodeURIComponent(x)}'))"><span class="box">${on?'✓':''}</span><span class="nm">${esc(x)}</span></button>`; }).join('')}</div>
+    <div class="row" style="gap:8px;flex-wrap:nowrap;max-width:560px;margin-top:12px"><input type="text" id="bossIn" style="flex:1;min-width:0" list="bossList" placeholder="Add boss" maxlength="40" onfocus="S._typing=true" onblur="S._typing=false" onkeydown="if(event.key==='Enter')bpPoolAddInput('${ctx}')">
+      <datalist id="bossList">${BP_BOSSES.filter(x=>!bpHas(all,x)).map(x=>`<option value="${esc(x)}">`).join('')}</datalist>
+      <button class="btn sm" onclick="bpPoolAddInput('${ctx}')">Add</button><button class="btn sm blue" onclick="bpPoolRandom('${ctx}')">Random boss</button></div>`;
+}
+function bpPoolToggle(ctx,name){ saveBp(ctx,b=>{ const k=b.pool.findIndex(x=>String(x).toLowerCase()===String(name).toLowerCase()); if(k>=0) b.pool.splice(k,1); else b.pool.push(name); }); }
+function bpPoolClear(ctx){ saveBp(ctx,b=>{ b.pool=[]; }); }
+/* draft picker: the same list, one choice; bosses someone already drafted are marked */
+function dpBossGrid(taken){ const all=[...(S.bosses||[])].sort((a,b)=>a.localeCompare(b)), cur=String((window._dp||{}).boss||'').toLowerCase();
+  return all.map(x=>{ const t=bpHas(taken,x), on=x.toLowerCase()===cur; return `<button class="bp-opt radio ${on?'on':''} ${t?'taken':''}" ${t?'disabled':''} onclick="dpPickBoss(decodeURIComponent('${encodeURIComponent(x)}'))"><span class="box">${on?'✓':''}</span><span class="nm">${esc(x)}</span>${t?'<span class="tk">drafted</span>':''}</button>`; }).join(''); }
+function dpPickBoss(name){ window._dp.boss=name; if(!bpHas(S.bosses,name)) S.bosses=[...(S.bosses||[]),name]; const i=document.getElementById('dpBoss'); if(i) i.value=''; dpBossRefresh(); }
+function dpBossRefresh(){ const el=document.getElementById('dpBossGrid'); if(el) el.innerHTML=dpBossGrid(window._dpTaken||[]); const c=document.getElementById('dpBossNow'); if(c){ const v=String(window._dp.boss||'').trim(); c.innerHTML=v?`Your boss: <b>${esc(v)}</b>`:'No boss picked yet'; } }
+/* called when the gauntlet starts: stamp every RuneScape 3 round with its own rolled path */
+function bpBuildPath(cfg,drafted){
+  const chosen=[]; (drafted||[]).filter(Boolean).forEach(x=>{ if(!bpHas(chosen,x)) chosen.push(x); });
+  const n=Math.max(1,num(cfg.n)||5), fill=src=>{ const l=bpShuffle((src||[]).filter(x=>!bpHas(chosen,x))); while(chosen.length<n&&l.length) chosen.push(l.shift()); };
+  if(cfg.method!=='draft') fill(cfg.pool); fill(S.bosses||BP_SEED); return bpShuffle(chosen);
+}
+function bpStampMeta(gameIds,cfg,drafted){ const rm={}; cfg=cfg||BP_DEF;
+  gameIds.forEach((gid,i)=>{ if(gid!==BP_GID) return; const path=bpBuildPath(cfg,drafted); if(path.length) rm[i]={bp:{on:true,n:path.length,s30:num(cfg.s30),full:num(cfg.full),path}}; }); return rm; }
+function bpEnsure(ids,cfg){ if(cfg&&cfg.on&&ids.length&&!ids.includes(BP_GID)&&defById(BP_GID)) ids[Math.floor(Math.random()*ids.length)]=BP_GID; return ids; }
+function bpDraftOn(ctx){ const b=bpCfg(ctx); return !!(b.on&&b.method==='draft'); }
+function dpRandomBoss(){ const l=(S.bosses||[]).filter(x=>!bpHas(window._dpTaken||[],x)); if(!l.length) return toast('No saved bosses left. Type one in.'); dpPickBoss(l[Math.floor(Math.random()*l.length)]); }
+
+/* ---- RuneScape Wiki: boss collection logs + Grand Exchange prices ---- */
+const bpCache={log:null,price:{}};
+async function bpLoadLog(){
+  if(bpCache.log) return bpCache.log;
+  try{ const c=JSON.parse(localStorage.getItem('gg_bplog_v2')||'null'); if(c&&Date.now()-c.t<7*864e5&&Object.keys(c.d).length>10){ bpCache.log=c.d; bpCache.names=c.names||[]; return c.d; } }catch(e){}
+  const r=await fetch(BP_WIKI+'?action=parse&page=Boss_collection_log&prop=text&format=json&formatversion=2&origin=*'); const j=await r.json();
+  const doc=new DOMParser().parseFromString(j.parse.text,'text/html'), d={}, names=[];
+  doc.querySelectorAll('h4').forEach(h=>{ const items=[]; let n=(h.closest('.mw-heading')||h).nextElementSibling;
+    while(n&&!/^H[1-4]$/.test(n.tagName)&&!n.classList.contains('mw-heading')){ n.querySelectorAll('tr[data-rowid]').forEach(tr=>{ const v=tr.getAttribute('data-rowid'); if(v&&!items.includes(v)) items.push(v); }); n=n.nextElementSibling; }
+    if(items.length){ d[h.textContent.trim().toLowerCase()]=items; names.push(h.textContent.trim()); } });
+  bpCache.log=d; bpCache.names=names; try{ localStorage.setItem('gg_bplog_v2',JSON.stringify({t:Date.now(),d,names})); }catch(e){}
+  return d;
+}
+function bpLogFor(d,boss){ const k=String(boss).toLowerCase().trim(); if(d[k]) return d[k];
+  const b=k.replace(/\(.*?\)/g,'').replace(/^the /,'').trim(), keys=Object.keys(d); if(!b) return [];
+  const hit=keys.find(x=>x===b)||keys.find(x=>x.replace(/^the /,'').startsWith(b))||keys.find(x=>b.startsWith(x.replace(/^the /,'')))||keys.find(x=>x.includes(b));
+  return hit?d[hit]:[]; }
+/* Untradeable drops valued from the tradeable items they make, same sums as the RuneScape Wiki.
+   Each entry lists one or more ways to work it out, {item:quantity,...} divided by the last number; the best one counts. */
+const BP_LEG=[[{'Spider leg':1},3]];
+const BP_ORB=[[{'Seren godbow':1,'Dormant Seren godbow':-1},3],[{'Staff of Sliske':1,'Dormant staff of Sliske':-1},3],[{'Zaros godsword':1,'Dormant Zaros godsword':-1},3]];
+const BP_SIGNET=[[{'Ascension crossbow':1,'Dragon crossbow':-1,'Ascension shard':-100},6]];
+const BP_DERIVED={
+  'spider leg top':BP_LEG,'spider leg middle':BP_LEG,'spider leg bottom':BP_LEG,
+  "araxxi's fang":[[{'Noxious scythe':1,'Spider leg':-1},1]],
+  "araxxi's eye":[[{'Noxious staff':1,'Spider leg':-1},1]],
+  "araxxi's web":[[{'Noxious longbow':1,'Spider leg':-1},1]],
+  'frozen core of leng':[[{'Dark Shard of Leng':1,'Dark ice shard':-1},1],[{'Dark Sliver of Leng':1,'Dark ice sliver':-1},1]],
+  'leng artefact':[[{'Enhanced nightmare gauntlets':1,'Nightmare gauntlets':-1},1],[{"Enhanced Kerapac's wrist wraps":1,"Kerapac's wrist wraps":-1},1],[{'Enhanced gloves of passage':1,'Gloves of passage':-1,'Necronium bar':-10},1]],
+  'orb of pure anima':BP_ORB,'orb of volcanic anima':BP_ORB,'orb of corrupted anima':BP_ORB,
+  'ascension signet i':BP_SIGNET,'ascension signet ii':BP_SIGNET,'ascension signet iii':BP_SIGNET,'ascension signet iv':BP_SIGNET,'ascension signet v':BP_SIGNET,'ascension signet vi':BP_SIGNET,
+  /* 300 scraps make a khopesh and a phylactery gives 10 on average, so 30 of them */
+  'phylactery':[[{'Khopesh of Tumeken':1,'Khopesh of the Kharidian':-1},30],[{'Khopesh of Elidinis':1,'Off-hand khopesh of the Kharidian':-1},30]]
+};
+function bpDerivedOf(n){ return BP_DERIVED[String(n).toLowerCase()]||null; }
+async function bpPrices(names){
+  await bpFetchPrices(names);
+  const der=names.filter(n=>bpCache.price[n]==null&&bpDerivedOf(n)); if(!der.length) return bpCache.price;
+  await bpFetchPrices(der.flatMap(n=>bpDerivedOf(n).flatMap(([parts])=>Object.keys(parts))));
+  der.forEach(n=>{ const vals=bpDerivedOf(n).filter(([parts])=>Object.keys(parts).every(k=>bpCache.price[k]!=null))
+      .map(([parts,div])=>Object.entries(parts).reduce((t,[k,q])=>t+bpCache.price[k]*q,0)/div);
+    if(vals.length) bpCache.price[n]=Math.max(0,Math.round(Math.max(...vals))); });
+  return bpCache.price;
+}
+async function bpFetchPrices(names){
+  const need=[...new Set(names)].filter(n=>!(n in bpCache.price));
+  for(let i=0;i<need.length;i+=40){ const part=need.slice(i,i+40);
+    try{ const r=await fetch(BP_GE+'?name='+encodeURIComponent(part.join('|'))); const j=await r.json();
+      part.forEach(n=>{ bpCache.price[n]=j&&j[n]&&j[n].price!=null?num(j[n].price):null; }); }
+    catch(e){ part.forEach(n=>{ if(part.length===1) bpCache.price[n]=null; }); if(part.length>1){ for(const n of part){ try{ const r=await fetch(BP_GE+'?name='+encodeURIComponent(n)); const j=await r.json(); bpCache.price[n]=j&&j[n]&&j[n].price!=null?num(j[n].price):null; }catch(e2){ bpCache.price[n]=null; } } } }
+  }
+  return bpCache.price;
+}
+function bpDropModal(ri,pid){
+  if(!bpMine(ri,pid)) return; const s=bpState(rawFor(ri,pid)), boss=(bpMeta(ri).path||[])[s.i]; if(!boss||s.fin) return;
+  window._bp={ri,pid,boss,items:null,extra:[],pick:null,err:false};
+  modal('Log a drop',`<p class="muted small" style="margin-top:0">${esc(boss)} · GE prices from the RuneScape Wiki</p>
+    <div class="field" style="margin-bottom:10px"><input type="text" id="bpQ" placeholder="Search drops…" autocomplete="off" style="width:100%" oninput="bpDropFilter()"></div>
+    <div id="bpList" class="bp-items"><div class="muted small">Loading the drop log…</div></div><div id="bpPick"></div>`,{wide:true});
+  setTimeout(()=>document.getElementById('bpQ')?.focus(),50);
+  bpLoadLog().then(async d=>{ const st=window._bp; if(!st||st.boss!==boss) return; st.items=bpLogFor(d,boss); bpDropFilter(); await bpPrices(st.items); if(window._bp===st) bpDropFilter(); })
+    .catch(()=>{ const st=window._bp; if(st){ st.items=[]; st.err=true; bpDropFilter(); } });
+}
+let bpSearchT=null;
+function bpDropFilter(){
+  const st=window._bp, el=document.getElementById('bpList'); if(!st||!el) return; const q=(document.getElementById('bpQ').value||'').trim().toLowerCase();
+  const row=(n,src,i)=>{ const p=bpCache.price[n]; return `<button class="bp-item ${st.pick===n?'on':''}" onclick="bpPickItem('${src}',${i})"><span>${esc(n)}</span><span class="gp">${n in bpCache.price?(p!=null?fmtGp(p)+' gp':'not on the GE'):'…'}</span></button>`; };
+  if(st.items===null) return;
+  const own=st.items.map((n,i)=>[n,i]).filter(([n])=>(!q||n.toLowerCase().includes(q))&&n!==bpPetOf(st.boss));
+  const extra=st.extra.map((n,i)=>[n,i]).filter(([n])=>!st.items.includes(n));
+  const pet=bpPetOf(st.boss), petRow=pet&&(!q||'pet'.includes(q)||pet.toLowerCase().includes(q))?`<button class="bp-item ${st.pet?'on':''}" onclick="bpPickPet()"><span><b>Pet</b></span><span class="gp">${esc(pet)}</span></button>`:'';
+  el.innerHTML=petRow+(own.length?own.map(([n,i])=>row(n,'items',i)).join(''):`<div class="muted small">${st.err?'Couldn\'t load the boss log from the wiki. Type an item name to search for it.':st.items.length?'Nothing in this boss\'s log matches.':'No log found for this boss. Type an item name to search the wiki.'}</div>`)
+    +(extra.length?`<div class="tiny muted" style="margin:8px 0 2px;letter-spacing:.14em;text-transform:uppercase">Other items on the wiki</div>`+extra.map(([n,i])=>row(n,'extra',i)).join(''):'');
+  const typed=(document.getElementById('bpQ').value||'').trim().slice(0,60);
+  if(typed.length>=2&&!st.items.concat(st.extra).some(n=>n.toLowerCase()===q)){ st.typed=[typed]; if(!(typed in bpCache.price)) bpCache.price[typed]=null;
+    el.innerHTML+=`<button class="bp-item ${st.pick===typed?'on':''}" onclick="bpPickItem('typed',0)"><span>Add “${esc(typed)}” as typed</span><span class="gp">enter the value</span></button>`; }
+  clearTimeout(bpSearchT);
+  if(q.length>=3&&st.q!==q) bpSearchT=setTimeout(async()=>{ st.q=q;
+    try{ const r=await fetch(BP_WIKI+'?action=opensearch&search='+encodeURIComponent(q)+'&limit=8&namespace=0&format=json&origin=*'); const j=await r.json(); if(window._bp!==st) return;
+      st.extra=(j[1]||[]).slice(0,8); bpDropFilter(); await bpPrices(st.extra); if(window._bp===st) bpDropFilter(); }catch(e){} },350);
+}
+function bpPickPet(){ const st=window._bp; if(!st) return; const pet=bpPetOf(st.boss); if(!pet) return; st.pick=pet; st.pet=true; if(!(pet in bpCache.price)) bpCache.price[pet]=null; bpDropFilter();
+  document.getElementById('bpPick').innerHTML=`<div class="bp-confirm"><b>${esc(pet)}</b><span class="small muted">Pet · +1 Full Skip</span><input type="hidden" id="bpQty" value="1"><span class="spacer"></span><button class="btn primary" onclick="bpConfirmDrop(this)">Log it</button></div>`; }
+function bpPickItem(src,i){ const st=window._bp; if(!st) return; const n=st[src][i]; if(!n) return; st.pick=n; st.pet=n===bpPetOf(st.boss); bpDropFilter();
+  const p=bpCache.price[n];
+  document.getElementById('bpPick').innerHTML=`<div class="bp-confirm"><b>${esc(n)}</b>
+    <label class="row" style="gap:6px"><span class="lbl" style="margin:0">Qty</span><input type="number" id="bpQty" min="1" value="1" style="width:76px"></label>
+    ${p==null?`<label class="row" style="gap:6px"><span class="lbl" style="margin:0">Value (gp)</span><input type="number" id="bpVal" min="0" value="0" style="width:130px" title="No Grand Exchange price. Leave 0 for untradeable items."></label>`:`<span class="gp">${fmt(p)} gp each</span>`}
+    ${st.pet?'<span class="small muted">Pet · +1 Full Skip</span>':''}
+    <span class="spacer"></span><button class="btn primary" onclick="bpConfirmDrop(this)">Log it</button></div>`; }
+function bpConfirmDrop(btn){
+  const st=window._bp; if(!st||!st.pick) return; const {ri,pid,boss}=st; if(!bpMine(ri,pid)) return;
+  const s=bpState(rawFor(ri,pid)); if((bpMeta(ri).path||[])[s.i]!==boss) return closeModal(btn);
+  const q=Math.max(1,Math.floor(num(document.getElementById('bpQty').value))||1), pv=bpCache.price[st.pick];
+  const gp=pv!=null?pv:Math.max(0,Math.floor(num((document.getElementById('bpVal')||{}).value))), pet=!!st.pet;
+  const d={n:st.pick,gp,q}; if(pv==null) d.manual=true; const who=bpOthers(ri,pid), owe=who.length?' '+who.join(' & ')+(who.length>1?' owe':' owes')+' a shot!':'';
+  const me=(profById(pid)||{}).name||'?'; let msg='logged '+(q>1?q+' x ':'')+st.pick+' ('+fmtGp(gp*q)+' gp) at '+boss+'.';
+  if(pet){ d.pet=true; d.bF=true; s.bF++; msg+=' Pet: +1 Full Skip.'; }
+  if(gp*q>=BP.BONUS_GP){ d.b30=true; s.b30++; msg+=' 50m+ drop: +1 30-minute skip.'; }
+  if(d.bF||d.b30){ msg+=owe; toast(esc(me)+' earned a bonus skip.'+esc(owe)); } else toast('Logged '+esc(st.pick)+' · '+fmtGp(gp*q)+' gp');
+  s.cur=[...s.cur,d]; closeModal(btn); window._bp=null; bpSave(ri,pid,s); bpSay(pid,msg);
+}
+
+/* ---- the panel ---- */
+function showBpRules(ri){ const b=bpMeta(ri), n=(b.path||[]).length||num(b.n)||5;
+  modal('Boss Path Challenge',`<ol class="small" style="margin:0;padding-left:18px;line-height:1.8">
+    <li>The path of ${n} bosses is set in the lobby, in a random order. Everyone gets the same path.</li>
+    <li>You can't leave a boss until you get a drop from its collection log or you've been there 1 hour.</li>
+    <li><b>30-minute skip</b> (${num(b.s30)} each): leave after 30 minutes instead. Use it any time, even mid-timer.</li>
+    <li><b>Full Skip</b> (${num(b.full)} each): move on right away.</li>
+    <li>Boss pet: +1 Full Skip. A drop worth 50m+: +1 30-minute skip. Either one means everyone else takes a shot.</li>
+    <li><b>Score:</b> ${fmt(BP.PATH)} points split across the path (${fmt(Math.round(BP.PATH/n))} per boss), plus a loot bonus at each boss that grows with the drop's value but is always less than one boss (${fmt(Math.round(BP.PATH/n*BP.DROP_FRAC))} at ${fmtGp(BP.DROP_FULL)}+), plus ${BP.FIRST} for finishing the path first.</li>
+    <li><b>Gems:</b> logged drops pay ${BP.GEM_PER_MIL} gems per million gp (up to ${fmt(BP.GEM_MAX)} a drop) when the round is completed, on top of the usual round gems.</li></ol>`); }
+function bpBody(ri){ const b=bpMeta(ri); return b.path&&b.path.length?bpBoard(ri):'<div class="note">No boss path was set for this round.</div>'; }
+function bpShowDrops(ri,pid,k){ const s=bpState(rawFor(ri,pid)), drops=k<s.i?((s.log[k]||{}).drops||[]):s.cur, p=profById(pid)||{}, boss=(bpMeta(ri).path||[])[k]||'';
+  modal(esc(boss),`<div class="small muted" style="margin-bottom:8px">${esc(p.name||'')}</div><div class="bp-items">${drops.map(d=>`<div class="bp-item" style="cursor:default"><span>${esc((num(d.q)>1?d.q+' x ':'')+d.n)}${d.pet?' <span class="tiny muted">pet</span>':''}</span><span class="gp">${fmtGp(num(d.gp)*(num(d.q)||1))} gp</span></div>`).join('')||'<div class="muted small">No drops logged.</div>'}</div>`); }
+const BP_HOW={drop:'Drop',time:'1 hr',half:'30 min skip',full:'Full Skip'};
+function bpBoard(ri){
+  const m=metaFor(ri), b=m.bp, path=b.path, done=!!m.done, locks=m.locks||{}, ps=roundPlayers(ri).map(profById).filter(Boolean), ws=roundWinners(ri);
+  const st=ps.map(p=>({p,s:bpState(rawFor(ri,p.id))}));
+  const cards=st.map(({p,s})=>{ const left=bpLeft(ri,p.id), act=canAct(p.id)&&!done&&!locks[p.id], free=bpFree(s), gp=bpGp(s), i=Math.min(s.i,path.length), fin=!!s.fin||i>=path.length, req=s.half?BP.HALF_MS:BP.FULL_MS;
+    const canUndo=act&&(s.log.length||s.cur.length||s.half||s.t0||s.acc);
+    return `<div class="bp-col ${ws.includes(p.id)?'lead':''}" style="--pc:${esc(p.color)}">
+      <div class="bp-head">${avatar(p,34,{crest:false})}<div style="min-width:0">${nameHtml(p)}${locks[p.id]?' <span class="tiny" style="color:var(--green)">✓</span>':''}
+        <div class="tiny muted">${i}/${path.length} bosses · ${fmtGp(gp)} gp${bpDropGems(s)?' · +'+fmt(bpDropGems(s))+' gems':''}${s.fin?(s.first?' · finished first':' · finished'):''}</div></div>
+        <span class="spacer"></span><div class="sc" id="sc-${ri}-${p.id}" style="color:${esc(p.color)}">${fmt(scoreAt(ri,p.id))}${breakdown(ri,p.id)}</div><span id="win-${ri}-${p.id}">${ws.includes(p.id)?`<span class="winchip" style="background:${esc(p.color)}">${ws.length>1?'Tie':'Win'}</span>`:''}</span></div>
+      <div class="bp-prog">${path.map((_,k)=>`<i class="${k<i?'on':k===i&&!fin?'at':''}"></i>`).join('')}</div>
+      ${fin?`<div class="bp-now"><span class="tiny muted">Path complete</span></div>`:`<div class="bp-now"><span class="tiny muted">${i+1}/${path.length}</span><b>${esc(path[i])}</b>
+        <span class="bp-timer ${s.t0?'':'idle'}" data-acc="${s.acc}" data-t0="${s.t0||''}" data-req="${req}" data-drop="${s.cur.length?1:0}" data-go="bpgo-${ri}-${p.id}">
+          ${act?`${s.t0?`<button class="bp-mini ic" title="Pause" onclick="bpPause(${ri},'${p.id}')">❚❚</button>`:`<button class="bp-mini ic go" title="Start" onclick="bpStart(${ri},'${p.id}')">▶</button>`}<button class="bp-mini ic" title="Reset" ${s.t0||s.acc?'':'disabled'} onclick="bpReset(${ri},'${p.id}')">↺</button>`:''}<span class="up">00:00</span><span class="left"></span></span></div>
+      ${act?`<div class="bp-acts"><button class="btn sm blue" onclick="bpDropModal(${ri},'${p.id}')">Log a drop</button>
+        <button class="btn sm primary" id="bpgo-${ri}-${p.id}" ${free?'':'disabled'} onclick="bpNext(${ri},'${p.id}')">${i===path.length-1?'Finish path':'Next boss'}</button></div>`:''}`}
+      <div class="bp-foot"><span class="tiny muted">Skips</span>
+        ${act&&!fin?`<button class="bp-mini" ${s.half||left.s30<1?'disabled':''} onclick="bpHalf(${ri},'${p.id}')">30-min · ${left.s30}</button><button class="bp-mini" ${left.full<1?'disabled':''} onclick="bpFull(${ri},'${p.id}')">Full · ${left.full}</button>`
+          :`<span class="tiny muted">30-min · ${left.s30} &nbsp; Full · ${left.full}</span>`}
+        <span class="spacer"></span>${canUndo?`<button class="bp-mini" onclick="bpUndo(${ri},'${p.id}')">Undo</button>`:''}</div></div>`; }).join('');
+  /* one shared ladder: a row per boss, a column per player, so rows always line up */
+  const cell=(s,k,p)=>{ const i=Math.min(s.i,path.length);
+    if(k<i){ const e=s.log[k]||{how:'time',drops:[]}, dg=(e.drops||[]).reduce((t,d)=>t+num(d.gp)*(num(d.q)||1),0), names=(e.drops||[]).map(d=>(num(d.q)>1?d.q+' x ':'')+d.n).join(', ');
+      return `<td class="done ${names?'click':''}" ${names?`onclick="bpShowDrops(${ri},'${p.id}',${k})"`:''}><span class="tick" style="background:${esc(p.color)}">✓</span>${BP_HOW[e.how]||''}${dg?` <b>${fmtGp(dg)}</b>`:''}</td>`; }
+    if(k===i&&!s.fin) return `<td class="at ${s.cur.length?'click':''}" style="--pc:${esc(p.color)}" ${s.cur.length?`onclick="bpShowDrops(${ri},'${p.id}',${k})"`:''}><span class="dot" style="background:${esc(p.color)}"></span>Here${s.cur.length?' · <b>'+fmtGp(s.cur.reduce((t,d)=>t+num(d.gp)*(num(d.q)||1),0))+'</b>':''}</td>`;
+    return `<td class="todo">·</td>`; };
+  const ladder=`<div style="overflow-x:auto"><table class="bp-ladder"><thead><tr><th class="l">Path</th>${ps.map(p=>`<th style="color:${esc(p.color)}">${esc(p.name)}</th>`).join('')}</tr></thead>
+    <tbody>${path.map((name,k)=>`<tr><td class="l"><span class="n">${k+1}</span>${esc(name)}</td>${st.map(({p,s})=>cell(s,k,p)).join('')}</tr>`).join('')}
+    <tr class="end"><td class="l"><span class="n"></span>Finish</td>${st.map(({p,s})=>`<td>${s.fin?(s.first?'<b>1st</b>':'Done'):''}</td>`).join('')}</tr></tbody></table></div>`;
+  return `<div class="bp-cols">${cards}</div>${ladder}`;
+}
 
 /* ---------- locks, wagers, round complete ---------- */
 function lockBar(ri){
@@ -2112,11 +2493,15 @@ async function roundComplete(ri){
   await flushSaves();
   const r={...metaFor(ri)}; r.done=true; await settleWagers(ri,r);
   await patchMeta(ri,x=>Object.assign(x,r));
-  await awardRound(ri);
+  await awardRound(ri); await bpAwardGems(ri);
   if(!isOnlineG()){ boardScreen(); celebrateRound(ri); }
   if(isSDRound(ri)){ if(sdAllDone()) setTimeout(finishSD,isOnlineG()?2200:1800); return; }
   const st=spinState(ri); if(st&&st.canSpin) setTimeout(()=>openSpin(ri),1800);
 }
+/* Boss Path loot pays gems when the round is completed; gg_ledger pays each player once per round, so a reopened round can't pay twice */
+async function bpAwardGems(ri){ const g=S.gauntlet; if(g.game_ids[ri]!==BP_GID) return;
+  for(const pid of roundPlayers(ri)){ const amt=bpDropGems(bpState(rawFor(ri,pid))); if(amt>0){ const {error}=await sb.rpc('gg_ledger',{p:pid,g:g.id,ri,why:'bp_drops',amt,pay:true,is_backfill:false}); if(error) console.warn('boss path gems',error); } }
+  try{ await refreshProfiles(); refreshGems(); }catch(e){} }
 async function reopenRound(ri){ await patchMeta(ri,r=>{ r.done=false; }); toast('Round reopened. Gems already paid for it stay paid.'); boardScreen(); }
 async function settleWagers(ri,r){
   const entries=Object.entries(r.wagers||{}); if(!entries.length||r.wagersPaid) return;
@@ -2208,7 +2593,7 @@ async function applyRounds(list){
   const {data}=await sb.from('scores').select('*').eq('gauntlet_id',g.id); S.scores=data||[]; return true;
 }
 
-/* ---------- power-ups (cheaper now, and they keep scores on the right rounds) ---------- */
+/* ---------- power-ups (they keep scores on the right rounds) ---------- */
 function openPowerups(){
   const g=S.gauntlet, c=S.me?S.me.coins||0:0, anyScores=S.scores.some(s=>Object.keys(s.raw||{}).length);
   const P=[['reroll','Re-roll a round','Swap one round for a random game.'],['replay','Re-play a round','Add a repeat of any round at the end.'],
@@ -2606,12 +2991,14 @@ async function hiscoresScreen(opt){
   if(S.screen!=='hiscores') return;
   if(v==='player') return playerPage(S._hsPlayer||S.me.id);
   if(v==='compare') return comparePage();
+  if(v==='wrapped') return wrappedPage();
   hsTable(v==='game'?(S._hsGame||(S.defs[0]||{}).id):null);
 }
 function hsTabs(active){ return `<div class="tabs"><button class="tab ${active==='overall'?'on':''}" onclick="S._hsView='overall';hsTable(null)">Overall</button>
   <button class="tab ${active==='game'?'on':''}" onclick="S._hsView='game';hsTable(S._hsGame||'${(S.defs[0]||{}).id}')">By game</button>
   <button class="tab ${active==='player'?'on':''}" onclick="showPlayer(S._hsPlayer||S.me.id)">Player</button>
-  <button class="tab ${active==='compare'?'on':''}" onclick="S._hsView='compare';comparePage()">Compare</button></div>`; }
+  <button class="tab ${active==='compare'?'on':''}" onclick="S._hsView='compare';comparePage()">Compare</button>
+  <button class="tab ${active==='wrapped'?'on':''}" onclick="S._hsView='wrapped';wrappedPage()">Wrapped</button></div>`; }
 function hsTable(gid){
   const H=S.hs; S._hsView=gid?'game':'overall'; if(gid) S._hsGame=gid;
   const sel=`<div class="row" style="margin-bottom:14px"><label class="lbl" style="margin:0">Skill</label><select style="max-width:260px" onchange="this.value?hsTable(this.value):hsTable(null)"><option value="" ${gid?'':'selected'}>Overall</option>${S.defs.map(d=>`<option value="${d.id}" ${d.id===gid?'selected':''}>${esc(d.name)}</option>`).join('')}</select></div>`;
@@ -2625,6 +3012,91 @@ function hsTable(gid){
       ${rows.length?rows.map(([pid,o])=>{const p=profById(pid);if(!p)return'';return `<tr class="click" onclick="showPlayer('${pid}')"><td class="n">${o.rank<=3?medalImg(o.rank,gid):o.rank}</td><td class="l"><div class="who-cell">${avatar(p,34)}${nameHtml(p)}</div></td><td class="n gold">${fmt(o.best)}</td><td class="n">${fmt(o.avg)}</td><td class="n">${o.n}</td><td class="n">${o.wins}</td></tr>`;}).join(''):'<tr><td colspan="6" class="empty">No rounds played yet.</td></tr>'}</tbody></table>
       ${top.length?`<div class="panel-h" style="margin-top:22px"><h3>Top 5 single rounds</h3></div><table class="hs-tbl"><tbody>${top.map(({r,v},i)=>{const p=profById(r.profile_id);return `<tr><td class="n" style="width:60px">${i<3?medalImg(i+1,gid):i+1}</td><td class="l"><div class="who-cell">${p?avatar(p,30,{crest:false})+nameHtml(p):'?'}${r.is_sd?' <span class="pill red">SD</span>':''}</div></td><td class="n gold">${fmt(v)}</td><td class="small muted">${fmtDate(r.created_at)}</td></tr>`;}).join('')}</tbody></table>`:''}`; }
   app().innerHTML=`<div class="page-title"><h1>HiScores</h1></div>${hsTabs(gid?'game':'overall')}<div class="panel">${sel}${table}</div>`;
+}
+/* ---------- Gauntlet Wrapped: a year or a quarter in review (read-only, built from results + scores) ---------- */
+function wrPeriod(y,q){ const a=q?new Date(y,(q-1)*3,1):new Date(y,0,1), b=q?new Date(y,q*3,1):new Date(y+1,0,1); return {a,b,label:q?`Q${q} ${y}`:String(y),over:Date.now()>=b.getTime()}; }
+function wrStats(y,q){
+  const H=S.hs, P=wrPeriod(y,q), inP=d=>{ const t=new Date(d).getTime(); return t>=P.a.getTime()&&t<P.b.getTime(); };
+  const res=H.res.filter(r=>!r.sudden_death&&r.finished_at&&inP(r.finished_at)).sort((a,b)=>new Date(a.finished_at)-new Date(b.finished_at));
+  const gids=new Set(res.map(r=>r.gauntlet_id)), scores=H.scores.filter(r=>gids.has(r.gauntlet_id));
+  const pl={}; const get=pid=>pl[pid]=pl[pid]||{wins:0,played:0,pts:0,rw:0,rounds:0,sd:0,streak:0,best:null,games:{}};
+  let run={pid:null,n:0};
+  res.forEach(r=>{ Object.entries(r.totals||{}).forEach(([pid,t])=>{ const o=get(pid); o.played++; o.pts+=num(t); });
+    if(r.winner_id){ const o=get(r.winner_id); o.wins++; run=run.pid===r.winner_id?{pid:run.pid,n:run.n+1}:{pid:r.winner_id,n:1}; o.streak=Math.max(o.streak,run.n); }
+    if(r.sd_winner) get(r.sd_winner).sd++; });
+  const rounds={}; scores.forEach(r=>{ (rounds[r.gauntlet_id+'|'+r.round_index]=rounds[r.gauntlet_id+'|'+r.round_index]||[]).push(r); });
+  const gameN={}; let top=null, gp=0;
+  Object.values(rounds).forEach(rs=>{ const gid=rs[0].game_id; gameN[gid]=(gameN[gid]||0)+1; const mx=Math.max(...rs.map(x=>num(x.scaled))); const ws=rs.filter(x=>num(x.scaled)===mx&&mx>0);
+    rs.forEach(x=>{ const o=get(x.profile_id); o.rounds++; const g=o.games[gid]=o.games[gid]||{n:0,w:0}; g.n++; if(!o.best||num(x.scaled)>num(o.best.scaled)) o.best=x; if(!top||num(x.scaled)>num(top.scaled)) top=x; if(x.raw&&x.raw.bp) gp+=num(x.raw.mil); });
+    if(ws.length===1){ const o=get(ws[0].profile_id); o.rw++; o.games[gid].w++; } });
+  const margin=r=>{ const v=Object.values(r.totals||{}).map(num).sort((a,b)=>b-a); return v.length>1?v[0]-v[1]:null; };
+  const withM=res.map(r=>({r,m:margin(r)})).filter(x=>x.m!=null);
+  const blow=withM.slice().sort((a,b)=>b.m-a.m)[0]||null, close=withM.slice().sort((a,b)=>a.m-b.m)[0]||null;
+  (H.gs||[]).forEach(g=>{ if(gids.has(g.id)){ const h=(g.player_ids||[])[0]; if(h&&pl[h]) pl[h].started=(pl[h].started||0)+1; } });
+  res.forEach(r=>{ if(r.sd_initiator&&pl[r.sd_initiator]) pl[r.sd_initiator].called=(pl[r.sd_initiator].called||0)+1; });
+  const rank=Object.entries(pl).filter(([pid])=>profById(pid)).sort((a,b)=>b[1].wins-a[1].wins||b[1].pts-a[1].pts);
+  const tied=rank.length>1&&rank[0][1].wins===rank[1][1].wins&&rank[0][1].wins>0;
+  const topGame=Object.entries(gameN).sort((a,b)=>b[1]-a[1])[0]||null;
+  return {P,res,rank,tied,champ:rank.length&&rank[0][1].wins>0?rank[0][0]:null,rounds:Object.keys(rounds).length,topGame,top,blow,close,gp,sd:res.filter(r=>r.sd_winner||r.sd_initiator).length};
+}
+/* the recap as Discord-formatted text, to paste into a channel */
+function wrText(y,q){ const W=wrStats(y,q), P=W.P, n=pid=>(profById(pid)||{}).name||'?', L=[], pl=(k,one,many)=>k+' '+(k===1?one:many);
+  L.push(`🏆 **Gauntlet Wrapped · ${P.label}**`);
+  if(W.champ) L.push(`**${P.over?(q?'Quarter winner':'Champion'):'In the lead'}: ${n(W.champ)}** with ${pl(W.rank[0][1].wins,'gauntlet','gauntlets')} won out of ${W.res.length}${W.tied?` (tied on wins with ${n(W.rank[1][0])}, ahead on points)`:''}`);
+  L.push(''); L.push(`${pl(W.res.length,'gauntlet','gauntlets')}, ${pl(W.rounds,'round','rounds')} played${W.topGame?`. Most played: ${gameName(W.topGame[0])} (${W.topGame[1]} rounds)`:''}.`);
+  if(W.top) L.push(`Biggest round: ${n(W.top.profile_id)} with ${fmt(num(W.top.scaled))} in ${gameName(W.top.game_id)}.`);
+  if(W.blow) L.push(`Biggest blowout: ${n(W.blow.r.winner_id)} by ${fmt(W.blow.m)} on ${fmtDate(W.blow.r.finished_at)}.`);
+  if(W.close&&W.close!==W.blow) L.push(`Closest finish: ${n(W.close.r.winner_id)} by ${fmt(W.close.m)} on ${fmtDate(W.close.r.finished_at)}.`);
+  if(W.gp) L.push(`Boss Path loot logged: ${fmtGp(W.gp*1e6)} gp.`);
+  W.rank.forEach(([pid,o])=>{ const g=Object.entries(o.games).sort((a,b)=>b[1].w-a[1].w||b[1].n-a[1].n)[0]; L.push('');
+    L.push(`**${n(pid)}**`);
+    L.push(`• Started ${pl(o.started||0,'gauntlet','gauntlets')}, played ${o.played}, won ${o.wins} (${o.played?Math.round(o.wins/o.played*100):0}%)`);
+    L.push(`• Won ${o.rw} of ${pl(o.rounds,'round','rounds')}${o.streak>1?`, best streak ${o.streak} gauntlets in a row`:''}`);
+    if(g&&g[1].w) L.push(`• Best game: ${gameName(g[0])} (${g[1].w} of ${g[1].n} rounds)`);
+    if(o.best) L.push(`• Top round: ${fmt(num(o.best.scaled))} in ${gameName(o.best.game_id)}`);
+    if(o.called||o.sd) L.push(`• Called sudden death ${pl(o.called||0,'time','times')}, won ${o.sd}`); });
+  return L.join('\n'); }
+function wrCopy(){ const t=wrText(S._wrY,S._wrQ||0); const done=()=>toast('Recap copied. Paste it into Discord.');
+  const fallback=()=>modal('Copy for Discord',`<textarea style="width:100%;height:320px" onfocus="this.select()">${esc(t)}</textarea>`,{wide:true});
+  if(navigator.clipboard&&navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(done,fallback); else fallback(); }
+function wrTrophy(c){ return `<svg class="wr-cup" viewBox="0 0 120 130" aria-hidden="true"><defs><linearGradient id="wrg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".95"/><stop offset=".35" stop-color="${c}"/><stop offset="1" stop-color="${c}" stop-opacity=".55"/></linearGradient></defs>
+  <path d="M30 14h60v26c0 22-13 38-30 38S30 62 30 40z" fill="url(#wrg)"/><path d="M30 22H14c0 20 8 30 20 32M90 22h16c0 20-8 30-20 32" fill="none" stroke="${c}" stroke-width="7" stroke-linecap="round"/>
+  <rect x="54" y="78" width="12" height="20" fill="${c}"/><rect x="36" y="98" width="48" height="10" rx="3" fill="${c}"/><rect x="28" y="108" width="64" height="12" rx="3" fill="${c}" opacity=".8"/></svg>`; }
+function wrappedPage(y,q){
+  const H=S.hs; S._hsView='wrapped'; const now=new Date();
+  const years=[...new Set(H.res.filter(r=>r.finished_at).map(r=>new Date(r.finished_at).getFullYear()).concat(now.getFullYear()))].sort((a,b)=>b-a);
+  if(y==null){ y=S._wrY||now.getFullYear(); q=S._wrQ||0; } S._wrY=y; S._wrQ=q||0;
+  if(!H.gs){ H.gs=[]; sb.from('gauntlets').select('id,player_ids').limit(2000).then(({data})=>{ H.gs=data||[]; H.gsOk=true; if(S.screen==='hiscores'&&S._hsView==='wrapped') wrappedPage(S._wrY,S._wrQ); }); }
+  const W=wrStats(y,q||0), P=W.P, champ=W.champ&&profById(W.champ), nm=pid=>{ const p=profById(pid); return p?`<b style="color:${esc(p.color)}">${esc(p.name)}</b>`:'?'; };
+  const pick=`<div class="row" style="gap:12px;margin-bottom:18px"><select style="width:110px" onchange="wrappedPage(+this.value,S._wrQ)">${years.map(v=>`<option ${v===y?'selected':''}>${v}</option>`).join('')}</select>
+    <div class="seg">${[[0,'Year'],[1,'Q1'],[2,'Q2'],[3,'Q3'],[4,'Q4']].map(([k,l])=>`<button class="${(q||0)===k?'on':''}" onclick="wrappedPage(${y},${k})">${l}</button>`).join('')}</div><span class="spacer"></span><button class="btn sm" onclick="wrCopy()">Copy for Discord</button></div>`;
+  if(!W.res.length){ app().innerHTML=`<div class="page-title"><h1>HiScores</h1></div>${hsTabs('wrapped')}<div class="panel">${pick}<div class="empty">No gauntlets finished in ${P.label}.</div></div>`; return; }
+  const hero=champ?`<div class="wr-hero" style="--pc:${esc(champ.color)}">${wrTrophy(esc(champ.color))}
+      <div><div class="tiny muted" style="letter-spacing:.2em;text-transform:uppercase">${P.label} · ${P.over?(q?'Quarter winner':'Champion'):'In the lead'}</div>
+      <div class="wr-name" style="color:${esc(champ.color)}">${esc(champ.name)}</div>
+      <div class="small">${W.rank[0][1].wins} gauntlet${W.rank[0][1].wins===1?'':'s'} won of ${W.res.length}${W.tied?` · tied on wins with ${nm(W.rank[1][0])}, ahead on total points`:''}</div>
+</div></div>`:'';
+  const table=`<table class="hs-tbl"><thead><tr><th>Rank</th><th class="l">Player</th><th>Gauntlets won</th><th>Played</th><th>Win rate</th><th>Round wins</th><th>Best streak</th><th>Total points</th></tr></thead><tbody>
+    ${W.rank.map(([pid,o],i)=>{ const p=profById(pid); return `<tr><td class="n">${i+1}</td><td class="l"><div class="who-cell">${avatar(p,34)}${nameHtml(p)}</div></td><td class="n gold">${o.wins}</td><td class="n">${o.played}</td><td class="n">${o.played?Math.round(o.wins/o.played*100):0}%</td><td class="n">${o.rw}</td><td class="n">${o.streak}</td><td class="n">${fmt(o.pts)}</td></tr>`; }).join('')}</tbody></table>`;
+  const tile=(k,v,sub)=>`<div class="wr-tile"><div class="k">${k}</div><div class="v">${v}</div>${sub?`<div class="s">${sub}</div>`:''}</div>`;
+  const stk=W.rank.slice().sort((a,b)=>b[1].streak-a[1].streak)[0];
+  const tiles=[tile('Gauntlets',W.res.length,`${W.rounds} rounds`),
+    tile('Most played',W.topGame?esc(gameName(W.topGame[0])):'–',W.topGame?`${W.topGame[1]} rounds`:''),
+    tile('Biggest round',W.top?fmt(num(W.top.scaled)):'–',W.top?`${nm(W.top.profile_id)} · ${esc(gameName(W.top.game_id))}`:''),
+    tile('Longest streak',stk?stk[1].streak:'–',stk&&stk[1].streak?nm(stk[0]):''),
+    tile('Biggest blowout',W.blow?'+'+fmt(W.blow.m):'–',W.blow?`${nm(W.blow.r.winner_id)} · ${fmtDate(W.blow.r.finished_at)}`:''),
+    tile('Closest finish',W.close?'+'+fmt(W.close.m):'–',W.close?`${nm(W.close.r.winner_id)} · ${fmtDate(W.close.r.finished_at)}`:''),
+    tile('Sudden deaths',W.sd,''),
+    tile('Boss Path loot',fmtGp(W.gp*1e6)+' gp','')].join('');
+  const cards=W.rank.map(([pid,o])=>{ const p=profById(pid), g=Object.entries(o.games).sort((a,b)=>b[1].w-a[1].w||b[1].n-a[1].n)[0], fav=Object.entries(o.games).sort((a,b)=>b[1].n-a[1].n)[0];
+    return `<div class="wr-card" style="--pc:${esc(p.color)}"><div class="row" style="gap:10px;margin-bottom:10px">${avatar(p,38)}<div>${nameHtml(p)}<div class="tiny muted">${o.wins} won · ${o.played} played</div></div></div>
+      <dl>${g&&g[1].w?`<dt>Best game</dt><dd>${esc(gameName(g[0]))} <span class="muted">${g[1].w} of ${g[1].n} rounds</span></dd>`:''}
+      ${fav?`<dt>Most played</dt><dd>${esc(gameName(fav[0]))} <span class="muted">${fav[1].n} rounds</span></dd>`:''}
+      ${o.best?`<dt>Top round</dt><dd>${fmt(num(o.best.scaled))} <span class="muted">${esc(gameName(o.best.game_id))}</span></dd>`:''}
+      <dt>Round wins</dt><dd>${o.rw} <span class="muted">of ${o.rounds}</span></dd><dt>Gauntlets started</dt><dd>${o.started||0}</dd><dt>Sudden deaths</dt><dd>${o.called||0} called <span class="muted">· ${o.sd} won</span></dd></dl></div>`; }).join('');
+  app().innerHTML=`<div class="page-title"><h1>HiScores</h1></div>${hsTabs('wrapped')}<div class="panel">${pick}${hero}
+    <div class="wr-tiles">${tiles}</div><div class="panel-h" style="margin-top:24px"><h3>${P.label} standings</h3></div>${table}
+    <div class="panel-h" style="margin-top:24px"><h3>Player recaps</h3></div><div class="wr-cards">${cards}</div></div>`;
 }
 async function showPlayer(pid){ S._hsPlayer=pid; S._hsView='player'; if(S.screen!=='hiscores'){ S.screen='hiscores'; renderNav(); document.body.classList.add('wide'); }
   if(!S.hs) await Promise.all([loadHS(),loadBadges()]); playerPage(pid); }
