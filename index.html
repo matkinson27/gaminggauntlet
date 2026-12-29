@@ -323,7 +323,7 @@ input[type=checkbox]{width:20px;height:20px;accent-color:var(--accent);cursor:po
 .bp-ladder th{font-size:11px;letter-spacing:.14em;text-transform:uppercase;text-align:center;padding:6px 10px;border-bottom:1px solid var(--line)} .bp-ladder th.l,.bp-ladder td.l{text-align:left}
 .bp-ladder td{padding:7px 10px;border-bottom:1px solid color-mix(in srgb,var(--line) 55%,transparent);text-align:center;white-space:nowrap;height:36px;color:var(--muted)}
 .bp-ladder td.l{color:var(--ink);font-weight:600} .bp-ladder .n{display:inline-block;min-width:22px;font-family:var(--pixel);font-size:9px;color:var(--muted)}
-.bp-ladder td.done,.bp-ladder td.at{color:var(--ink);overflow:hidden;text-overflow:ellipsis} .bp-ladder td.click{cursor:pointer} .bp-ladder td.click:hover .dn,.bp-ladder td.click:hover .how{text-decoration:underline} .bp-ladder .how{color:var(--muted)} .bp-ladder .dn{display:inline-block;max-width:62%;overflow:hidden;text-overflow:ellipsis;vertical-align:bottom} .bp-ladder .sub{color:var(--muted);font-size:12px;margin-left:6px}
+.bp-ladder td.done,.bp-ladder td.at{color:var(--ink);overflow:hidden;text-overflow:ellipsis} .bp-ladder td.click{cursor:pointer} .bp-ladder td.click:hover .dn,.bp-ladder td.click:hover .how{text-decoration:underline} .bp-ladder .how{color:var(--muted)} a.bp-wiki{color:inherit;text-decoration:none} a.bp-wiki:hover{text-decoration:underline;color:var(--accent)} .bp-ladder .dn{display:inline-block;max-width:62%;overflow:hidden;text-overflow:ellipsis;vertical-align:bottom} .bp-ladder .sub{color:var(--muted);font-size:12px;margin-left:6px}
 .bp-ladder .tick{display:inline-grid;place-items:center;width:16px;height:16px;border-radius:50%;font-size:10px;font-weight:900;color:#1a1030;margin-right:7px;vertical-align:-2px}
 .bp-ladder .dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--pc);vertical-align:middle;animation:bpHere 1.6s ease-out infinite} .bp-ladder .dot+.dn{margin-left:10px} @keyframes bpHere{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--pc) 65%,transparent)}70%,100%{box-shadow:0 0 0 9px transparent}} @media (prefers-reduced-motion:reduce){.bp-ladder .dot{animation:none}} .bp-ladder tr.end td{border-bottom:0;font-size:12px} .bp-ladder .flag{font-family:inherit;font-size:14px} .bp-ladder .flag.off{color:var(--line)}
 @media (min-width:1081px){.board.solo .side{position:relative;top:auto;align-self:stretch;min-height:430px} .board.solo .side>.chat:only-child{position:absolute;inset:0;height:auto}}
@@ -826,6 +826,9 @@ body.retro .playbtn:hover,body.retro .findbtn:not(:disabled):hover{letter-spacin
 @media(max-width:980px){.home2 .home-cols{gap:34px}}
 .howto-link{display:none} @media(max-width:760px){.howto-link{display:block}}
 /* ---- hiscores, larger ---- */
+.bp-pick{display:flex;flex-wrap:wrap;gap:2px 4px;border-bottom:1px solid var(--line);margin:0 0 6px}
+.bp-pick button{background:none;border:none;border-bottom:2px solid transparent;margin-bottom:-1px;padding:8px 11px;color:var(--muted);font-family:var(--display);font-weight:600;font-size:13px;cursor:pointer}
+.bp-pick button:hover{color:var(--ink)} .bp-pick button.on{color:var(--accent);border-bottom-color:var(--accent)}
 .hs-big .hs-tbl td{padding:16px 14px;font-size:19px} .hs-big .hs-tbl .n{font-size:17px} .hs-big .hs-tbl th{font-size:13px;padding:12px 14px} .hs-big .who-cell{gap:14px} .hs-big .hs-tbl td.small{font-size:14px}
 /* ---- nothing leaves its box: long text wraps or ends in …, pictures keep their own space ---- */
 #app,.modal,.toast{overflow-wrap:break-word} .btn,.pill,.chip,.tab,.lbl,th,.nav{overflow-wrap:normal}
@@ -1068,7 +1071,10 @@ const SHOT_SOUND={wave:'square',vol:.4,notes:[[392,0,.09],[392,.12,.09],[392,.24
 function dropAlert(c){ if(!c||!S.me||c.profile_id===S.me.id||!isOnlineG()) return;
   const msg=c.msg||'', nm=S.me.name||'', shot=!!nm&&((/ owes? a shot!/.test(msg)&&msg.includes(nm))||msg.startsWith('gave '+nm+' a shot!'));
   if(!/^logged .+ (after \d|at |going back to )/.test(msg)) return shot?playSound(SHOT_SOUND):playChatSound(cos(S.me).chat_sound);
-  const p=profById(c.profile_id); toast(`<div class="row" style="gap:10px;flex-wrap:nowrap;text-align:left">${p?avatar(p,30,{crest:false}):''}<div><b>${esc(p?p.name:'?')}</b> ${esc(msg)}</div></div>`,'',7000); playDropSound(p?cos(p).drop_sound:'');
+  const p=profById(c.profile_id); toast(`<div class="row" style="gap:10px;flex-wrap:nowrap;text-align:left">${p?avatar(p,30,{crest:false}):''}<div><b>${esc(p?p.name:'?')}</b> ${esc(msg)}</div></div>`,'',7000);
+  /* the dropper's own pick: read it fresh, because they may have changed it after this page loaded their profile */
+  const play=()=>playDropSound(p?cos(p).drop_sound:'');
+  sb.from('profiles').select('cosmetics').eq('id',c.profile_id).single().then(({data})=>{ if(data&&p) p.cosmetics=data.cosmetics||{}; play(); },play);
   if(shot) setTimeout(()=>playSound(SHOT_SOUND),1500); }
 
 /* ---- victory screens: background behind your win on the results screen ---- */
@@ -2305,31 +2311,36 @@ function bpMine(ri,pid){ const m=metaFor(ri); if(m.done) return toast('This roun
 function bpSay(pid,msg){ sb.from('chat').insert({gauntlet_id:S.gauntlet.id,profile_id:pid,msg}).then(()=>{}); }
 function bpOthers(ri,pid){ return roundPlayers(ri).filter(p=>p!==pid).map(p=>(profById(p)||{}).name||'?'); }
 
-function bpStart(ri,pid){ if(!bpMine(ri,pid)) return; const s=bpState(rawFor(ri,pid)); if(s.fin||s.t0) return; s.t0=Date.now(); bpSave(ri,pid,s); }
+function bpStart(ri,pid){ if(!bpMine(ri,pid)) return; const s=bpState(rawFor(ri,pid)); if(s.fin||s.t0||bpCleared(ri,s)) return; s.t0=Date.now(); bpSave(ri,pid,s); }
 function bpPause(ri,pid){ if(!bpMine(ri,pid)) return; const s=bpState(rawFor(ri,pid)); if(!s.t0) return; s.acc=bpElapsed(s); s.t0=null; bpSave(ri,pid,s); }
 function bpAddMin(ri,pid){ if(!bpMine(ri,pid)) return; const s=bpState(rawFor(ri,pid)); if(s.fin||(!s.t0&&!s.acc)) return; s.acc+=60000; bpSave(ri,pid,s); }
 function bpReset(ri,pid){ if(!bpMine(ri,pid)) return; const s=bpState(rawFor(ri,pid)); if(!s.t0&&!s.acc) return; s.acc=0; s.t0=null; bpSave(ri,pid,s); }
-function bpHalf(ri,pid){ if(!bpMine(ri,pid)) return; const s=bpState(rawFor(ri,pid)); if(s.fin||s.half) return;
+function bpHalf(ri,pid){ if(!bpMine(ri,pid)) return; const s=bpState(rawFor(ri,pid)); if(s.fin||s.half||bpCleared(ri,s)) return;
   if(bpLeft(ri,pid).s30<1) return toast('No 30-minute skips left'); s.half=true; s.u30++; bpSave(ri,pid,s);
   const left=Math.max(0,BP.HALF_MS-bpElapsed(s)); toast(left?'30-minute skip used. You can leave in '+Math.ceil(left/60000)+' min.':'30-minute skip used. You can move on.'); }
-function bpFull(ri,pid){ if(!bpMine(ri,pid)) return; const s=bpState(rawFor(ri,pid)); if(s.fin) return;
+function bpFull(ri,pid){ if(!bpMine(ri,pid)) return; const s=bpState(rawFor(ri,pid)); if(s.fin||bpCleared(ri,s)) return;
   if(bpLeft(ri,pid).full<1) return toast('No Full Skips left');
   confirmBox('Full Skip','Use a Full Skip on '+esc(bpMeta(ri).path[s.i])+'?','Skip it',()=>bpAdvance(ri,pid,'full')); }
-function bpNext(ri,pid){ if(!bpMine(ri,pid)) return; const s=bpState(rawFor(ri,pid)); if(s.fin) return;
+function bpNext(ri,pid){ if(!bpMine(ri,pid)) return; const s=bpState(rawFor(ri,pid)); if(s.fin||bpCleared(ri,s)) return;
   if(!bpFree(s)) return toast(s.t0||s.acc?'Not yet: get a drop or wait out the timer':'Start the timer first'); bpAdvance(ri,pid,s.cur.length?'drop':s.half?'half':'time'); }
 async function bpAdvance(ri,pid,how){
   const path=bpMeta(ri).path||[], s=bpState(rawFor(ri,pid)); if(s.i>=path.length) return;
   if(how==='full'){ if(s.half){ s.half=false; s.u30--; } s.uF++; }
   s.log=[...s.log,{b:path[s.i],how,drops:s.cur,t0:s.t0,acc:s.acc,t1:Date.now()}]; s.i++; s.t0=null; s.acc=0; s.half=false; s.cur=[];
-  if(s.i>=path.length){ s.fin=Date.now();
-    await patchMeta(ri,r=>{ const b={...(r.bp||{})}; if(!b.first) b.first=pid; r.bp=b; });
-    s.first=bpMeta(ri).first===pid;
-    bpSay(pid,'finished the Boss Path'+(s.first?' first! (+'+BP.FIRST+' pts)':'')); }
+  bpSave(ri,pid,s);   // clearing the last boss does NOT finish the path: you cross the finish line yourself with bpFinish
+}
+function bpCleared(ri,s){ return s.i>=(bpMeta(ri).path||[]).length; }
+async function bpFinish(ri,pid){ if(!bpMine(ri,pid)) return; const s=bpState(rawFor(ri,pid)); if(s.fin||!bpCleared(ri,s)) return;
+  s.fin=Date.now();
+  await patchMeta(ri,r=>{ const b={...(r.bp||{})}; if(!b.first) b.first=pid; r.bp=b; });
+  s.first=bpMeta(ri).first===pid;
+  bpSay(pid,'finished the Boss Path'+(s.first?' first! (+'+BP.FIRST+' pts)':''));
   bpSave(ri,pid,s);
 }
 async function bpUndo(ri,pid){ if(!bpMine(ri,pid)) return; const s=bpState(rawFor(ri,pid));
   const unDrop=d=>{ if(d.b30) s.b30=Math.max(0,s.b30-1); if(d.bF) s.bF=Math.max(0,s.bF-1); };
-  if(s.cur.length&&!s.fin){ const d=s.cur[s.cur.length-1]; s.cur=s.cur.slice(0,-1); unDrop(d); toast('Removed '+esc(d.n)); }
+  if(s.fin){ s.fin=null; s.first=false; toast('Back at the finish line'); }
+  else if(s.cur.length){ const d=s.cur[s.cur.length-1]; s.cur=s.cur.slice(0,-1); unDrop(d); toast('Removed '+esc(d.n)); }
   else if(s.half){ s.half=false; s.u30=Math.max(0,s.u30-1); toast('30-minute skip returned'); }
   else if(s.log.length){ const e=s.log[s.log.length-1]; s.log=s.log.slice(0,-1); s.i=Math.max(0,s.i-1); s.t0=e.t0||null; s.acc=+e.acc||0; s.cur=e.drops||[]; s.half=e.how==='half';
     if(e.how==='full') s.uF=Math.max(0,s.uF-1);
@@ -2612,6 +2623,7 @@ function bpShowDrops(ri,pid,k){ document.getElementById('bpEd')?.closest('.overl
       ?`<div class="bp-item" data-d="1" style="cursor:default;align-items:center">${nm(d)}<input class="q" type="number" min="1" value="${num(d.q)||1}" aria-label="Quantity" title="Quantity" style="width:64px"><input class="v" type="number" min="0" value="${num(d.gp)}" aria-label="Value each, in gp" title="Value each, in gp" style="width:130px"><button class="iconbtn" aria-label="Remove" onclick="const r=this.closest('[data-d]');if(r.dataset.rm)delete r.dataset.rm;else r.dataset.rm=1;r.style.opacity=r.dataset.rm?.35:1">✕</button></div>`
       :`<div class="bp-item" style="cursor:default">${nm(d)}<span class="gp">${fmtGp(num(d.gp)*(num(d.q)||1))} gp</span></div>`).join('')||'<div class="muted small">No drops logged.</div>'}</div>
     ${edit?`<div class="row end" style="margin-top:14px"><button class="btn blue" onclick="bpDropModal(${ri},'${pid}',${k})">Log a drop</button>${drops.length?`<button class="btn primary" onclick="bpEditDrops(${ri},'${pid}',${k},this)">Save</button>`:''}</div>`:''}`); }
+const bpWikiLink=name=>`<a class="bp-wiki" href="https://runescape.wiki/w/Special:Search?search=${encodeURIComponent(name)}" target="_blank" rel="noopener" title="Open on the RuneScape Wiki">${esc(name)}</a>`;
 const BP_HOW={drop:'Drop',time:'1 hr',half:'30 min',full:'Full Skip'};
 function bpBoard(ri){
   const m=metaFor(ri), b=m.bp, path=b.path, done=!!m.done, locks=m.locks||{}, ps=roundPlayers(ri).map(profById).filter(Boolean), ws=roundWinners(ri);
@@ -2624,12 +2636,12 @@ function bpBoard(ri){
         <div class="tiny muted">${i}/${path.length} bosses · ${fmtGp(gp)} gp${bpDropGems(s)?' · +'+fmt(bpDropGems(s))+' gems':''}${s.fin?(s.first?' · finished first':' · finished'):''}</div></div>
         <span class="spacer"></span><div class="sc" id="sc-${ri}-${p.id}" style="color:${esc(p.color)}">${fmt(scoreAt(ri,p.id))}${breakdown(ri,p.id)}</div><span id="win-${ri}-${p.id}">${ws.includes(p.id)?`<span class="winchip" style="background:${esc(p.color)}">${ws.length>1?'Tie':'Win'}</span>`:''}</span></div>
       <div class="bp-prog">${path.map((_,k)=>`<i class="${k<i?'on':k===i&&!fin?'at':''}"></i>`).join('')}</div>
-      ${fin?`<div class="bp-now"><span class="tiny muted">Path complete</span></div>
-      ${act?`<div class="bp-acts"><button class="btn sm blue" onclick="bpWhichBoss(${ri},'${p.id}')">Log a drop</button></div>`:''}`:`<div class="bp-now"><span class="tiny muted">${i+1}/${path.length}</span><b>${esc(path[i])}</b>
-        <span class="bp-timer ${s.t0?'':'idle'}" data-acc="${s.acc}" data-t0="${s.t0||''}" data-req="${req}" data-drop="${s.cur.length?1:0}" data-go="bpgo-${ri}-${p.id}">
+      ${fin?`<div class="bp-now"><span class="tiny muted">${s.fin?'Path complete':path.length+'/'+path.length}</span>${s.fin?'':'<b>Finish line</b>'}</div>
+      ${act?`<div class="bp-acts"><button class="btn sm blue" onclick="bpWhichBoss(${ri},'${p.id}')">Log a drop</button>${s.fin?'':`<button class="btn sm primary" onclick="bpFinish(${ri},'${p.id}')">⚑ Finish</button>`}</div>`:(!s.fin&&!done?'<div class="bp-acts"><div class="bp-stat">At the finish line</div></div>':'')}`:`<div class="bp-now"><span class="tiny muted">${i+1}/${path.length}</span><b>${bpWikiLink(path[i])}</b>
+        <span class="bp-timer ${s.t0&&!done?'':'idle'}" data-acc="${done?Math.min(s.acc+(s.t0?Math.max(0,(m.done_at||Date.now())-s.t0):0),m.done_at?Infinity:req):s.acc}" data-t0="${done?'':(s.t0||'')}" data-req="${req}" data-drop="${s.cur.length?1:0}" data-go="bpgo-${ri}-${p.id}">
           ${act&&(s.t0||s.acc||free)?`${s.t0?`<button class="bp-mini ic" title="Pause" onclick="bpPause(${ri},'${p.id}')">❚❚</button>`:`<button class="bp-mini ic go" title="Start" onclick="bpStart(${ri},'${p.id}')">▶</button>`}<button class="bp-mini ic" title="Reset" ${s.t0||s.acc?'':'disabled'} onclick="bpReset(${ri},'${p.id}')">↺</button>${s.t0||s.acc?`<button class="bp-mini" title="Add a minute you forgot to time" onclick="bpAddMin(${ri},'${p.id}')">+1m</button>`:''}`:''}<button class="up" title="${bpShowLeft()?'Time left':'Time spent'}. Click to swap." onclick="bpSwapTimer()">00:00</button></span></div>
       ${act?`<div class="bp-acts"><button class="btn sm blue" onclick="bpDropModal(${ri},'${p.id}')">Log a drop</button>
-        ${!s.t0&&!s.acc&&!free?`<button class="btn sm primary bp-start" onclick="bpStart(${ri},'${p.id}')">▶ Start timer</button>`:`<button class="btn sm primary" id="bpgo-${ri}-${p.id}" ${free?'':'disabled'} onclick="bpNext(${ri},'${p.id}')">${i===path.length-1?'Finish path':'Next boss'}</button>`}</div>`:done?'':`<div class="bp-acts"><div class="bp-stat" id="bpst-${ri}-${p.id}">${free?'Ready to move on':s.t0?(s.half?'30-min skip':'At the boss'):s.acc?'Paused':'Not started'}</div></div>`}`}
+        ${!s.t0&&!s.acc&&!free?`<button class="btn sm primary bp-start" onclick="bpStart(${ri},'${p.id}')">▶ Start timer</button>`:`<button class="btn sm primary" id="bpgo-${ri}-${p.id}" ${free?'':'disabled'} onclick="bpNext(${ri},'${p.id}')">${i===path.length-1?'Boss done':'Next boss'}</button>`}</div>`:done?'':`<div class="bp-acts"><div class="bp-stat" id="bpst-${ri}-${p.id}">${free?'Ready to move on':s.t0?(s.half?'30-min skip':'At the boss'):s.acc?'Paused':'Not started'}</div></div>`}`}
       <div class="bp-foot"><span class="tiny muted">Skips</span>
         ${act&&!fin?`<button class="bp-mini" ${s.half||left.s30<1?'disabled':''} onclick="bpHalf(${ri},'${p.id}')">30-min · ${left.s30}</button><button class="bp-mini" ${left.full<1?'disabled':''} onclick="bpFull(${ri},'${p.id}')">Full · ${left.full}</button>`
           :`<span class="bp-mini ro">30-min · ${left.s30}</span><span class="bp-mini ro">Full · ${left.full}</span>`}
@@ -2644,8 +2656,8 @@ function bpBoard(ri){
     if(k===i&&!s.fin) return `<td class="at ${s.cur.length?'click':''}" style="--pc:${esc(p.color)}" ${s.cur.length?`onclick="bpShowDrops(${ri},'${p.id}',${k})"`:''}><span class="dot"></span>${s.cur.length?top(s.cur):''}</td>`;
     return `<td class="todo">·</td>`; };
   const ladder=`<div style="overflow-x:auto"><table class="bp-ladder"><thead><tr><th class="l">Path</th>${ps.map(p=>`<th style="color:${esc(p.color)}">${esc(p.name)}</th>`).join('')}</tr></thead>
-    <tbody>${path.map((name,k)=>`<tr><td class="l"><span class="n">${k+1}</span>${esc(name)}</td>${st.map(({p,s})=>cell(s,k,p)).join('')}</tr>`).join('')}
-    <tr class="end"><td class="l"><span class="n flag">⚑</span>Finish <span class="sub">+${BP.FIRST}</span></td>${st.map(({p,s})=>`<td>${s.fin?(s.first?`<span class="flag" style="color:${esc(p.color)}">⚑</span> <b style="color:${esc(p.color)}">+${BP.FIRST}</b>`:'Done'):'<span class="flag off">⚑</span>'}</td>`).join('')}</tr></tbody></table></div>`;
+    <tbody>${path.map((name,k)=>`<tr><td class="l"><span class="n">${k+1}</span>${bpWikiLink(name)}</td>${st.map(({p,s})=>cell(s,k,p)).join('')}</tr>`).join('')}
+    <tr class="end"><td class="l"><span class="n flag">⚑</span>Finish <span class="sub">+${BP.FIRST}</span></td>${st.map(({p,s})=>`<td>${s.fin?(s.first?`<span class="flag" style="color:${esc(p.color)}">⚑</span> <b style="color:${esc(p.color)}">+${BP.FIRST}</b>`:'Done'):s.i>=path.length?`<span class="dot" style="--pc:${esc(p.color)}"></span>`:'<span class="flag off">⚑</span>'}</td>`).join('')}</tr></tbody></table></div>`;
   return `<div class="bp-cols">${cards}</div>${ladder}`;
 }
 
@@ -2668,12 +2680,14 @@ function lockBar(ri){
   }
   return `<div class="lockbar">${pills}${wag}<span class="spacer"></span><div class="row" style="gap:8px">${right}</div></div>`;
 }
-async function setLock(ri,val){ const wasAll=lockedAll(ri); await flushSaves(); await patchMeta(ri,r=>{ const l={...(r.locks||{})}; if(val) l[S.me.id]=true; else delete l[S.me.id]; r.locks=l; });
+async function setLock(ri,val){ const wasAll=lockedAll(ri);
+  if(val&&S.gauntlet.game_ids[ri]===BP_GID){ const s=bpState(rawFor(ri,S.me.id)); if(s.t0){ s.acc=bpElapsed(s); s.t0=null; bpSave(ri,S.me.id,s); } }   // locking a Boss Path score pauses your boss timer
+  await flushSaves(); await patchMeta(ri,r=>{ const l={...(r.locks||{})}; if(val) l[S.me.id]=true; else delete l[S.me.id]; r.locks=l; });
   boardScreen(); if(!wasAll&&lockedAll(ri)) revealRound(ri); }
 async function roundComplete(ri){
   const g=S.gauntlet; if(isOnlineG()&&!lockedAll(ri)) return toast('Everyone needs to lock their score first');
   await flushSaves();
-  const r={...metaFor(ri)}; r.done=true; await settleWagers(ri,r);
+  const r={...metaFor(ri)}; r.done=true; r.done_at=Date.now(); await settleWagers(ri,r);
   await patchMeta(ri,x=>Object.assign(x,r));
   await awardRound(ri); await bpAwardGems(ri);
   if(!isOnlineG()){ boardScreen(); celebrateRound(ri); }
@@ -3189,17 +3203,24 @@ function hsTabs(active){ return `<div class="tabs"><button class="tab ${active==
 function bpFastest(scores){ const best={}; (scores||[]).filter(r=>r.game_id===BP_GID).forEach(r=>{ const s=bpState(r.raw), add=(b,ds)=>(ds||[]).forEach(d=>{ const at=num(d.at); if(at>0&&b&&(!best[b]||at<best[b].at)) best[b]={b,at,n:d.n,pid:r.profile_id,on:r.created_at||r.updated_at}; });
     s.log.forEach(e=>add(e.b,e.drops)); });
   return Object.values(best).sort((a,b)=>a.at-b.at); }
+/* every timed drop, fastest first; bpPick(i) picks a boss in the Fastest drops list (-1 = all) */
+function bpTimes(scores){ const out=[]; (scores||[]).filter(r=>r.game_id===BP_GID).forEach(r=>{ const s=bpState(r.raw); s.log.forEach(e=>(e.drops||[]).forEach(d=>{ const at=num(d.at); if(at>0&&e.b) out.push({b:e.b,at,n:d.n,pid:r.profile_id,on:r.created_at||r.updated_at}); })); });
+  return out.sort((a,b)=>a.at-b.at); }
+function bpPick(i){ S._bpBoss=i<0?'':((S._bpNames||[])[i]||''); bpHiscores(); const el=document.getElementById('bpFast'); if(el) el.scrollIntoView({block:'nearest'}); }
 function fmtClock(ms){ const t=Math.floor(ms/1000), h=Math.floor(t/3600), m=Math.floor(t%3600/60), s=String(t%60).padStart(2,'0'); return h?h+':'+String(m).padStart(2,'0')+':'+s:m+':'+s; }
 /* time on the clock for every boss a player has finished with; undone or abandoned bosses only count what was banked */
 function bpTotals(scores){ const o={}; (scores||[]).filter(r=>r.game_id===BP_GID).forEach(r=>{ const s=bpState(r.raw), x=o[r.profile_id]=o[r.profile_id]||{ms:0,gp:0,bosses:0};
     x.gp+=bpGp(s); x.bosses+=s.log.length; x.ms+=s.acc; s.log.forEach(e=>{ x.ms+=num(e.acc)+(e.t0&&e.t1?Math.max(0,e.t1-e.t0):0); }); }); return o; }
 function fmtHm(ms){ const m=Math.round(ms/60000), h=Math.floor(m/60); return h?h+'h '+String(m%60).padStart(2,'0')+'m':m+'m'; }
 function bpHiscores(){
-  const H=S.hs; S._hsView='bosspath'; const T=bpTotals(H.scores), per=H.per[BP_GID]||{}, rows=Object.entries(per).sort((a,b)=>a[1].rank-b[1].rank), L=bpFastest(H.scores);
+  const H=S.hs; S._hsView='bosspath'; const T=bpTotals(H.scores), per=H.per[BP_GID]||{}, rows=Object.entries(per).sort((a,b)=>a[1].rank-b[1].rank), L=bpFastest(H.scores), A=bpTimes(H.scores);
+  const names=S._bpNames=L.map(x=>x.b).sort((a,b)=>a.localeCompare(b)), sel=names.includes(S._bpBoss)?S._bpBoss:'';
   const none=t=>`<div class="empty">${t}</div>`;
   app().innerHTML=`<div class="page-title"><h1>HiScores</h1></div>${hsTabs('bosspath')}<div class="panel hs-big">
     ${rows.length?`<table class="hs-tbl"><thead><tr><th>Rank</th><th class="l">Player</th><th>Best score</th><th>Wins</th><th>Bosses</th><th>Time spent</th><th>GP won</th></tr></thead><tbody>${rows.map(([pid,o])=>{ const p=profById(pid), t=T[pid]||{ms:0,gp:0,bosses:0}; if(!p) return ''; return `<tr class="click" onclick="showPlayer('${pid}')"><td class="n">${o.rank}</td><td class="l"><div class="who-cell">${avatar(p,46)}${nameHtml(p)}</div></td><td class="n gold">${fmt(o.best)}</td><td class="n">${o.wins}</td><td class="n">${t.bosses}</td><td class="n">${fmtHm(t.ms)}</td><td class="n">${fmtGp(t.gp)}</td></tr>`; }).join('')}</tbody></table>`:none('No Boss Paths played yet.')}
-    <div class="panel-h" style="margin-top:30px"><h3>Fastest drops</h3></div>${L.length?`<table class="hs-tbl"><thead><tr><th class="l">Boss</th><th class="l">Player</th><th class="l">Drop</th><th>Time</th></tr></thead><tbody>${L.map(x=>{ const p=profById(x.pid); return `<tr><td class="l"><b>${esc(x.b)}</b></td><td class="l"><div class="who-cell">${p?avatar(p,38,{crest:false})+nameHtml(p):'?'}</div></td><td class="l">${esc(x.n)}</td><td class="n gold">${fmtClock(x.at)}</td></tr>`; }).join('')}</tbody></table>`:none('No timed drops yet.')}</div>`; }
+    <div class="panel-h" id="bpFast" style="margin-top:30px"><h3>Fastest drops</h3></div>${L.length?`<div class="bp-pick">${['All'].concat(names).map((n,k)=>`<button class="${(k?n:'')===sel?'on':''}" onclick="bpPick(${k-1})">${esc(n)}</button>`).join('')}</div>
+    ${sel?`<table class="hs-tbl"><thead><tr><th>Rank</th><th class="l">Player</th><th class="l">Drop</th><th>Date</th><th>Time</th></tr></thead><tbody>${A.filter(x=>x.b===sel).slice(0,5).map((x,k)=>{ const p=profById(x.pid); return `<tr><td class="n">${k+1}</td><td class="l"><div class="who-cell">${p?avatar(p,38,{crest:false})+nameHtml(p):'?'}</div></td><td class="l">${esc(x.n)}</td><td class="small muted">${fmtDate(x.on)}</td><td class="n gold">${fmtClock(x.at)}</td></tr>`; }).join('')}</tbody></table>`
+    :`<table class="hs-tbl"><thead><tr><th class="l">Boss</th><th class="l">Player</th><th class="l">Drop</th><th>Time</th></tr></thead><tbody>${L.map(x=>{ const p=profById(x.pid); return `<tr class="click" onclick="bpPick(${names.indexOf(x.b)})"><td class="l"><b>${esc(x.b)}</b></td><td class="l"><div class="who-cell">${p?avatar(p,38,{crest:false})+nameHtml(p):'?'}</div></td><td class="l">${esc(x.n)}</td><td class="n gold">${fmtClock(x.at)}</td></tr>`; }).join('')}</tbody></table>`}`:none('No timed drops yet.')}</div>`; }
 function hsTable(gid){
   if(gid===BP_GID) return bpHiscores();
   const H=S.hs; S._hsView=gid?'game':'overall'; if(gid) S._hsGame=gid;
@@ -3349,6 +3370,11 @@ function comparePage(){
    VERSION + PATCH NOTES — newest first. For every push: add an entry on top. Its v is the site's version.
    ===================================================================== */
 const PATCHES=[
+  {v:'1.3.4',date:'Dec 29, 2026',name:'Boss records',notes:[
+    ['HiScores',['Boss Path: pick a boss under Fastest drops to see its five fastest drops']]]},
+  {v:'1.3.3',date:'Dec 29, 2026',name:'Wiki links',notes:[
+    ['Boss Path',['Click a boss name to open its wiki page','Clearing the last boss no longer finishes the path: press Finish yourself to cross the line']],
+    ['Fixes',['The boss timer pauses when you lock your score and stops when the round is completed','The other player hears the drop sound you picked, even if you changed it mid-gauntlet']]]},
   {v:'1.3.2',date:'Dec 29, 2026',name:'Slimmer scoreboard',notes:[
     ['Board',['Player banners are one slim line, with the two scores meeting in the middle','A Boss Path on its own has no banners; your crest and nameplate sit on your card']]]},
   {v:'1.3.1',date:'Dec 29, 2026',name:'Chat fix',notes:[
