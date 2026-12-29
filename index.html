@@ -316,12 +316,12 @@ input[type=checkbox]{width:20px;height:20px;accent-color:var(--accent);cursor:po
 .bp-prog{display:flex;gap:4px;margin:2px 0 10px} .bp-prog i{flex:1;height:6px;border-radius:3px;background:var(--line)} .bp-prog i.on{background:var(--pc)} .bp-prog i.at{background:color-mix(in srgb,var(--pc) 40%,var(--line))}
 .bp-now{display:flex;align-items:baseline;gap:8px;min-height:28px} .bp-now b{font-size:15px}
 .bp-mini{font:inherit;font-size:11px;font-weight:700;padding:3px 9px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer;white-space:nowrap}
-.bp-mini:hover:not(:disabled){border-color:var(--accent)} .bp-mini.ro,.bp-mini.ro:hover{cursor:default;color:var(--muted);border-color:var(--line)} .bp-stat{grid-column:1/-1;display:grid;place-items:center;min-height:34px;border:1px dashed var(--line);border-radius:8px;font-size:12px;color:var(--muted)} .bp-mini:disabled{opacity:.4;cursor:default}
+.bp-mini:hover:not(:disabled){border-color:var(--accent)} .bp-mini.ro,.bp-mini.ro:hover{cursor:default;color:var(--muted);border-color:var(--line)} .bp-stat{grid-column:1/-1;display:grid;place-items:center;box-sizing:border-box;height:29px;border:1px dashed var(--line);border-radius:8px;font-size:12px;color:var(--muted)} .bp-mini:disabled{opacity:.4;cursor:default}
 .bp-ladder{width:100%;border-collapse:collapse;margin-top:14px;font-size:14px;table-layout:fixed} .bp-ladder th.l{width:34%}
 .bp-ladder th{font-size:11px;letter-spacing:.14em;text-transform:uppercase;text-align:center;padding:6px 10px;border-bottom:1px solid var(--line)} .bp-ladder th.l,.bp-ladder td.l{text-align:left}
 .bp-ladder td{padding:7px 10px;border-bottom:1px solid color-mix(in srgb,var(--line) 55%,transparent);text-align:center;white-space:nowrap;height:36px;color:var(--muted)}
 .bp-ladder td.l{color:var(--ink);font-weight:600} .bp-ladder .n{display:inline-block;min-width:22px;font-family:var(--pixel);font-size:9px;color:var(--muted)}
-.bp-ladder td.done,.bp-ladder td.at{color:var(--ink);overflow:hidden;text-overflow:ellipsis} .bp-ladder td.click{cursor:pointer} .bp-ladder td.click:hover .dn,.bp-ladder td.click:hover .how{text-decoration:underline} .bp-ladder .how{color:var(--muted)} .bp-ladder .sub{color:var(--muted);font-size:12px;margin-left:6px}
+.bp-ladder td.done,.bp-ladder td.at{color:var(--ink);overflow:hidden;text-overflow:ellipsis} .bp-ladder td.click{cursor:pointer} .bp-ladder td.click:hover .dn,.bp-ladder td.click:hover .how{text-decoration:underline} .bp-ladder .how{color:var(--muted)} .bp-ladder .dn{display:inline-block;max-width:62%;overflow:hidden;text-overflow:ellipsis;vertical-align:bottom} .bp-ladder .sub{color:var(--muted);font-size:12px;margin-left:6px}
 .bp-ladder .tick{display:inline-grid;place-items:center;width:16px;height:16px;border-radius:50%;font-size:10px;font-weight:900;color:#1a1030;margin-right:7px;vertical-align:-2px}
 .bp-ladder .dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--pc);vertical-align:middle;animation:bpHere 1.6s ease-out infinite} .bp-ladder .dot+.dn{margin-left:10px} @keyframes bpHere{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--pc) 65%,transparent)}70%,100%{box-shadow:0 0 0 9px transparent}} @media (prefers-reduced-motion:reduce){.bp-ladder .dot{animation:none}} .bp-ladder tr.end td{border-bottom:0;font-size:12px} .bp-ladder .flag{font-family:inherit;font-size:14px} .bp-ladder .flag.off{color:var(--line)}
 @media (min-width:1081px){.board.solo .side{position:relative;top:auto;align-self:stretch;min-height:430px} .board.solo .side>.chat:only-child{position:absolute;inset:0;height:auto}}
@@ -2124,7 +2124,7 @@ function chatBody(list,inputId,send){
   return `<div class="ch">Chat <span class="tiny muted" style="text-transform:none;letter-spacing:0">· also posts to Discord</span><span class="spacer"></span><button class="iconbtn chat-x" style="width:28px;height:28px" onclick="closeChatDrawer()" aria-label="Close">✕</button></div>
     <div class="msgs" id="${inputId==='chatinput'?'chatmsgs':'homemsgs'}">${list.length?list.map(m=>{ const p=profById(m.profile_id), me=m.profile_id===meId, col=p?p.color:'#888', st=p?cos(p).chat_style||'':'';
       return `<div class="crow ${me?'me':'other'}"><div class="cname" style="color:${esc(col)}">${esc(p?p.name:'?')}<span class="cmeta">${fmtTime(m.created_at)}</span></div>
-        <div class="bubble ${st}" style="background:${col}22;border-color:${col}55;color:${st==='cb_neon'?col:'var(--ink)'}">${esc(m.msg)}</div>`;}).join(''):'<div class="empty">No messages yet.</div>'}</div>
+        <div class="bubble ${st}" style="background:${col}22;border-color:${col}55;color:${st==='cb_neon'?col:'var(--ink)'}">${esc(m.msg)}</div></div>`;}).join(''):'<div class="empty">No messages yet.</div>'}</div>
     <div class="bar"><input type="text" id="${inputId}" placeholder="Message…" maxlength="200" onfocus="S._typing=true" onblur="S._typing=false" onkeydown="if(event.key==='Enter')${send}()"><button class="btn sm accent" onclick="${send}()">Send</button></div>`;
 }
 function renderChat(){
@@ -3346,6 +3346,8 @@ function comparePage(){
    VERSION + PATCH NOTES — newest first. For every push: add an entry on top. Its v is the site's version.
    ===================================================================== */
 const PATCHES=[
+  {v:'1.3.1',date:'Dec 29, 2026',name:'Chat fix',notes:[
+    ['Fixes',['Chat messages line up again and the home chat is full width']]]},
   {v:'1.3',date:'Dec 29, 2026',name:'Cleaner path table',notes:[
     ['Boss Path',['The boss you are on is a pulsing dot','Cleared bosses show the drop you got, or how you moved on','See the other player\'s skips and what they are up to on their card','A finish flag for whoever clears the path first','A Boss Path on its own drops the round strip and gets a bigger board']],
     ['Board',['"Up next" shows once','Round tiles fill the full width']],
