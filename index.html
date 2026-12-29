@@ -219,7 +219,9 @@ input[type=checkbox]{width:20px;height:20px;accent-color:var(--accent);cursor:po
 .sbcard>*:not(.np):not(.winfx){position:relative;z-index:1}
 .sbcard .who{min-width:0;flex:1}
 .sbcard .who .nm{font-family:var(--display);font-weight:700;font-size:18px;letter-spacing:.02em;display:flex;align-items:center;gap:8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.sbcard .who .sub{display:flex;gap:4px;margin-top:4px;align-items:center;min-height:14px}
+.sbcard .who .sub{display:flex;gap:4px;align-items:center;min-height:14px}
+.sbcard{padding:6px 14px!important;gap:10px!important} .sbcard .who{display:flex;align-items:center;gap:10px} .sbcard .tw{display:flex;align-items:center;gap:10px} .sbcard .tot{font-size:20px!important}
+.score-strip.gone{display:none} .sbcard .np{opacity:.6} .bp-col{position:relative} .bp-col>*:not(.bp-np){position:relative;z-index:1} .bp-np{position:absolute;left:0;right:0;top:0;height:66px;opacity:.5;pointer-events:none;z-index:0;-webkit-mask-image:linear-gradient(#000 55%,transparent);mask-image:linear-gradient(#000 55%,transparent)} .score-strip.duo .sbcard:nth-child(2),.score-strip.duo .sbcard:nth-child(2) .who,.score-strip.duo .sbcard:nth-child(2) .tw{flex-direction:row-reverse}
 .sbcard .tot{font-family:var(--pixel);font-size:26px;text-shadow:0 2px 8px rgba(0,0,0,.6)}
 .sbcard.lead{box-shadow:0 0 0 1px var(--accent),0 0 26px color-mix(in srgb,var(--accent) 35%,transparent)}
 .leadtag{font-family:var(--display);font-size:10px;letter-spacing:.09em;color:#1a1030;background:var(--accent);padding:3px 7px;border-radius:4px}
@@ -2153,9 +2155,9 @@ function scoreCard(p,t,w,maxTot){
   const lead=t[p.id]===maxTot&&maxTot>0;
   return `<div class="sbcard ${lead?'lead':''}" id="sb-${p.id}">
     <div class="np${npAnimClass(p.nameplate)}" style="background:${nameplateCSS(p.nameplate,p.color)}"></div>
-    ${avatar(p,52)}
+    ${avatar(p,32)}
     <div class="who"><div class="nm">${nameHtml(p)} ${badgeHtml(p.id)}</div><div class="sub" id="gems-${p.id}">${gemsRow(p,w[p.id]||0)}</div></div>
-    <div style="text-align:right"><div class="tot" id="tot-${p.id}" style="color:${esc(p.color)}">${fmt(t[p.id])}</div><div id="lead-${p.id}" style="margin-top:4px">${lead?'<span class="leadtag">Lead</span>':''}</div></div>
+    <div class="tw"><div id="lead-${p.id}">${lead?'<span class="leadtag">Lead</span>':''}</div><div class="tot" id="tot-${p.id}" style="color:${esc(p.color)}">${fmt(t[p.id])}</div></div>
     <div class="winfx" id="fx-${p.id}"></div></div>`;
 }
 function boardScreen(){
@@ -2170,7 +2172,7 @@ function boardScreen(){
   app().innerHTML=`<div class="page-title"><h1>${esc(g.title)}</h1>${sdOn?'<span class="pill red">Sudden death</span>':`<span class="sub">${done} of ${total} rounds done</span>`}<span class="spacer"></span>
       ${sdOn?(sdAllDone()?`<button class="btn sm danger" onclick="finishSD()">Finish sudden death</button>`:''):`<button class="btn sm ghost" onclick="openPowerups()">Power-ups</button>${host||inGauntlet()?`<button class="btn sm" onclick="editScreen()">Edit gauntlet</button>`:''}
       ${host?`<button class="btn sm primary" id="finBtn" ${canFinish?'':'disabled title="Unlocks when every round is complete"'} onclick="finishGauntlet()">Finish gauntlet</button>`:''}`}</div>
-    <div class="score-strip">${ps.map(p=>scoreCard(p,t,w,maxTot)).join('')}</div>
+    <div class="score-strip ${total===1&&!sdOn?'gone':''} ${ps.length===2?'duo':''}">${ps.map(p=>scoreCard(p,t,w,maxTot)).join('')}</div>
     ${sdOn?`<div id="sdBanner">${sdBannerHtml()}</div>`:''}
     <div class="board ${total===1&&!sdOn?'solo':''}"><div>
       ${total===1&&!sdOn?'':`<div class="progress">${cur>=0?'':'<span class="pill done">All rounds done</span>'}<div class="bar"><div class="fill" style="width:${total?done/total*100:0}%"></div></div><span class="num small gold">${done}/${total}</span></div>
@@ -2614,10 +2616,11 @@ const BP_HOW={drop:'Drop',time:'1 hr',half:'30 min',full:'Full Skip'};
 function bpBoard(ri){
   const m=metaFor(ri), b=m.bp, path=b.path, done=!!m.done, locks=m.locks||{}, ps=roundPlayers(ri).map(profById).filter(Boolean), ws=roundWinners(ri);
   const st=ps.map(p=>({p,s:bpState(rawFor(ri,p.id))}));
+  const solo=S.gauntlet.game_ids.length===1&&!sdActive(S.gauntlet);
   const cards=st.map(({p,s})=>{ const left=bpLeft(ri,p.id), act=canAct(p.id)&&!done&&!locks[p.id], free=bpFree(s), gp=bpGp(s), i=Math.min(s.i,path.length), fin=!!s.fin||i>=path.length, req=s.half?BP.HALF_MS:BP.FULL_MS;
     const canUndo=act&&(s.log.length||s.cur.length||s.half||s.t0||s.acc);
     return `<div class="bp-col ${ws.includes(p.id)?'lead':''}" style="--pc:${esc(p.color)}">
-      <div class="bp-head">${avatar(p,34,{crest:false})}<div style="min-width:0">${nameHtml(p)}${locks[p.id]?' <span class="tiny" style="color:var(--green)">✓</span>':''}
+      ${solo?`<div class="bp-np${npAnimClass(p.nameplate)}" style="background:${nameplateCSS(p.nameplate,p.color)}"></div>`:''}<div class="bp-head">${solo?avatar(p,44):avatar(p,34,{crest:false})}<div style="min-width:0">${nameHtml(p)}${locks[p.id]?' <span class="tiny" style="color:var(--green)">✓</span>':''}
         <div class="tiny muted">${i}/${path.length} bosses · ${fmtGp(gp)} gp${bpDropGems(s)?' · +'+fmt(bpDropGems(s))+' gems':''}${s.fin?(s.first?' · finished first':' · finished'):''}</div></div>
         <span class="spacer"></span><div class="sc" id="sc-${ri}-${p.id}" style="color:${esc(p.color)}">${fmt(scoreAt(ri,p.id))}${breakdown(ri,p.id)}</div><span id="win-${ri}-${p.id}">${ws.includes(p.id)?`<span class="winchip" style="background:${esc(p.color)}">${ws.length>1?'Tie':'Win'}</span>`:''}</span></div>
       <div class="bp-prog">${path.map((_,k)=>`<i class="${k<i?'on':k===i&&!fin?'at':''}"></i>`).join('')}</div>
@@ -3346,6 +3349,8 @@ function comparePage(){
    VERSION + PATCH NOTES — newest first. For every push: add an entry on top. Its v is the site's version.
    ===================================================================== */
 const PATCHES=[
+  {v:'1.3.2',date:'Dec 29, 2026',name:'Slimmer scoreboard',notes:[
+    ['Board',['Player banners are one slim line, with the two scores meeting in the middle','A Boss Path on its own has no banners; your crest and nameplate sit on your card']]]},
   {v:'1.3.1',date:'Dec 29, 2026',name:'Chat fix',notes:[
     ['Fixes',['Chat messages line up again and the home chat is full width']]]},
   {v:'1.3',date:'Dec 29, 2026',name:'Cleaner path table',notes:[
