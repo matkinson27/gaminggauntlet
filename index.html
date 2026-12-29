@@ -326,9 +326,10 @@ input[type=checkbox]{width:20px;height:20px;accent-color:var(--accent);cursor:po
 .bp-ladder td.at{color:var(--ink);font-weight:700;background:color-mix(in srgb,var(--pc) 16%,transparent);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--pc) 60%,transparent)}
 .bp-ladder .dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:7px} .bp-ladder tr.end td{border-bottom:0;font-size:12px}
 .bp-timer{margin-left:auto;display:inline-flex;align-items:baseline;gap:10px;white-space:nowrap}
-.bp-timer .up{font-family:var(--pixel);font-size:16px;color:var(--ink)} .bp-timer .left{font-family:var(--pixel);font-size:12px;color:var(--accent);min-width:58px;text-align:right}
-.bp-timer.free .left{color:var(--green)} .bp-timer.idle .up{color:var(--muted)} .bp-timer{gap:6px} .bp-timer .up{margin-left:6px} .bp-mini.go{background:var(--accent);border-color:var(--accent);color:#1a1030} .bp-mini.ic{align-self:center;width:28px;height:24px;padding:0;font-size:11px;line-height:1}
+.bp-timer .up{font-family:var(--pixel);font-size:16px;color:var(--ink);background:none;border:0;padding:4px 0;cursor:pointer}
+.bp-timer.free .up{color:var(--green)} .bp-timer.idle .up{color:var(--muted)} .bp-timer{gap:6px} .bp-timer .up{margin-left:6px} .bp-mini.go{background:var(--accent);border-color:var(--accent);color:#1a1030} .bp-mini.ic{align-self:center;width:28px;height:24px;padding:0;font-size:11px;line-height:1}
 .bp-acts{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:8px} .bp-acts .btn{width:100%;justify-content:center;min-width:0;white-space:nowrap}
+.bp-start{animation:bpStart 1.6s ease-in-out infinite} @keyframes bpStart{50%{box-shadow:0 0 0 5px color-mix(in srgb,var(--accent) 35%,transparent)}} @media (prefers-reduced-motion:reduce){.bp-start{animation:none}}
 .bp-foot{display:flex;align-items:center;gap:6px;margin-top:8px;padding-top:8px;border-top:1px solid var(--line);min-height:26px}
 .bp-items{display:flex;flex-direction:column;gap:4px;max-height:300px;overflow:auto}
 .bp-item{display:flex;justify-content:space-between;gap:12px;font:inherit;font-size:14px;text-align:left;padding:8px 10px;border-radius:4px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer}
@@ -813,6 +814,61 @@ body.retro .playbtn:hover,body.retro .findbtn:not(:disabled):hover{letter-spacin
 .perk-row .dot{width:10px;height:10px;border-radius:50%;flex:none}
 .perk-row .nm{flex:1;min-width:0;font-weight:600}
 
+
+/* ---- home ---- */
+.home2{padding:14px 0 30px} .home2 .home-cols{gap:56px} .home2 .feature{margin-bottom:36px}
+.home2 .sh h3{font-size:16px} .home2 .soc,.home2 .soc-me{padding:14px 10px;margin:0;border-bottom:1px solid rgba(255,255,255,.06)} .home2 .soc-me{padding:18px 10px}
+.home2 .soc .nm{font-size:17px} .home2 .soc-me .nm{font-size:20px} .home2 .soc .st{font-size:13px}
+.home2 .lrow.ev{font-size:16px;padding:14px 6px}
+@media(max-width:980px){.home2 .home-cols{gap:34px}}
+.howto-link{display:none} @media(max-width:760px){.howto-link{display:block}}
+/* ---- hiscores, larger ---- */
+.hs-big .hs-tbl td{padding:16px 14px;font-size:19px} .hs-big .hs-tbl .n{font-size:17px} .hs-big .hs-tbl th{font-size:13px;padding:12px 14px} .hs-big .who-cell{gap:14px} .hs-big .hs-tbl td.small{font-size:14px}
+/* ---- nothing leaves its box: long text wraps or ends in …, pictures keep their own space ---- */
+#app,.modal,.toast{overflow-wrap:break-word} .btn,.pill,.chip,.tab,.lbl,th,.nav{overflow-wrap:normal}
+.page-title h1,.feature h2,.reveal .eyebrow,.result-hero .big,.wr-name,.cmp-side .big{max-width:100%;min-width:0;overflow-wrap:anywhere}
+.modal,.panel,.sect,.home-cols>section,.home-cols.three>section,.board>*,.lobby-set>*,.grid2>*{min-width:0}
+.avw .av img{display:block} .bubble{overflow-wrap:anywhere} .crow>div{min-width:0}
+.chip{max-width:100%;overflow:hidden;text-overflow:ellipsis} .pill{max-width:100%;min-width:0}
+.sbcard .who .nm{min-width:0} .sbcard .who .nm>span:first-child{min-width:0;overflow:hidden;text-overflow:ellipsis} .sbcard .medal{flex:none} .sbcard .tot{white-space:nowrap}
+.sbcard{container-type:inline-size} @container (max-width:340px){.sbcard .tot{font-size:17px}.sbcard .who .nm{font-size:15px}.sbcard .medal{display:none}}
+.rtile{min-width:0} .rtile .gname{min-width:0} .rtile .rstat{flex-wrap:wrap} .rtile .rstat .pill{display:inline-block;overflow:hidden;text-overflow:ellipsis;margin-left:auto}
+.slice-item .nm,.perk-row .nm{flex:1;min-width:0;overflow-wrap:anywhere}
+.live-item{min-width:0} .live-item .t{overflow-wrap:anywhere} .live-item>.pill,.lrow .tiny.muted:last-child,.lrow .medal,.soc .medal,.who-cell .medal{flex:none} .lrow>div:not(.avw){min-width:0}
+.bp-head>div:nth-child(2){min-width:0;flex:1;overflow-wrap:anywhere} .bp-head .spacer{display:none} .bp-head .sc{white-space:nowrap}
+.bp-now{flex-wrap:wrap} .bp-now b{flex:1;min-width:90px} .bp-timer .up{white-space:nowrap}
+.bp-ladder th{overflow:hidden;text-overflow:ellipsis} .bp-item>span:first-child{min-width:0} .bp-ladder td{overflow:hidden;text-overflow:ellipsis}
+.tile .art b{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding:0 6px} .tile .nm{max-width:100%} .tile>.tier{z-index:1} .tile .art:has(img.ch){margin-top:16px}
+.result-hero .avw.cr,.cmp-side .avw.cr{margin-top:26px;margin-bottom:22px} .soc-me .avw.cr{margin-top:6px;margin-bottom:4px} .bp-opt{min-width:0}
+.sect .row[style*="nowrap"]>input,.panel .row[style*="nowrap"]>input{min-width:0;flex:1} .sect .row[style*="nowrap"]>.btn,.panel .row[style*="nowrap"]>.btn{flex:none}
+@media(max-width:1240px){.nav .nav-tab{padding:0 10px;font-size:12px}}
+@media(max-width:760px){
+  .panel:has(>.hs-tbl),.hs-big,.panel:has(.wr-hero){overflow-x:auto} .hs-tbl{display:block;overflow-x:auto;max-width:100%} .hs-big .hs-tbl td{font-size:16px;padding:12px 10px} .hs-big .hs-tbl .n{font-size:13px}
+  .cmp-head{grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:8px} .cmp-side .big{font-size:18px} .cmp-side .avw{transform:scale(.8);margin-left:0!important;margin-right:0!important}
+  .wr-hero{flex-wrap:wrap;gap:12px} .wr-hero>div{min-width:0;flex:1 1 180px} .wr-name{font-size:26px}
+  .home-cols,.home-cols.three,.lobby-set,.board,.grid2{grid-template-columns:minmax(0,1fr)!important} .lobby-set .row{flex-wrap:wrap!important}
+  .bp-ladder{display:block;overflow-x:auto;table-layout:auto} .bp-ladder th,.bp-ladder td{white-space:nowrap;overflow:visible}
+  .result-hero .big{font-size:30px}
+}
+@media(max-width:760px){.nav{backdrop-filter:none!important;-webkit-backdrop-filter:none!important;filter:none!important;transform:none!important} .hs-big .who-cell .medal{width:26px;height:26px}}
+.nav-tab{white-space:nowrap} .cmp-tbl td.mid{width:210px} .hs-tbl td,.hs-tbl th{overflow-wrap:normal}
+.page-title .sub,.panel>.row span,.lrow .muted{overflow-wrap:anywhere;min-width:0}
+/* home: Play, recent gauntlets, chat */
+body.athome #playBtn{display:none} body.athome .nav-left{padding-left:14px}
+.home-play{display:flex;justify-content:center;padding:44px 0 56px} .home-play .findbtn{min-width:440px;height:92px;font-size:30px} .home2 .home-cols{align-items:stretch}
+#homechat{height:520px;max-height:none;display:flex;flex-direction:column} #homechat .msgs{flex:1;min-height:0;height:auto;max-height:none;overflow-y:auto}
+@media(max-width:760px){.nav{gap:12px}.home-play{padding:22px 0 32px}.home-play .findbtn{min-width:0;width:100%;height:74px}#homechat{height:420px}}
+.rg-arr{color:var(--muted);transition:transform .2s;flex:none} [aria-expanded=true] .rg-arr{transform:rotate(180deg)} .rg-body{padding:14px 10px 18px 60px;border-bottom:1px solid rgba(255,255,255,.06)}
+.rg-games{display:grid;gap:6px} .rg-game{display:flex;align-items:center;gap:10px;min-width:0} .rg-game .nm{font-weight:600;min-width:0;overflow-wrap:anywhere}
+@media(max-width:760px){.rg-body{padding-left:10px}}
+/* settings + patch notes */
+.cog{flex:none} .nav-right{padding-right:14px}
+#patchToast{position:fixed;left:26px;bottom:22px;z-index:80;display:flex;align-items:center;gap:14px;padding:10px 12px 10px 20px;background:linear-gradient(180deg,var(--panel),var(--bg2));border:1px solid var(--trim);border-radius:var(--r);box-shadow:0 12px 34px rgba(0,0,0,.5);max-width:92vw;white-space:nowrap}
+.patch{padding-bottom:18px} .patch+.patch{border-top:1px solid var(--line);padding-top:18px} .patch h3{margin:0 0 12px} .patch .lbl{margin-top:12px} .patch ul{margin:6px 0 0;padding-left:20px;line-height:1.7}
+.set-list{display:grid;gap:8px} .set-list button{display:flex;justify-content:space-between;gap:12px;padding:14px 16px;border:1px solid var(--line);border-radius:var(--r);background:transparent;color:var(--ink);font:600 16px var(--body,inherit);text-align:left;cursor:pointer} .set-list button:hover{border-color:var(--accent)}
+@media(max-width:1120px){.nav .me-chip>div:last-child{display:none}}
+.set-btn{display:none} @media(max-width:760px){.cog{display:none}.set-btn{display:inline-flex}}
+@media(max-width:860px){#patchToast{left:50%;transform:translateX(-50%);bottom:76px} body:has(#patchToast) #toasts{bottom:142px}}
 </style>
 </head>
 <body>
@@ -968,6 +1024,30 @@ const CHAT_STYLES=[
   {id:'cb_glass',name:'Glass',tier:'common'},{id:'cb_pixel',name:'Pixel',tier:'common'},
   {id:'cb_parch',name:'Parchment',tier:'rare'},{id:'cb_neon',name:'Neon',tier:'rare'},{id:'cb_gold',name:'Gilded',tier:'epic'}
 ];
+
+/* ---- drop sounds: what you hear when another player logs a Boss Path drop. notes = [Hz, start s, length s, slide to Hz] ---- */
+const DROP_SOUNDS=[
+  {id:'',name:'Ping',tier:'common',free:true,wave:'sine',notes:[[880,0,.18],[1318,.12,.4]]},
+  {id:'off',name:'Muted',tier:'common',free:true,notes:[]},
+  {id:'snd_bubble',name:'Bubble',tier:'common',wave:'sine',notes:[[420,0,.09,900],[600,.11,.09,1300],[820,.22,.12,1700]]},
+  {id:'snd_doorbell',name:'Doorbell',tier:'common',wave:'triangle',notes:[[659,0,.5],[523,.38,.8]]},
+  {id:'snd_coins',name:'Coin Pouch',tier:'rare',wave:'square',vol:.4,notes:[[1568,0,.06],[2093,.07,.06],[1760,.15,.06],[2349,.22,.06],[2794,.3,.25]]},
+  {id:'snd_laser',name:'Laser',tier:'rare',wave:'sawtooth',vol:.45,notes:[[1800,0,.16,220],[1800,.18,.22,160]]},
+  {id:'snd_harp',name:'Harp',tier:'rare',wave:'triangle',notes:[[523,0,.5],[659,.07,.5],[784,.14,.5],[988,.21,.5],[1175,.28,.9]]},
+  {id:'snd_gong',name:'Boss Gong',tier:'epic',wave:'sine',notes:[[98,0,2],[147,0,1.7],[233,.01,1.3],[311,.02,.9]]},
+  {id:'snd_fanfare',name:'Fanfare',tier:'epic',wave:'square',vol:.45,notes:[[392,0,.12],[523,.13,.12],[659,.26,.12],[784,.39,.24],[659,.65,.1],[784,.77,.6]]}
+];
+let _ac=null;
+function audioReady(){ const A=window.AudioContext||window.webkitAudioContext; if(!A) return null; if(!_ac) _ac=new A(); if(_ac.state==='suspended') _ac.resume().catch(()=>{}); return _ac; }
+document.addEventListener('pointerdown',audioReady,{passive:true}); document.addEventListener('keydown',audioReady);   // browsers only allow sound after the first click or key press
+function playDropSound(id){
+  const s=DROP_SOUNDS.find(x=>x.id===(id||''))||DROP_SOUNDS[0]; if(!s.notes.length) return; const ac=audioReady(); if(!ac) return; const now=ac.currentTime+.03;
+  s.notes.forEach(([hz,at,len,to])=>{ const o=ac.createOscillator(), g=ac.createGain(), t=now+at; o.type=s.wave; o.frequency.setValueAtTime(hz,t); if(to) o.frequency.exponentialRampToValueAtTime(to,t+len);
+    g.gain.setValueAtTime(.0001,t); g.gain.exponentialRampToValueAtTime(.22*(s.vol||1),t+.012); g.gain.exponentialRampToValueAtTime(.0001,t+len); o.connect(g).connect(ac.destination); o.start(t); o.stop(t+len+.02); });
+}
+/* another player's drop: a sound and a pop-up, on top of the chat message */
+function dropAlert(c){ if(!c||!S.me||c.profile_id===S.me.id||!isOnlineG()||!/^logged .+ (after \d|at |going back to )/.test(c.msg||'')) return;
+  const p=profById(c.profile_id); toast(`<div class="row" style="gap:10px;flex-wrap:nowrap;text-align:left">${p?avatar(p,30,{crest:false}):''}<div><b>${esc(p?p.name:'?')}</b> ${esc(c.msg)}</div></div>`,'',7000); playDropSound(cos(S.me).drop_sound); }
 
 /* ---- victory screens: background behind your win on the results screen ---- */
 const VICTORIES=[
@@ -1125,7 +1205,8 @@ function avatar(p,size,opts){
   const img=p.sprite?`<img src="./${esc(p.sprite)}.png" alt="" onerror="this.remove()">`:'';
   const crest=opts.crest===false?'':`<div class="crest">${crestSVG(p,size)}</div>`;
   const lvl=opts.level?`<div class="lvl">${levelOf(p)}</div>`:'';
-  return `<div class="avw" style="width:${size}px;height:${size}px"><div class="av" style="width:${size}px;height:${size}px;background:${esc(p.color)};font-size:${Math.max(9,size/3.4)}px">${img||initial}</div>${crest}${lvl}</div>`;
+  const pad=opts.crest===false?0:Math.round(size*.25);
+  return `<div class="avw${pad?' cr':''}" style="width:${size}px;height:${size}px${pad?`;margin-left:${pad}px;margin-right:${pad}px`:''}"><div class="av" style="width:${size}px;height:${size}px;background:${esc(p.color)};font-size:${Math.max(9,size/3.4)}px">${img||initial}</div>${crest}${lvl}</div>`;
 }
 function nameHtml(p,extra){ if(!p) return '?'; const n=nameStyle(p); return `<span class="${n.cls}" style="${n.style}${extra?';'+extra:''}">${esc(p.name)}</span>`; }
 function medalImg(rank,gid,size){ const big=size==='lg'; return `<img class="medal ${size||''}" src="./img/medals/${gid===BP_GID?'rs3':gid}-${rank}${big?'-lg':''}.png" alt="" title="${['','1st','2nd','3rd'][rank]} place all-time in ${esc(gameName(gid))}" onerror="this.remove()">`; }
@@ -1162,15 +1243,17 @@ function owns(id){return !!(S.me&&(S.me.owned||[]).includes(id));}
 function patchMe(fields){ Object.assign(S.me,fields); const p=profById(S.me.id); if(p&&p!==S.me) Object.assign(p,fields); }
 
 /* ---------- router ---------- */
-const NAVL=[['landing','Home'],['hiscores','HiScores']], NAVR=[['shop','Shop']];
+const NAVL=[['landing','Home'],['hiscores','HiScores']], NAVR=[['howto','How it works'],['shop','Shop']];
 function liveForMe(){ const g=S.gauntlet; return !!(g&&inGauntlet()&&(g.status!=='finished'||sdLive(g))); }
 function navActive(){ const s=S.screen; if(['board','lobby','draft','result','continue','mode','setup','waiting','edit','sdpick','reveal'].includes(s)) return 'play'; return s; }
 function renderNav(){
+  document.body.classList.toggle('athome',S.screen==='landing'&&!!S.me); if(S.screen!=='landing') leaveHomeChat();
   let n=document.getElementById('nav');
   if(!S.me){ if(n) n.remove(); return; }
+  versionToast();
   if(!n){ n=document.createElement('header'); n.id='nav'; n.className='nav'; document.body.prepend(n); }
   const act=navActive(), me=S.me, live=liveForMe();
-  const tab=([id,l])=>`<button class="nav-tab ${act===id?'on':''}" onclick="go('${id}')">${l}</button>`;
+  const tab=([id,l])=>`<button class="nav-tab ${act===id?'on':''}" onclick="${id==='howto'?'showHowTo()':`go('${id}')`}">${l}</button>`;
   n.innerHTML=`<div class="nav-left">
       <button class="playbtn ${act==='play'?'on':''} ${live?'live':''}" id="playBtn" onclick="goPlay()"><span>${live?'Resume':'Play'}</span></button>
       <nav class="nav-tabs">${NAVL.map(tab).join('')}</nav></div>
@@ -1178,6 +1261,7 @@ function renderNav(){
     <div class="nav-right"><nav class="nav-tabs">${NAVR.map(tab).join('')}</nav>
       <span class="gems" onclick="go('shop')" title="Your gems">${ICON_GEM}<span id="navGems">${fmt(me.coins)}</span></span>
       <div class="me-chip ${act==='closet'?'on':''}" onclick="go('closet')" title="Closet: character, banner, name and more">${avatar(me,40)}<div><div class="nm">${nameHtml(me)}</div><div class="lv">Level ${levelOf(me)}</div></div></div>
+      <button class="iconbtn cog" aria-label="Settings" title="Settings" onclick="showSettings()"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><circle cx="12" cy="12" r="7"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1"/></svg></button>
     </div>
     <nav class="nav-bottom">${[['landing','Home'],['play','Play'],['hiscores','HiScores'],['shop','Shop'],['closet','Closet']].map(([id,l])=>`<button class="nav-btab ${act===id?'on':''}" onclick="${id==='play'?'goPlay()':`go('${id}')`}">${l}</button>`).join('')}</nav>`;
 }
@@ -1329,7 +1413,7 @@ function subscribeGauntlet(id){
       S.scores=S.scores.filter((x,j)=>!(x.id===r.id&&j!==S.scores.indexOf(r)));
       if(S.screen==='board') refreshBoardLive(); })
     .on('postgres_changes',{event:'DELETE',schema:'public',table:'scores'},pl=>{ const o=pl.old; if(o&&o.id){ S.scores=S.scores.filter(s=>s.id!==o.id); } })
-    .on('postgres_changes',{event:'INSERT',schema:'public',table:'chat',filter:'gauntlet_id=eq.'+id},pl=>{ if(pl.new){S.chat.push(pl.new);renderChat();} })
+    .on('postgres_changes',{event:'INSERT',schema:'public',table:'chat',filter:'gauntlet_id=eq.'+id},pl=>{ if(pl.new){S.chat.push(pl.new);renderChat();dropAlert(pl.new);} })
     .on('postgres_changes',{event:'UPDATE',schema:'public',table:'gauntlets',filter:'id=eq.'+id},pl=>{ const prev=S.gauntlet; S.gauntlet={...prev,...pl.new}; onGauntletUpdate(prev); })
     .on('postgres_changes',{event:'DELETE',schema:'public',table:'gauntlets',filter:'id=eq.'+id},()=>{ toast('This gauntlet was closed'); S.gauntlet=null; go('landing'); })
     .on('postgres_changes',{event:'INSERT',schema:'public',table:'drops',filter:'gauntlet_id=eq.'+id},pl=>{ if(pl.new){ dropToast(pl.new); if(S.me&&pl.new.profile_id===S.me.id) S.myDrops.push(pl.new); } })
@@ -1420,17 +1504,15 @@ async function landing(){
       </div></div>`;
     return;
   }
-  app().innerHTML=`<div class="home">
-    <div class="home-main">
-      <section class="feature" id="feature"><div class="eyebrow">Happening now</div><div class="empty">Checking…</div></section>
-      <div class="home-cols">
-        <section><div class="sh"><h3>HiScores</h3><a href="#" onclick="event.preventDefault();go('hiscores')">See all</a></div><div id="hsMini"><div class="empty">…</div></div></section>
-        <section><div class="sh"><h3>Recent</h3></div><div id="recentList"><div class="empty">…</div></div></section>
-      </div>
-      <div class="tiny muted" style="margin-top:26px"><a href="#" onclick="event.preventDefault();showHowTo()">How a gauntlet works</a></div>
+  app().innerHTML=`<div class="home2">
+    <div class="home-play"><button class="findbtn" id="homePlay" onclick="goPlay()"><span>${liveForMe()?'Resume':'Play'}</span></button></div>
+    <div class="home-cols">
+      <section><div class="sh"><h3>Recent gauntlets</h3></div><div id="recentList"><div class="empty">…</div></div></section>
+      <section><div class="panel chat" id="homechat"></div></section>
     </div>
-    <aside class="social"><div class="social-h">Players</div><div id="socialList">${socialHtml([])}</div></aside>
+    <div class="tiny muted howto-link" style="margin-top:26px"><a href="#" onclick="event.preventDefault();showHowTo()">How it works</a></div>
   </div>`;
+  renderHomeChat(); loadHomeChat();
   loadHomeFeeds();
 }
 function showHowTo(){ modal('How a gauntlet works',`<div class="howto"><div><b>Start or join</b><br>Hit Play to open a lobby. Everyone else joins it (or uses a Discord link) and readies up.</div>
@@ -1448,42 +1530,38 @@ function socialHtml(gs){
     ${S.profiles.filter(p=>p.id!==me.id).map(row).join('')}`;
 }
 async function loadHomeFeeds(){
-  const [{data:gs},{data:res},{data:bounties},{data:drops}]=await Promise.all([
+  const [{data:gs},{data:res}]=await Promise.all([
     sb.from('gauntlets').select('*').in('status',['lobby','active']).order('created_at',{ascending:false}).limit(8),
-    sb.from('results').select('*').eq('sudden_death',false).order('finished_at',{ascending:false}).limit(1000),
-    sb.from('bounties').select('*').eq('status','open').order('created_at',{ascending:false}).limit(6),
-    sb.from('drops').select('*').order('created_at',{ascending:false}).limit(6)]);
-  const ft=document.getElementById('feature'); if(!ft||!S.me) return;
-  const live=(gs||[]).filter(g=>g.status==='active'||(g.lobby&&g.lobby.mode==='online'));
-  live.sort((a,b)=>((b.player_ids||[]).includes(S.me.id)?1:0)-((a.player_ids||[]).includes(S.me.id)?1:0));
-  const top=live[0];
-  if(!top) ft.innerHTML=`<div class="eyebrow">Nothing running</div><h2>Ready when you are</h2><p class="muted">Open a lobby, get everyone in, and let the gauntlet pick dinner.</p>
-      <div class="row" style="margin-top:18px"><button class="btn primary lg" onclick="goPlay()">Play</button></div>`;
-  else { const ps=(top.player_ids||[]).map(profById).filter(Boolean), mine=(top.player_ids||[]).includes(S.me.id), lobby=top.status==='lobby';
-    const done=(top.game_ids||[]).filter((_,i)=>((top.round_meta||{})[i]||{}).done).length, n=(top.game_ids||[]).length;
-    ft.innerHTML=`<div class="eyebrow">Happening now</div><h2>${esc(top.title)}</h2>
-      <p class="muted">${lobby?`Lobby open · ${ps.length}/${top.num_players||4} players`:`Round ${Math.min(done+1,n)} of ${n}`}</p>
-      <div class="row" style="gap:10px;margin:14px 0">${ps.map(p=>`<div class="row" style="gap:8px;flex-wrap:nowrap">${avatar(p,46)}<b>${nameHtml(p)}</b></div>`).join('<span class="cmp-vs" style="font-size:14px">VS</span>')}</div>
-      ${n?`<div class="chips" style="margin-bottom:16px">${top.game_ids.map((gid,i)=>`<span class="chip ${((top.round_meta||{})[i]||{}).done?'on':''}">${esc(gameName(gid))}</span>`).join('')}</div>`:''}
-      <div class="row"><button class="btn primary lg" onclick="${lobby&&!mine?`joinLobby('${top.id}')`:`openGauntlet('${top.id}')`}">${lobby?(mine?'Re-enter lobby':'Join lobby'):'Resume'}</button><button class="btn ghost lg" onclick="go('play')">All gauntlets</button></div>
-      ${live.length>1?`<div id="liveList" class="stack" style="gap:0;margin-top:20px">${live.slice(1).map(liveItem).join('')}</div>`:''}`; }
-  const sl=document.getElementById('socialList'); if(sl) sl.innerHTML=socialHtml(gs||[]);
-  /* mini hiscores: gauntlet wins */
-  const o={}; S.profiles.forEach(p=>o[p.id]={w:0,n:0}); (res||[]).forEach(r=>{ if(r.winner_id&&o[r.winner_id]) o[r.winner_id].w++; Object.keys(r.totals||{}).forEach(id=>{ if(o[id]) o[id].n++; }); });
-  const rk=S.profiles.filter(p=>o[p.id].n).sort((a,b)=>o[b.id].w-o[a.id].w||o[b.id].n-o[a.id].n).slice(0,5);
-  const hm=document.getElementById('hsMini');
-  if(hm) hm.innerHTML=rk.length?rk.map((p,i)=>`<div class="lrow" onclick="showPlayer('${p.id}')"><span class="rk">${i+1}</span>${avatar(p,34,{crest:false})}<span class="nm">${nameHtml(p)}</span>${badgeHtml(p.id)}<span class="spacer"></span><span class="num">${o[p.id].w}</span><span class="tiny muted" style="width:74px;text-align:right">win${o[p.id].w===1?'':'s'} · ${Math.round(o[p.id].w/o[p.id].n*100)}%</span></div>`).join(''):`<div class="empty">No gauntlets finished yet.</div>`;
-  /* recent: results, drops and bounties in one list, newest first */
-  const ev=[];
-  (res||[]).slice(0,4).forEach(r=>{ const w=profById(r.winner_id), ids=Object.keys(r.totals||{}).sort((a,b)=>(r.totals[b]||0)-(r.totals[a]||0));
-    ev.push({at:r.finished_at,html:`${w?avatar(w,34,{crest:false}):'<span class="evi">=</span>'}<div style="min-width:0"><div>${w?nameHtml(w)+' <b>won</b>':'<b>Tie</b>'} <span class="muted">${esc(r.title||'')}</span></div>
-      <div class="tiny muted">${ids.map(id=>`${esc((profById(id)||{}).name||'?')} ${fmt(r.totals[id])}`).join(' · ')}</div></div>`}); });
-  (drops||[]).forEach(d=>{ const p=profById(d.profile_id); ev.push({at:d.created_at,html:`<div class="avw" style="width:34px;height:34px"><div class="av" style="width:34px;height:34px">${dropVisual(d.character_id)}</div></div><div>${p?nameHtml(p):'?'} got <b class="gold">${esc(dropName(d.character_id))}</b><div class="tiny muted">Rare drop</div></div>`}); });
-  (bounties||[]).forEach(b=>{ const p=profById(b.creator_id); ev.push({at:b.created_at,html:`${gameIcon(b.game_id,'md')}<div>Bounty on <b>${esc(gameName(b.game_id))}</b> ${priceTag(b.amount)}<div class="tiny muted">by ${p?esc(p.name):'?'} · win that game's next round to claim it</div></div>`}); });
-  ev.sort((a,b)=>(a.at<b.at?1:-1));
-  const rl=document.getElementById('recentList');
-  if(rl) rl.innerHTML=ev.length?ev.slice(0,8).map(e=>`<div class="lrow ev">${e.html}<span class="spacer"></span><span class="tiny muted">${fmtDate(e.at)}</span></div>`).join(''):`<div class="empty">Nothing yet.</div>`;
+    sb.from('results').select('*').eq('sudden_death',false).order('finished_at',{ascending:false}).limit(6)]);
+  if(!S.me||S.screen!=='landing') return;
+  /* already in one? the Play button takes you straight back to it */
+  const mine=(gs||[]).filter(g=>(g.player_ids||[]).includes(S.me.id)&&(g.status==='active'||(g.lobby||{}).mode==='online')).sort((a,b)=>(b.status==='active')-(a.status==='active'))[0];
+  const pb=document.getElementById('homePlay'); if(pb&&mine&&!liveForMe()){ pb.firstElementChild.textContent='Resume'; pb.onclick=()=>openGauntlet(mine.id); }
+  const ids=(res||[]).map(r=>r.gauntlet_id).filter(Boolean), {data:past}=ids.length?await sb.from('gauntlets').select('*').in('id',ids):{data:[]};
+  const rl=document.getElementById('recentList'); if(!rl||S.screen!=='landing') return; const byId={}; (past||[]).forEach(g=>byId[g.id]=g);
+  rl.innerHTML=(res||[]).length?res.map(r=>{ const w=profById(r.winner_id), ids=Object.keys(r.totals||{}).sort((a,b)=>(r.totals[b]||0)-(r.totals[a]||0));
+    const g=byId[r.gauntlet_id], games=g?(g.game_ids||[]).slice(0,baseCount(g)):[], rg=g?rematchData(g):null;
+    return `<div class="rg"><div class="lrow ev" ${g?`style="cursor:pointer" role="button" tabindex="0" aria-expanded="false" onclick="rgToggle(this)" onkeydown="if(event.key==='Enter')rgToggle(this)"`:''}>${w?avatar(w,42,{crest:false}):'<span class="evi">=</span>'}<div style="min-width:0"><div>${w?nameHtml(w)+' <b>won</b>':'<b>Tie</b>'} <span class="muted">${esc(r.title||'')}</span></div>
+      <div class="small muted">${ids.map(id=>`${esc((profById(id)||{}).name||'?')} ${fmt(r.totals[id])}`).join(' · ')}</div></div><span class="spacer"></span><span class="tiny muted">${fmtDate(r.finished_at)}</span>${g?'<span class="rg-arr">▾</span>':''}</div>
+      ${g?`<div class="rg-body" hidden>${gameList(games,gid=>{ const p=games.filter(x=>x===gid).length===1&&profById((r.per_game_winners||{})[gid]); return p?`<span class="small" style="margin-left:auto">${nameHtml(p)}</span>`:''; })}${rg.bp?`<div class="tiny muted" style="margin-top:8px">${rg.bp.path.map(esc).join(' &rarr; ')}</div>`:''}
+        <div class="row" style="gap:8px;margin-top:12px"><button class="btn sm primary" onclick="startRematch('${g.id}',this)">Rematch</button><button class="btn sm ghost" onclick="openGauntlet('${g.id}')">Results</button></div></div>`:''}</div>`; }).join(''):'<div class="empty">No gauntlets finished yet.</div>';
 }
+function rgToggle(el){ const b=el.nextElementSibling, open=b.hidden; document.querySelectorAll('.rg-body').forEach(x=>{ x.hidden=true; x.previousElementSibling.setAttribute('aria-expanded','false'); }); b.hidden=!open; el.setAttribute('aria-expanded',String(open)); }
+/* home chat: the latest messages from every gauntlet in one list. A message sent here goes to the newest gauntlet's chat, so it posts to Discord like any other. */
+async function loadHomeChat(){
+  const [{data:msgs},{data:g}]=await Promise.all([
+    sb.from('chat').select('*').order('created_at',{ascending:false}).limit(60),
+    sb.from('gauntlets').select('id').order('created_at',{ascending:false}).limit(1)]);
+  if(S.screen!=='landing') return;
+  S.homeChat=(msgs||[]).slice().reverse(); S.homeChatTo=g&&g[0]?g[0].id:null; renderHomeChat();
+  if(!S.homeChan) S.homeChan=sb.channel('home-chat').on('postgres_changes',{event:'INSERT',schema:'public',table:'chat'},pl=>{ const m=pl.new; if(!m||(S.homeChat||[]).some(x=>x.id===m.id)) return; (S.homeChat=S.homeChat||[]).push(m); renderHomeChat(); }).subscribe();
+}
+function leaveHomeChat(){ if(S.homeChan){ sb.removeChannel(S.homeChan); S.homeChan=null; } }
+function renderHomeChat(){ const el=document.getElementById('homechat'); if(!el) return; const i=document.getElementById('homeChatIn'), val=i?i.value:'', had=i&&document.activeElement===i;
+  el.innerHTML=chatBody(S.homeChat||[],'homeChatIn','sendHomeChat'); el.querySelector('.chat-x').remove(); const m=el.querySelector('.msgs'); m.scrollTop=m.scrollHeight;
+  const n=document.getElementById('homeChatIn'); n.value=val; if(had) n.focus(); }
+async function sendHomeChat(){ const i=document.getElementById('homeChatIn'), msg=i?i.value.trim():''; if(!msg||!S.me) return; if(!S.homeChatTo) return toast('Chat opens with your first gauntlet');
+  i.value=''; const {error}=await sb.from('chat').insert({gauntlet_id:S.homeChatTo,profile_id:S.me.id,msg}); if(error){ toast('Message didn\'t send','err'); const n=document.getElementById('homeChatIn'); if(n) n.value=msg; } }
 function liveItem(g){
   const host=profById((g.player_ids||[])[0]); const ps=(g.player_ids||[]).map(profById).filter(Boolean);
   const mine=S.me&&(g.player_ids||[]).includes(S.me.id);
@@ -1491,7 +1569,7 @@ function liveItem(g){
   if(g.status==='lobby'){ const n=ps.length,cap=g.num_players||4; status=`Lobby · ${n}/${cap} players · host ${host?esc(host.name):'?'}`; action=mine?`openGauntlet('${g.id}')`:`joinLobby('${g.id}')`; }
   else { const done=(g.game_ids||[]).filter((_,i)=>((g.round_meta||{})[i]||{}).done).length; status=`Round ${Math.min(done+1,(g.game_ids||[]).length)} of ${(g.game_ids||[]).length}`; action=`openGauntlet('${g.id}')`; }
   return `<div class="live-item" onclick="${action}"><div class="row" style="gap:-6px">${ps.slice(0,4).map(p=>avatar(p,34,{crest:false})).join('')}</div>
-    <div style="min-width:0;flex:1"><div class="t">${esc(g.title)}</div><div class="s">${status}</div>
+    <div class="li-main" style="min-width:0;flex:1"><div class="t">${esc(g.title)}</div><div class="s">${status}</div>
       ${(g.game_ids||[]).length?`<div class="chips" style="margin-top:6px">${g.game_ids.map((gid,i)=>`<span class="chip ${((g.round_meta||{})[i]||{}).done?'on':''}">${esc(gameName(gid))}</span>`).join('')}</div>`:''}</div>
     <span class="pill ${g.status==='lobby'?'cur':'gold'}">${g.status==='lobby'?(mine?'Re-enter':'Join'):'Resume'}</span></div>`;
 }
@@ -1550,9 +1628,27 @@ async function playScreen(){
   el.innerHTML=`<div class="home-cols three">
     <section><div class="sh"><h3>Open lobbies</h3></div>${join.length?join.map(g=>`<div class="row" style="gap:8px;flex-wrap:nowrap"><div style="flex:1;min-width:0">${liveItem(g)}</div><button class="iconbtn" title="Delete" aria-label="Delete" onclick="deleteGauntlet('${g.id}')">✕</button></div>`).join(''):'<div class="empty">No open lobbies.</div>'}</section>
     <section><div class="sh"><h3>In progress</h3></div>${(active||[]).length?active.map(g=>`<div class="row" style="gap:8px;flex-wrap:nowrap"><div style="flex:1;min-width:0">${liveItem(g)}</div><button class="iconbtn" title="Delete" aria-label="Delete" onclick="deleteGauntlet('${g.id}')">✕</button></div>`).join(''):'<div class="empty">Nothing in progress.</div>'}</section>
-    <section><div class="sh"><h3>Finished</h3></div>${(finished||[]).length?finished.map(g=>`<div class="live-item" onclick="openGauntlet('${g.id}')"><div style="flex:1"><div class="t">${esc(g.title)}</div><div class="s">${(g.game_ids||[]).length} games · ${fmtDate(g.created_at)}</div></div><span class="pill">View</span></div>`).join(''):'<div class="empty">None yet.</div>'}</section>
+    <section><div class="sh"><h3>Finished</h3></div>${(finished||[]).length?finished.map(g=>`<div class="live-item" onclick="openGauntlet('${g.id}')"><div style="flex:1"><div class="t">${esc(g.title)}</div><div class="s">${(g.game_ids||[]).length} game${(g.game_ids||[]).length===1?'':'s'} · ${fmtDate(g.created_at)}</div></div><span class="pill">View</span></div>`).join(''):'<div class="empty">None yet.</div>'}</section>
   </div>`;
 }
+function rematchData(g){ const games=(g.game_ids||[]).slice(0,baseCount(g)), m=games.map((_,i)=>metaFor(i,g)).find(bpOn);
+  return {title:g.title,games,bp:m?{path:m.bp.path,s30:num(m.bp.s30),full:num(m.bp.full)}:null}; }
+async function startRematch(id,btn){
+  if(!S.me) return; if(btn) btn.disabled=true;
+  const {data:g}=await sb.from('gauntlets').select('*').eq('id',id).single(); if(!g||!(g.game_ids||[]).length){ if(btn) btn.disabled=false; return toast('That gauntlet no longer exists'); }
+  const rm=rematchData(g), title=('Rematch: '+String(g.title||'').replace(/^(Rematch: )+/,'')).slice(0,40);
+  if((g.lobby||{}).mode==='local'){ startLocal(); setup.players=g.player_ids.length; setup.slots=[...g.player_ids]; setup.head={...((g.lobby||{}).head||{})}; setup.switch=!!g.include_switch; setup.title=title; setup.count=rm.games.length; setup.rematch=rm; return setupScreen(); }
+  const {data,error}=await sb.from('gauntlets').insert({title,num_players:Math.max(2,(g.player_ids||[]).length),drinking:!!g.drinking,include_switch:!!g.include_switch,
+    player_ids:[S.me.id],game_ids:[],status:'lobby',sd_multiplier:0.5,handicaps:{},round_meta:{},sd:{state:'none'},food:{enabled:false,method:'random',slices:[]},
+    lobby:{mode:'online',phase:'setup',method:'random',count:rm.games.length,ready:{},pending:[],head:(g.lobby||{}).head||{},rematch:rm}}).select().single();
+  if(error){ if(btn) btn.disabled=false; return toast('Couldn\'t open a lobby: '+esc(error.message),'err'); }
+  S.gauntlet=data; S.scores=[]; S.chat=[]; subscribeGauntlet(data.id); go('lobby');
+}
+function gameList(games,note){ return `<div class="rg-games">${games.map((gid,i)=>`<div class="rg-game">${gameIcon(gid)}<span class="nm">${esc(gameName(gid))}</span>${note?note(gid,i):''}</div>`).join('')}</div>`; }
+function rematchHtml(ctx){ const rm=rematchOf(ctx), host=ctx==='local'||isHost();
+  return `<div class="field"><label class="lbl">Same games</label>${gameList(rm.games)}${rm.bp?`<div class="tiny muted" style="margin-top:8px">${rm.bp.path.map(esc).join(' &rarr; ')}</div>`:''}${host?`<button class="btn sm ghost" style="margin-top:10px" onclick="rematchClear('${ctx}')">Pick new games</button>`:''}</div>`; }
+async function rematchClear(ctx){ if(ctx==='local'){ setup.rematch=null; setup.count=Math.min(7,Math.max(1,setup.count)); return setupScreen(); }
+  if(!isHost()) return; const n=Math.min(7,Math.max(1,gameCount('online'))); await lobbyMerge({rematch:null,count:n,ready:{}}); }
 async function startOnlineCreate(){
   const {data,error}=await sb.from('gauntlets').insert({title:`Gaming Gauntlet, ${dateLabel()}`,num_players:2,drinking:false,include_switch:false,
     player_ids:[S.me.id],game_ids:[],status:'lobby',sd_multiplier:0.5,handicaps:{},round_meta:{},sd:{state:'none'},food:{enabled:false,method:'random',slices:[]},
@@ -1563,7 +1659,7 @@ async function startOnlineCreate(){
 
 /* ---------- pass-and-play setup ---------- */
 const setup={players:2,count:4,method:'random',switch:false,drinking:false,title:'',slots:[],head:{},food:{enabled:false,method:'random',slices:[]},bp:{}};
-function startLocal(){ setup.slots=[S.me.id]; setup.head={}; setup.food={enabled:false,method:'random',slices:[]}; setup.bp={}; setup.title=''; go('setup'); }
+function startLocal(){ setup.rematch=null; setup.slots=[S.me.id]; setup.head={}; setup.food={enabled:false,method:'random',slices:[]}; setup.bp={}; setup.title=''; go('setup'); }
 function setupScreen(){
   while(setup.slots.length<setup.players) setup.slots.push(null); setup.slots=setup.slots.slice(0,setup.players);
   const seg=(opts,cur,fn)=>`<div class="seg">${opts.map(([v,l])=>`<button class="${v===cur?'on':''}" onclick="${fn}(${JSON.stringify(v).replace(/"/g,"'")})">${l}</button>`).join('')}</div>`;
@@ -1576,49 +1672,49 @@ function setupScreen(){
       <label class="switch"><input type="checkbox" ${setup.drinking?'checked':''} onchange="setup.drinking=this.checked"><span class="track"></span><span class="small">Drinking (tracked, not shown)</span></label>
     </div>
     <div class="panel"><div class="panel-h"><h3>Games</h3></div>
-      <div class="field"><label class="lbl">Number of games</label>${seg([2,3,4,5,6,7].map(n=>[n,String(n)]),setup.count,'setCount')}</div>
+      ${setup.rematch?rematchHtml('local'):`<div class="field"><label class="lbl">Number of games</label>${seg([1,2,3,4,5,6,7].map(n=>[n,String(n)]),setup.count,'setCount')}</div>
       <div class="field"><label class="lbl">How games are chosen</label>${seg([['random','Random'],['draft','Draft']],setup.method,'setMethod')}</div>
-      <label class="switch" style="margin-bottom:16px"><input type="checkbox" ${setup.switch?'checked':''} onchange="setup.switch=this.checked;setupScreen()"><span class="track"></span><span class="small">Include Switch games (Mario Kart, Smash)</span></label>
+      <label class="switch" style="margin-bottom:16px"><input type="checkbox" ${setup.switch?'checked':''} onchange="setup.switch=this.checked;setupScreen()"><span class="track"></span><span class="small">Include Switch games (Mario Kart, Smash)</span></label>`}
       ${headStartEditor('local')}
     </div>
   </div>
   <div class="panel" style="margin-top:16px">${foodSetupHtml('local')}</div>
-  <div class="panel" style="margin-top:16px">${bpSetupHtml('local')}</div>
+  ${setup.rematch?'':`<div class="panel" style="margin-top:16px">${bpSetupHtml('local')}</div>`}
   <div class="row end" style="margin-top:18px"><button class="btn primary lg" onclick="beginLocal()">Start gauntlet</button></div>`;
 }
 function setPlayers(n){setup.players=n;setupScreen();}
 function setCount(n){setup.count=n;setupScreen();}
 function setMethod(v){setup.method=v;setupScreen();}
 function gamePool(sw){return S.defs.filter(d=>(sw||!d.is_switch)&&d.id!==BP_GID);}   // Boss Path only enters a lineup through its lobby switch
-function beginLocal(){
+async function beginLocal(){
   if(setup.slots.some(s=>!s)) return toast('Pick a profile for every player');
   if(new Set(setup.slots).size!==setup.slots.length) return toast('Each player needs a different profile');
   const pl=gamePool(setup.switch); if(!pl.length) return toast('No games available');
-  const foodDraft=setup.food.enabled&&setup.food.method==='draft'; setup._boss=[];
-  if(setup.method==='random'&&!foodDraft&&!bpDraftOn('local')){ return createLocal(bpEnsure(Array.from({length:setup.count},()=>pl[Math.floor(Math.random()*pl.length)].id),bpCfg('local'))); }
-  setup._seq=draftSequence(setup.slots,setup.count); setup._picks=[]; setup._food=[]; if(!S._bossesLoaded) loadBosses(); renderLocalDraft();
+  setup._steps=draftSteps('local',setup.slots,setup.method,setup.food.enabled&&setup.food.method==='draft'); setup._picks=[]; setup._food=[]; setup._boss=[]; setup._ban=[];
+  if(bpIn('local')&&!S._bossesLoaded) await loadBosses();
+  if(!setup._steps.length) return createLocal(draftLineup('local',[],setup.switch));
+  renderLocalDraft();
 }
 function renderLocalDraft(){
-  const turn=setup._picks.length, pid=setup._seq[turn], p=profById(pid);
-  const needGame=setup.method==='draft', needFood=setup.food.enabled&&setup.food.method==='draft';
-  app().innerHTML=`<div class="page-title"><button class="btn ghost sm" onclick="setupScreen()">&larr; Back</button><h1>Draft</h1><span class="sub">Pick ${turn+1} of ${setup.count}</span></div>
-    ${draftPickerHtml(p,needGame,needFood,setup.switch,'localDraftPick',bpDraftOn('local'))}
-    <div class="panel tight" style="margin-top:14px"><div class="small muted">Picked so far: ${setup._picks.map((g,i)=>`${g?esc(gameName(g)):'Random game'}${setup._food[i]?' + '+esc(setup._food[i]):''}${setup._boss[i]?' + '+esc(setup._boss[i]):''}`).join(', ')||'none yet'}</div></div>`;
+  const steps=setup._steps, turn=setup._picks.length, st=steps[turn];
+  app().innerHTML=`<div class="page-title"><button class="btn ghost sm" onclick="setupScreen()">&larr; Back</button><h1>Draft</h1><span class="sub">${draftSub(steps,turn)}</span></div>
+    ${draftPickerHtml(profById(st.pid),st,setup.switch,'local',setup._ban,setup._boss)}
+    <div class="panel tight" style="margin-top:14px"><div class="small muted">Picked so far: ${draftLog(steps,turn,{picks:setup._picks,food:setup._food,boss:setup._boss,ban:setup._ban})}</div></div>`;
 }
 function localDraftPick(gid,food,boss){
-  const pid=setup._seq[setup._picks.length];
-  setup._picks.push(gid||null); setup._food.push(food||null); setup._boss.push(boss?rememberBoss(boss,pid):null);
+  const st=setup._steps[setup._picks.length], pid=st.pid;
+  setup._picks.push(gid||null); setup._food.push(food||null); setup._ban.push(st.ban?boss||null:null); setup._boss.push(boss&&!st.ban?rememberBoss(boss,pid):null);
   if(food){ setup.food.slices.push({id:sliceId(),name:food,by:pid}); rememberPlace(food,pid); }
-  if(setup._picks.length>=setup.count){ const pl=gamePool(setup.switch); let ids=setup._picks.map(g=>g||pl[Math.floor(Math.random()*pl.length)].id); if(setup.method!=='draft') ids=bpEnsure(ids,bpCfg('local')); return createLocal(ids); }
+  if(setup._picks.length>=setup._steps.length) return createLocal(draftLineup('local',setup._picks,setup.switch));
   renderLocalDraft();
 }
 async function createLocal(gameIds){
   const food=finalizeFood(setup.food,gameIds.length);
   const {data,error}=await sb.from('gauntlets').insert({title:setup.title.trim()||`Gaming Gauntlet, ${dateLabel()}`,num_players:setup.players,drinking:setup.drinking,
-    include_switch:setup.switch,player_ids:setup.slots,game_ids:gameIds,status:'active',sd_multiplier:0.5,handicaps:{},round_meta:bpStampMeta(gameIds,bpCfg('local'),setup._boss),sd:{state:'none'},
+    include_switch:setup.switch,player_ids:setup.slots,game_ids:gameIds,status:'active',sd_multiplier:0.5,handicaps:{},round_meta:bpStampMeta(gameIds,bpCfg('local'),setup._boss,setup._ban),sd:{state:'none'},
     food,lobby:{mode:'local',head:setup.head}}).select().single();
   if(error) return toast('Couldn\'t create the gauntlet: '+esc(error.message),'err');
-  openGauntlet(data.id,{reveal:setup.method!=='draft'});
+  openGauntlet(data.id,{reveal:setup.method!=='draft'||gameIds.length===1||!!setup.rematch});
 }
 function draftSequence(players,count){ const n=players.length,seq=[]; if(n<=2){for(let i=0;i<count;i++)seq.push(players[i%n]);return seq;}
   let i=0,d=1; while(seq.length<count){seq.push(players[i]);i+=d;if(i===n){i=n-1;d=-1;}else if(i<0){i=0;d=1;}} return seq; }
@@ -1649,7 +1745,7 @@ async function rememberPlace(name,pid){
   const {data}=await sb.from('food_places').insert({name,added_by:pid||null}).select().single(); if(data) S.places.push(data);
 }
 function foodOf(ctx){ return ctx==='local'?setup.food:((S.gauntlet&&S.gauntlet.food)||{}); }
-function foodCount(ctx){ return ctx==='local'?setup.count:((S.gauntlet.lobby||{}).count||4); }
+function foodCount(ctx){ if(rematchOf(ctx)) return gameCount(ctx); return ctx==='local'?setup.count:((S.gauntlet.lobby||{}).count||4); }
 async function saveFood(ctx,food,fn){
   if(ctx==='local'){ setup.food=food; return setupScreen(); }
   S._typing=false; await patchFood(cur=>{ if(fn) fn(cur); else Object.assign(cur,food); });
@@ -1708,19 +1804,20 @@ function finalizeFood(food,rounds){
 }
 
 /* ---------- draft picker (game and/or food) ---------- */
-function draftPickerHtml(p,needGame,needFood,sw,fn,needBoss){
-  window._dp={gid:null,food:'',boss:''}; window._dpFn=fn; window._dpBoss=!!needBoss; window._dpTaken=(fn==='localDraftPick'?setup._boss:(((S.gauntlet||{}).lobby||{}).draft||{}).boss)||[]; const bpOnNow=bpCfg(fn==='localDraftPick'?'local':'online').on;
-  const pool=gamePool(sw).concat(bpOnNow&&defById(BP_GID)?[defById(BP_GID)]:[]);
-  return `<div class="panel"><div class="row" style="gap:14px;margin-bottom:16px">${avatar(p,54)}<div><div style="font-family:var(--display);font-size:20px;font-weight:700">${nameHtml(p)}</div><div class="small muted">Pick ${[needGame?'a game':'',needFood?'a food place':'',needBoss?'a boss':''].filter(Boolean).join(needGame&&needFood&&needBoss?', ':' and ').replace(/, ([^,]*)$/,' and $1')}</div></div></div>
+function draftPickerHtml(p,st,sw,ctx,bans,bosses){
+  const needGame=!!st.game, needFood=!!st.food, ban=!!st.ban, needBoss=!!st.boss||ban, b=bpCfg(ctx), pool=gamePool(sw);
+  window._dp={gid:null,food:'',boss:''}; window._dpFn=ctx+'DraftPick'; window._dpBoss=needBoss; window._dpBan=ban; window._dpBans=(bans||[]).filter(Boolean); window._dpTaken=[...window._dpBans,...(bosses||[]).filter(Boolean)];
+  window._dpList=ban&&b.method!=='draft'&&(b.pool||[]).length>=(num(b.n)||5)?b.pool:null;   // bosses hand-picked in the lobby: only those can come up, so those are the ones to ban
+  return `<div class="panel"><div class="row" style="gap:14px;margin-bottom:16px">${avatar(p,54)}<div><div style="font-family:var(--display);font-size:20px;font-weight:700">${nameHtml(p)}</div><div class="small muted">${ban?'Ban a boss':'Pick '+[needGame?'a game':'',needFood?'a food place':'',needBoss?'a boss':''].filter(Boolean).join(needGame&&needFood&&needBoss?', ':' and ').replace(/, ([^,]*)$/,' and $1')}</div></div></div>
     ${needGame?`<label class="lbl">Game (repeats allowed)</label><div class="tgrid" id="dpGames" style="grid-template-columns:repeat(auto-fill,minmax(130px,1fr));margin-bottom:16px">${pool.map(d=>`<button class="tile" data-g="${d.id}" onclick="window._dp.gid='${d.id}';document.querySelectorAll('#dpGames .tile').forEach(t=>t.classList.toggle('eq',t.dataset.g==='${d.id}'))">${gameIcon(d.id,'md')}<div class="nm">${esc(d.name)}</div></button>`).join('')}</div>`:''}
-    ${needBoss?`<div class="bp-picktop"><span class="lbl" style="margin:0">Boss for the RuneScape path</span><span class="spacer"></span><span class="small" id="dpBossNow">No boss picked yet</span></div>
+    ${needBoss?`<div class="bp-picktop"><span class="lbl" style="margin:0">${ban?'Keep off the path':'Boss for the RuneScape path'}</span><span class="spacer"></span><span class="small" id="dpBossNow">No boss picked yet</span></div>
       <div class="bp-pick" id="dpBossGrid">${dpBossGrid(window._dpTaken||[])}</div>
       <div class="row" style="gap:8px;flex-wrap:nowrap;max-width:560px;margin:12px 0 16px"><input type="text" id="dpBoss" style="flex:1;min-width:0" list="bossList2" placeholder="Other boss" maxlength="40" oninput="window._dp.boss=this.value;dpBossRefresh()">
-      <datalist id="bossList2">${BP_BOSSES.filter(x=>!bpHas(S.bosses||[],x)).map(x=>`<option value="${esc(x)}">`).join('')}</datalist><button class="btn sm blue" onclick="dpRandomBoss()">Random boss</button></div>`:''}
+      <datalist id="bossList2">${BP_BOSSES.filter(x=>!bpHas(S.bosses||[],x)).map(x=>`<option value="${esc(x)}">`).join('')}</datalist>${ban?'':'<button class="btn sm blue" onclick="dpRandomBoss()">Random boss</button>'}</div>`:''}
     ${needFood?`<label class="lbl">Food place</label><div class="row" style="gap:8px;flex-wrap:nowrap;margin-bottom:10px"><input type="text" id="dpFood" list="placeList2" placeholder="Type a place or pick one below" maxlength="40" oninput="window._dp.food=this.value">
       <datalist id="placeList2">${S.places.map(x=>`<option value="${esc(x.name)}">`).join('')}</datalist><button class="btn sm blue" onclick="dpRandomFood()">Random food</button></div>
       <div class="chips" style="margin-bottom:16px">${S.places.slice(0,24).map(x=>`<span class="chip click" onclick="window._dp.food=decodeURIComponent('${encodeURIComponent(x.name)}');document.getElementById('dpFood').value=window._dp.food">${esc(x.name)}</span>`).join('')}</div>`:''}
-    <div class="row end"><button class="btn primary lg" onclick="dpConfirm(${needGame},${needFood})">Lock in pick</button></div></div>`;
+    <div class="row end">${ban?`<button class="btn ghost lg" onclick="window[window._dpFn](null,null,null)">Skip</button>`:''}<button class="btn ${ban?'danger':'primary'} lg" onclick="dpConfirm(${needGame},${needFood})">${ban?'Ban':'Lock in pick'}</button></div></div>`;
 }
 function dpRandomFood(){ const used=new Set(((S.gauntlet&&S.gauntlet.food&&S.gauntlet.food.slices)||setup.food.slices||[]).map(s=>s.name.toLowerCase()));
   const pool=S.places.filter(p=>!used.has(p.name.toLowerCase())); if(!pool.length) return toast('No saved places left. Type one in.');
@@ -1730,7 +1827,7 @@ function dpConfirm(needGame,needFood){
   if(window._dpBoss){ const v=String(d.boss||'').trim(); if(!v) return toast('Pick a boss'); const ex=bpExact(v);
     if(!ex){ const r=bpResolve(v); if(!r) return toast('No boss on the RuneScape Wiki matches “'+esc(v)+'”','err');
       return confirmBox('Did you mean '+esc(r)+'?','“'+esc(v)+'” isn\'t a boss name on the RuneScape Wiki.','Yes, '+esc(r),()=>{ dpPickBoss(r); }); }
-    if(bpHas(window._dpTaken||[],ex)) return toast(esc(ex)+' is already drafted'); d.boss=ex; }
+    if(bpHas(window._dpTaken||[],ex)) return toast(esc(ex)+' is already '+(bpHas(window._dpBans,ex)?'banned':'drafted')); d.boss=ex; }
   window[window._dpFn](needGame?d.gid:null,needFood?String(d.food).trim():null,window._dpBoss?String(d.boss).trim():null);
 }
 
@@ -1854,7 +1951,7 @@ function lineupReveal(){
   const n=g.game_ids.length, f=g.food||{};
   app().innerHTML=`<div class="reveal"><div class="eyebrow" style="text-align:center">${esc(g.title)}</div><h1>Tonight's gauntlet</h1>
     <div class="reveal-row">${g.game_ids.map((gid,i)=>`<div class="rcard" style="animation-delay:${(.35+i*.55).toFixed(2)}s"><div class="rn">Round ${i+1}</div>${gameIcon(gid,'lg')}<div class="nm">${esc(gameName(gid))}</div></div>`).join('')}</div>
-    ${g.game_ids.map((gid,i)=>bpOn(metaFor(i,g))?`<div class="small muted" style="text-align:center;margin-top:22px;animation:fadeUp .5s ${(.6+n*.55).toFixed(2)}s both">Boss path: ${(metaFor(i,g).bp.path||[]).map(esc).join(' &rarr; ')}</div>`:'').join('')}
+    ${g.game_ids.map((gid,i)=>bpOn(metaFor(i,g))?`<div class="small muted" style="text-align:center;margin-top:22px;animation:fadeUp .5s ${(.6+n*.55).toFixed(2)}s both">Boss path: ${(metaFor(i,g).bp.path||[]).map(esc).join(' &rarr; ')}${(metaFor(i,g).bp.banned||[]).length?`<br>Banned: ${metaFor(i,g).bp.banned.map(esc).join(', ')}`:''}</div>`:'').join('')}
     ${f.enabled?`<div class="small muted" style="text-align:center;margin-top:22px;animation:fadeUp .5s ${(.6+n*.55).toFixed(2)}s both">On the food wheel: ${(f.slices||[]).map(s=>esc(s.name)).join(' · ')}</div>`:''}
     <div class="stage-actions" style="margin-top:30px;animation:fadeUp .5s ${(.8+n*.55).toFixed(2)}s both"><button class="findbtn" onclick="go('board')"><span>Enter the gauntlet</span></button></div></div>`;
 }
@@ -1886,14 +1983,14 @@ async function lobbyScreen(){
         <div class="sect"><div class="sh"><h3>Settings</h3></div>
           <div class="field"><label class="lbl">Title</label>${host?`<input type="text" id="lobbyTitle" value="${esc(g.title)}" maxlength="40" onfocus="S._typing=true" oninput="setLobbyTitle(this.value)" onblur="S._typing=false;saveLobbyTitle(this.value)">`:`<div>${esc(g.title)}</div>`}</div>
           <div class="field"><label class="lbl">Players</label>${seg([[1,'1'],[2,'2'],[3,'3'],[4,'4']],cap,'setLobbyCap')}</div>
-          <div class="field"><label class="lbl">Games</label>${seg([2,3,4,5,6,7].map(n=>[n,String(n)]),count,'setLobbyCount')}</div>
+          ${lob.rematch?rematchHtml('online'):`<div class="field"><label class="lbl">Games</label>${seg([1,2,3,4,5,6,7].map(n=>[n,String(n)]),count,'setLobbyCount')}</div>
           <div class="field"><label class="lbl">How games are chosen</label>${seg([['random','Random'],['draft','Draft']],method,'setLobbyMethod')}</div>
-          <label class="switch"><input type="checkbox" ${sw?'checked':''} ${host?'':'disabled'} onchange="setLobbySwitch(this.checked)"><span class="track"></span><span class="small">Include Switch games</span></label>
+          <label class="switch"><input type="checkbox" ${sw?'checked':''} ${host?'':'disabled'} onchange="setLobbySwitch(this.checked)"><span class="track"></span><span class="small">Include Switch games</span></label>`}
           ${host?'':'<div class="note" style="margin-top:12px">The host controls setup. Changes show up here live.</div>'}
         </div>
         <div class="sect">${headStartEditor('online')}</div>
         <div class="sect">${foodSetupHtml('online')}</div>
-        <div class="sect" style="grid-column:1/-1">${bpSetupHtml('online')}</div>
+        ${lob.rematch?'':`<div class="sect" style="grid-column:1/-1">${bpSetupHtml('online')}</div>`}
     </div>
     <div class="side"><div class="panel chat" id="chatdock"></div></div>
   </div>`;
@@ -1966,50 +2063,49 @@ async function startGauntletFromLobby(){
   if(!players.length||!players.every(p=>ready[p])) return toast('Everyone needs to ready up');
   await saveLobbyTitle(($('#lobbyTitle')||{}).value||g.title);
   const count=lob.count||4, method=lob.method||'random', pl=gamePool(g.include_switch); if(!pl.length) return toast('No games available');
-  const foodDraft=(g.food||{}).enabled&&(g.food||{}).method==='draft';
   if(!S._bossesLoaded) await loadBosses();
-  if(method==='random'&&!foodDraft&&!bpDraftOn('online')){
-    const picked=bpEnsure(Array.from({length:count},()=>pl[Math.floor(Math.random()*pl.length)].id),bpCfg('online'));
+  const steps=draftSteps('online',players,method,(g.food||{}).enabled&&(g.food||{}).method==='draft');
+  if(!steps.length){
+    const picked=draftLineup('online',[],g.include_switch);
     const {error}=await sb.from('gauntlets').update({game_ids:picked,status:'active',round_meta:bpStampMeta(picked,bpCfg('online'),[]),food:finalizeFood(g.food,count)}).eq('id',g.id);
     if(error) toast('Couldn\'t start: '+esc(error.message),'err'); return;
   }
-  await lobbyMerge({phase:'draft',draft:{seq:draftSequence(players,count),turn:0,picks:[],food:[],boss:[]}});
+  await lobbyMerge({phase:'draft',draft:{seq:steps.map(x=>x.pid),steps,turn:0,picks:[],food:[],boss:[],ban:[]}});
 }
 function lobbyDraftRender(){
   closeChatDrawer(); _draftBusy=false;
   const g=S.gauntlet, lob=g.lobby||{}, dr=lob.draft||{seq:[],turn:0,picks:[]}, seq=dr.seq||[], picks=dr.picks||[], foods=dr.food||[], bosses=dr.boss||[];
-  const count=lob.count||seq.length, cur=profById(seq[dr.turn||0]), myTurn=S.me&&cur&&cur.id===S.me.id;
-  const needGame=(lob.method||'random')==='draft', needFood=(g.food||{}).enabled&&(g.food||{}).method==='draft';
-  if(!S._placesLoaded) loadPlaces(); if(!S._bossesLoaded&&!S._bossesLoading){ S._bossesLoading=true; loadBosses().then(()=>{ S._bossesLoading=false; if(S.screen==='draft'&&bpDraftOn('online')&&!String((window._dp||{}).boss||'')) lobbyDraftRender(); }); }
-  app().innerHTML=`<div class="page-title"><h1>Draft</h1><span class="sub">Pick ${picks.length+1} of ${count}</span></div>
-    ${myTurn?draftPickerHtml(cur,needGame,needFood,g.include_switch,'onlineDraftPick',bpDraftOn('online'))
-      :`<div class="panel" style="text-align:center;padding:40px"><div class="row center" style="margin-bottom:14px">${cur?avatar(cur,72):''}</div><div style="font-size:20px">Waiting for <b>${cur?nameHtml(cur):'someone'}</b> to pick…</div></div>`}
-    <div class="panel tight" style="margin-top:14px"><div class="small muted" style="margin-bottom:6px">Order: ${seq.map((pid,i)=>{const p=profById(pid);return `<span style="${i===dr.turn?'color:var(--accent);font-weight:800':i<picks.length?'opacity:.45':''}">${esc(p?p.name:'?')}</span>`;}).join(' &rarr; ')}</div>
-      <div class="small">Picked: ${picks.map((gid,i)=>`${gid?esc(gameName(gid)):'Random game'}${foods[i]?' + '+esc(foods[i]):''}${bosses[i]?' + '+esc(bosses[i]):''}`).join(', ')||'none yet'}</div></div>`;
+  const steps=dr.steps||[], turn=dr.turn||0, st=steps[turn]||{}, bans=dr.ban||[], cur=profById(seq[turn]), myTurn=S.me&&cur&&cur.id===S.me.id;
+  if(!S._placesLoaded) loadPlaces(); if(!S._bossesLoaded&&!S._bossesLoading){ S._bossesLoading=true; loadBosses().then(()=>{ S._bossesLoading=false; if(S.screen==='draft'&&bpIn('online')&&!String((window._dp||{}).boss||'')) lobbyDraftRender(); }); }
+  app().innerHTML=`<div class="page-title"><h1>Draft</h1><span class="sub">${draftSub(steps,turn)}</span></div>
+    ${myTurn?draftPickerHtml(cur,st,g.include_switch,'online',bans,bosses)
+      :`<div class="panel" style="text-align:center;padding:40px"><div class="row center" style="margin-bottom:14px">${cur?avatar(cur,72):''}</div><div style="font-size:20px">Waiting for <b>${cur?nameHtml(cur):'someone'}</b> to ${st.ban?'ban a boss':'pick'}…</div></div>`}
+    <div class="panel tight" style="margin-top:14px"><div class="small muted" style="margin-bottom:6px">Order: ${seq.map((pid,i)=>{const p=profById(pid);return `<span style="${i===turn?'color:var(--accent);font-weight:800':i<picks.length?'opacity:.45':''}">${esc(p?p.name:'?')}${(steps[i]||{}).ban?' (ban)':''}</span>`;}).join(' &rarr; ')}</div>
+      <div class="small">Picked: ${draftLog(steps,turn,{picks,food:foods,boss:bosses,ban:bans})}</div></div>`;
 }
 let _draftBusy=false;
 async function onlineDraftPick(gid,food,boss){
-  const g=S.gauntlet, lob=g.lobby||{}, dr=lob.draft||{}, seq=dr.seq||[], turn=dr.turn||0;
+  const g=S.gauntlet, lob=g.lobby||{}, dr=lob.draft||{}, seq=dr.seq||[], steps=dr.steps||[], turn=dr.turn||0, st=steps[turn]||{};
   if(seq[turn]!==(S.me&&S.me.id)||_draftBusy) return; _draftBusy=true; setTimeout(()=>_draftBusy=false,4000);
-  const picks=[...(dr.picks||[]),gid||null], foods=[...(dr.food||[]),food||null], bosses=[...(dr.boss||[]),boss?rememberBoss(boss,S.me.id):null];
+  const picks=[...(dr.picks||[]),gid||null], foods=[...(dr.food||[]),food||null], bosses=[...(dr.boss||[]),boss&&!st.ban?rememberBoss(boss,S.me.id):null], bans=[...(dr.ban||[]),st.ban?boss||null:null];
   if(food) rememberPlace(food,S.me.id);
-  const count=lob.count||seq.length;
-  if(picks.length>=count){
-    const pl=gamePool(g.include_switch); let games=picks.map(x=>x||pl[Math.floor(Math.random()*pl.length)].id); if((lob.method||'random')!=='draft') games=bpEnsure(games,bpCfg('online')); if(!S._bossesLoaded) await loadBosses();
+  if(picks.length>=seq.length){
+    if(!S._bossesLoaded) await loadBosses(); const games=draftLineup('online',picks,g.include_switch);
     const f={...(g.food||{})}; if(f.enabled&&f.method==='draft') f.slices=foods.map((n,i)=>n?{id:sliceId(),name:n,by:seq[i]}:null).filter(Boolean);
-    const {error}=await sb.from('gauntlets').update({game_ids:games,status:'active',round_meta:bpStampMeta(games,bpCfg('online'),bosses),food:finalizeFood(f,count)}).eq('id',g.id);
+    const {error}=await sb.from('gauntlets').update({game_ids:games,status:'active',round_meta:bpStampMeta(games,bpCfg('online'),bosses,bans),food:finalizeFood(f,games.length)}).eq('id',g.id);
     if(error) toast('Couldn\'t start: '+esc(error.message),'err');
-  } else await lobbyMerge({draft:{seq,turn:turn+1,picks,food:foods,boss:bosses}});
+  } else await lobbyMerge({draft:{seq,steps,turn:turn+1,picks,food:foods,boss:bosses,ban:bans}});
 }
 
 /* ---------- chat (side panel on desktop, drawer on phones) ---------- */
-function chatBody(){
+function chatBody(list,inputId,send){
+  list=list||S.chat; inputId=inputId||'chatinput'; send=send||'sendChat';
   const meId=S.me?S.me.id:null;
   return `<div class="ch">Chat <span class="tiny muted" style="text-transform:none;letter-spacing:0">· also posts to Discord</span><span class="spacer"></span><button class="iconbtn chat-x" style="width:28px;height:28px" onclick="closeChatDrawer()" aria-label="Close">✕</button></div>
-    <div class="msgs" id="chatmsgs">${S.chat.length?S.chat.map(m=>{ const p=profById(m.profile_id), me=m.profile_id===meId, col=p?p.color:'#888', st=p?cos(p).chat_style||'':'';
+    <div class="msgs" id="${inputId==='chatinput'?'chatmsgs':'homemsgs'}">${list.length?list.map(m=>{ const p=profById(m.profile_id), me=m.profile_id===meId, col=p?p.color:'#888', st=p?cos(p).chat_style||'':'';
       return `<div class="crow ${me?'me':'other'}"><img src="./${esc(p&&p.sprite||'rz_logo')}.png" alt="" style="box-shadow:0 0 0 2px ${col}" onerror="this.style.visibility='hidden'">
         <div><div class="bubble ${st}" style="background:${col}22;border-color:${col}55;color:${st==='cb_neon'?col:'var(--ink)'}">${esc(m.msg)}</div><div class="cmeta">${p?esc(p.name)+' · ':''}${fmtTime(m.created_at)}</div></div></div>`;}).join(''):'<div class="empty">No messages yet.</div>'}</div>
-    <div class="bar"><input type="text" id="chatinput" placeholder="Message…" maxlength="200" onfocus="S._typing=true" onblur="S._typing=false" onkeydown="if(event.key==='Enter')sendChat()"><button class="btn sm accent" onclick="sendChat()">Send</button></div>`;
+    <div class="bar"><input type="text" id="${inputId}" placeholder="Message…" maxlength="200" onfocus="S._typing=true" onblur="S._typing=false" onkeydown="if(event.key==='Enter')${send}()"><button class="btn sm accent" onclick="${send}()">Send</button></div>`;
 }
 function renderChat(){
   const dock=document.getElementById('chatdock'); const keep=document.getElementById('chatinput'); const val=keep?keep.value:''; const had=document.activeElement===keep;
@@ -2159,9 +2255,11 @@ async function setMatchMode(ri,k,mode){ await patchMeta(ri,r=>{ r['mode_'+k]=mod
 function rsTimer(ri){ const m=metaFor(ri);
   if(!m.timerStart) return m.done?'':`<div class="rstimer"><span class="lbl" style="margin:0">1 hour timer</span><button class="btn sm" onclick="patchMeta(${ri},r=>{r.timerStart=Date.now()}).then(()=>selectRound(${ri}))">Start</button></div>`;
   return `<div class="rstimer"><span class="lbl" style="margin:0">Time left</span><span class="rstimer-count" data-start="${m.timerStart}">--:--</span>${m.done?'':`<button class="btn sm ghost" onclick="patchMeta(${ri},r=>{delete r.timerStart}).then(()=>selectRound(${ri}))">Reset</button>`}</div>`; }
+function bpShowLeft(){ try{ return localStorage.getItem('gg_bp_left')==='1'; }catch(e){ return !!S._bpLeft; } }
+function bpSwapTimer(){ const v=!bpShowLeft(); S._bpLeft=v; try{ localStorage.setItem('gg_bp_left',v?'1':'0'); }catch(e){} document.querySelectorAll('.bp-timer .up').forEach(b=>b.title=(v?'Time left':'Time spent')+'. Click to swap.'); tickTimers(); }
 function tickTimers(){ const mmss=ms=>{ const t=Math.floor(ms/1000), h=Math.floor(t/3600), m=Math.floor(t%3600/60), x=String(t%60).padStart(2,'0'); return h?h+':'+String(m).padStart(2,'0')+':'+x:String(m).padStart(2,'0')+':'+x; };
   document.querySelectorAll('.bp-timer[data-acc]').forEach(el=>{ const t0=+el.dataset.t0||0, el0=(+el.dataset.acc||0)+(t0?Math.max(0,Date.now()-t0):0), left=Math.max(0,+el.dataset.req-el0), drop=el.dataset.drop==='1';
-    el.querySelector('.up').textContent=mmss(el0); const l=el.querySelector('.left'); l.textContent=left?'−'+mmss(left):'✓'; el.classList.toggle('free',!left||drop);
+    el.querySelector('.up').textContent=bpShowLeft()?(left?'−'+mmss(left):'✓'):mmss(el0); el.classList.toggle('free',!left||drop);
     if(!left){ const go=document.getElementById(el.dataset.go); if(go) go.disabled=false; } });
   document.querySelectorAll('.rstimer-count').forEach(el=>{ const left=Math.max(0,+el.dataset.start+3600000-Date.now());
   if(!left){ el.textContent="TIME'S UP"; return; } el.textContent=String(Math.floor(left/60000)).padStart(2,'0')+':'+String(Math.floor(left%60000/1000)).padStart(2,'0'); el.classList.toggle('low',left<300000); }); }
@@ -2186,6 +2284,7 @@ function bpOthers(ri,pid){ return roundPlayers(ri).filter(p=>p!==pid).map(p=>(pr
 
 function bpStart(ri,pid){ if(!bpMine(ri,pid)) return; const s=bpState(rawFor(ri,pid)); if(s.fin||s.t0) return; s.t0=Date.now(); bpSave(ri,pid,s); }
 function bpPause(ri,pid){ if(!bpMine(ri,pid)) return; const s=bpState(rawFor(ri,pid)); if(!s.t0) return; s.acc=bpElapsed(s); s.t0=null; bpSave(ri,pid,s); }
+function bpAddMin(ri,pid){ if(!bpMine(ri,pid)) return; const s=bpState(rawFor(ri,pid)); if(s.fin||(!s.t0&&!s.acc)) return; s.acc+=60000; bpSave(ri,pid,s); }
 function bpReset(ri,pid){ if(!bpMine(ri,pid)) return; const s=bpState(rawFor(ri,pid)); if(!s.t0&&!s.acc) return; s.acc=0; s.t0=null; bpSave(ri,pid,s); }
 function bpHalf(ri,pid){ if(!bpMine(ri,pid)) return; const s=bpState(rawFor(ri,pid)); if(s.fin||s.half) return;
   if(bpLeft(ri,pid).s30<1) return toast('No 30-minute skips left'); s.half=true; s.u30++; bpSave(ri,pid,s);
@@ -2220,7 +2319,7 @@ async function bpUndo(ri,pid){ if(!bpMine(ri,pid)) return; const s=bpState(rawFo
 
 
 /* ---- lobby / setup: saved bosses, the pool, random or draft (works like the food wheel) ---- */
-const BP_DEF={on:false,method:'random',pool:[],n:5,s30:2,full:1};
+const BP_DEF={on:false,method:'random',pool:[],n:5,s30:2,full:1,ban:false};
 function bpShuffle(a){ a=[...a]; for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; }
 function bpHas(list,name){ const k=String(name).toLowerCase(); return (list||[]).some(x=>String(x).toLowerCase()===k); }
 const BP_ALIAS={zilly:'Commander Zilyana',zilyana:'Commander Zilyana',sara:'Commander Zilyana',bandos:'General Graardor',graardor:'General Graardor',kril:"K'ril Tsutsaroth",kree:"Kree'arra",arma:"Kree'arra",armadyl:"Kree'arra",
@@ -2258,16 +2357,17 @@ function rememberBoss(name,pid){ name=bpClean(name); if(!name) return name; S.bo
   if(!bpHas(S.bosses,name)){ S.bosses.push(name); try{ sb.from('rs_bosses').insert({name,added_by:pid||null}).then(()=>{},()=>{}); }catch(e){} }
   try{ localStorage.setItem('gg_bosses',JSON.stringify(S.bosses)); }catch(e){}
   return name; }
-function bpCfg(ctx){ return {...BP_DEF,...((ctx==='local'?setup.bp:((S.gauntlet&&S.gauntlet.lobby)||{}).bp)||{})}; }
+function bpCfg(ctx){ const rm=rematchOf(ctx); if(rm) return {...BP_DEF,on:!!rm.bp,...(rm.bp?{n:rm.bp.path.length,s30:rm.bp.s30,full:rm.bp.full,fixed:rm.bp.path}:{})}; return {...BP_DEF,...((ctx==='local'?setup.bp:((S.gauntlet&&S.gauntlet.lobby)||{}).bp)||{})}; }
 async function saveBp(ctx,fn){
   if(ctx==='local'){ const b=bpCfg('local'); b.pool=[...(b.pool||[])]; if(fn(b)===false) return; setup.bp=b; bpKeep(b); return setupScreen(); }
   S._typing=false; const lob=(await fresh('lobby'))||S.gauntlet.lobby||{}; const b={...BP_DEF,...(lob.bp||{})}; b.pool=[...(b.pool||[])]; if(fn(b)===false) return;
   S.gauntlet.lobby={...(S.gauntlet.lobby||{}),bp:b}; bpKeep(b); await lobbyMerge({bp:b}); if(S.screen==='lobby') lobbyScreen();
 }
-function bpKeep(b){ try{ localStorage.setItem('gg_bp_setup',JSON.stringify({n:b.n,s30:b.s30,full:b.full,method:b.method})); }catch(e){} }
+function bpKeep(b){ try{ localStorage.setItem('gg_bp_setup',JSON.stringify({n:b.n,s30:b.s30,full:b.full,method:b.method,ban:!!b.ban})); }catch(e){} }
 function bpKept(){ try{ return JSON.parse(localStorage.getItem('gg_bp_setup')||'null')||{}; }catch(e){ return {}; } }
 function bpToggle(ctx,v){ saveBp(ctx,b=>{ if(v&&!b.on) Object.assign(b,bpKept()); b.on=v; }); }
 function bpMethod(ctx,m){ saveBp(ctx,b=>{ b.method=m; }); }
+function bpBan(ctx,v){ saveBp(ctx,b=>{ b.ban=v; }); }
 function bpNum(ctx,key,v){ const lo=key==='n'?1:0, hi=key==='n'?40:20, n=Math.max(lo,Math.min(hi,Math.floor(num(v)))); saveBp(ctx,b=>{ b[key]=n; }); }
 function bpPoolAdd(ctx,name){ name=rememberBoss(name,S.me&&S.me.id); if(!name) return;
   saveBp(ctx,b=>{ if(bpHas(b.pool,name)){ toast('Already on the list'); return false; } b.pool.push(name); }); }
@@ -2285,15 +2385,16 @@ function bpSetupHtml(ctx){
   const saved=S.bosses||[], pool=b.pool||[], n=num(b.n)||5;
   if(!defById(BP_GID)) return `<div class="panel-h"><h3>RS3 Boss Path</h3></div><div class="note">Not set up yet. Run supabase-boss-path.sql once in Supabase.</div>`;
   const head=`<div class="panel-h"><h3>RS3 Boss Path</h3></div>
-    <label class="switch" style="margin-bottom:12px"><input type="checkbox" ${b.on?'checked':''} ${host?'':'disabled'} onchange="bpToggle('${ctx}',this.checked)"><span class="track"></span><span class="small">Include a Boss Path round</span></label>`;
-  if(!b.on) return head+`<div class="note">Its own round, separate from RuneScape 3. On: it can be drafted, and a random lineup gets one.</div>`;
+    <label class="switch" style="margin-bottom:12px"><input type="checkbox" ${b.on?'checked':''} ${host?'':'disabled'} onchange="bpToggle('${ctx}',this.checked)"><span class="track"></span><span class="small">${gameCount(ctx)===1?'Play a Boss Path on its own':'Include a Boss Path round'}</span></label>`;
+  if(!b.on) return head+`<div class="note">${gameCount(ctx)===1?'On: the one round is a Boss Path.':'On: one of the rounds is a Boss Path. For just a Boss Path, set the number of games to 1.'}</div>`;
   const nums=`<div class="row" style="gap:14px;align-items:flex-end;margin-bottom:12px">${[['n','Bosses on the path',n],['s30','30-min skips each',num(b.s30)],['full','Full Skips each',num(b.full)]].map(([k,l,v])=>`<div class="field" style="margin:0"><label class="lbl">${l}</label><input type="number" min="${k==='n'?1:0}" style="width:96px" value="${v}" ${host?'':'disabled'} onfocus="S._typing=true" onblur="S._typing=false" onchange="bpNum('${ctx}','${k}',this.value)"></div>`).join('')}</div>`;
   const method=`<div class="field"><label class="lbl">How bosses are picked</label><div class="seg">
       <button class="${b.method!=='draft'?'on':''}" ${host?'':'disabled'} onclick="bpMethod('${ctx}','random')">Add in lobby</button>
       <button class="${b.method==='draft'?'on':''}" ${host?'':'disabled'} onclick="bpMethod('${ctx}','draft')">Draft</button></div></div>`;
-  if(b.method==='draft') return head+method+nums+`<div class="note">Each draft pick includes a boss. The drafted bosses go on the path in a random order${n?`; if fewer than ${n} get drafted, the rest come from the saved list`:''}.</div>`;
+  const ban=`<label class="switch" style="margin-bottom:12px"><input type="checkbox" ${b.ban?'checked':''} ${host?'':'disabled'} onchange="bpBan('${ctx}',this.checked)"><span class="track"></span><span class="small">Ban one boss each</span></label>`;
+  if(b.method==='draft') return head+method+nums+ban+`<div class="note">Take turns drafting all ${n} bosses. They go on the path in a random order.</div>`;
   const all=[...saved]; pool.forEach(x=>{ if(!bpHas(all,x)) all.push(x); }); all.sort((a,b)=>a.localeCompare(b));
-  return head+method+nums+`<div class="bp-picktop"><span><b>${pool.length}</b> of ${all.length} selected</span><span class="small muted">path: ${n}</span>
+  return head+method+nums+ban+`<div class="bp-picktop"><span><b>${pool.length}</b> of ${all.length} selected</span><span class="small muted">path: ${n}</span>
       <span class="spacer"></span><a href="#" class="small" onclick="event.preventDefault();bpPoolAll('${ctx}')">Select all</a><a href="#" class="small" onclick="event.preventDefault();bpPoolClear('${ctx}')">Clear</a></div>
     <div class="bp-pick">${all.map(x=>{ const on=bpHas(pool,x); return `<button class="bp-opt ${on?'on':''}" aria-pressed="${on}" onclick="bpPoolToggle('${ctx}',decodeURIComponent('${encodeURIComponent(x)}'))"><span class="box">${on?'✓':''}</span><span class="nm">${esc(x)}</span></button>`; }).join('')}</div>
     <div class="row" style="gap:8px;flex-wrap:nowrap;max-width:560px;margin-top:12px"><input type="text" id="bossIn" style="flex:1;min-width:0" list="bossList" placeholder="Add boss" maxlength="40" onfocus="S._typing=true" onblur="S._typing=false" onkeydown="if(event.key==='Enter')bpPoolAddInput('${ctx}')">
@@ -2303,20 +2404,32 @@ function bpSetupHtml(ctx){
 function bpPoolToggle(ctx,name){ saveBp(ctx,b=>{ const k=b.pool.findIndex(x=>String(x).toLowerCase()===String(name).toLowerCase()); if(k>=0) b.pool.splice(k,1); else b.pool.push(name); }); }
 function bpPoolClear(ctx){ saveBp(ctx,b=>{ b.pool=[]; }); }
 /* draft picker: the same list, one choice; bosses someone already drafted are marked */
-function dpBossGrid(taken){ const all=[...(S.bosses||[])].sort((a,b)=>a.localeCompare(b)), cur=String((window._dp||{}).boss||'').toLowerCase();
-  return all.map(x=>{ const t=bpHas(taken,x), on=x.toLowerCase()===cur; return `<button class="bp-opt radio ${on?'on':''} ${t?'taken':''}" ${t?'disabled':''} onclick="dpPickBoss(decodeURIComponent('${encodeURIComponent(x)}'))"><span class="box">${on?'✓':''}</span><span class="nm">${esc(x)}</span>${t?'<span class="tk">drafted</span>':''}</button>`; }).join(''); }
+function dpBossGrid(taken){ const all=[...(window._dpList||S.bosses||[])].sort((a,b)=>a.localeCompare(b)), cur=String((window._dp||{}).boss||'').toLowerCase();
+  return all.map(x=>{ const t=bpHas(taken,x), on=x.toLowerCase()===cur; return `<button class="bp-opt radio ${on?'on':''} ${t?'taken':''}" ${t?'disabled':''} onclick="dpPickBoss(decodeURIComponent('${encodeURIComponent(x)}'))"><span class="box">${on?'✓':''}</span><span class="nm">${esc(x)}</span>${t?'<span class="tk">'+(bpHas(window._dpBans,x)?'banned':'drafted')+'</span>':''}</button>`; }).join(''); }
 function dpPickBoss(name){ window._dp.boss=name; if(!bpHas(S.bosses,name)) S.bosses=[...(S.bosses||[]),name]; const i=document.getElementById('dpBoss'); if(i) i.value=''; dpBossRefresh(); }
-function dpBossRefresh(){ const el=document.getElementById('dpBossGrid'); if(el) el.innerHTML=dpBossGrid(window._dpTaken||[]); const c=document.getElementById('dpBossNow'); if(c){ const v=String(window._dp.boss||'').trim(); c.innerHTML=v?`Your boss: <b>${esc(v)}</b>`:'No boss picked yet'; } }
+function dpBossRefresh(){ const el=document.getElementById('dpBossGrid'); if(el) el.innerHTML=dpBossGrid(window._dpTaken||[]); const c=document.getElementById('dpBossNow'); if(c){ const v=String(window._dp.boss||'').trim(); c.innerHTML=v?`${window._dpBan?'Banning':'Your boss'}: <b>${esc(v)}</b>`:'No boss picked yet'; } }
 /* called when the gauntlet starts: stamp every RuneScape 3 round with its own rolled path */
-function bpBuildPath(cfg,drafted){
-  const chosen=[]; (drafted||[]).filter(Boolean).forEach(x=>{ if(!bpHas(chosen,x)) chosen.push(x); });
-  const n=Math.max(1,num(cfg.n)||5), fill=src=>{ const l=bpShuffle((src||[]).filter(x=>!bpHas(chosen,x))); while(chosen.length<n&&l.length) chosen.push(l.shift()); };
-  if(cfg.method!=='draft') fill(cfg.pool); fill(S.bosses||BP_SEED); return bpShuffle(chosen);
+function bpBuildPath(cfg,drafted,banned){
+  const chosen=[]; (drafted||[]).filter(Boolean).forEach(x=>{ if(!bpHas(chosen,x)&&!bpHas(banned,x)) chosen.push(x); });
+  const n=Math.max(1,num(cfg.n)||5), fill=src=>{ const l=bpShuffle((src||[]).filter(x=>!bpHas(chosen,x)&&!bpHas(banned,x))); while(chosen.length<n&&l.length) chosen.push(l.shift()); };
+  if(cfg.method!=='draft') fill(cfg.pool); fill(S.bosses||BP_SEED); if(!chosen.length) fill(BP_BOSSES); return bpShuffle(chosen);
 }
-function bpStampMeta(gameIds,cfg,drafted){ const rm={}; cfg=cfg||BP_DEF;
-  gameIds.forEach((gid,i)=>{ if(gid!==BP_GID) return; const path=bpBuildPath(cfg,drafted); if(path.length) rm[i]={bp:{on:true,n:path.length,s30:num(cfg.s30),full:num(cfg.full),path}}; }); return rm; }
-function bpEnsure(ids,cfg){ if(cfg&&cfg.on&&ids.length&&!ids.includes(BP_GID)&&defById(BP_GID)) ids[Math.floor(Math.random()*ids.length)]=BP_GID; return ids; }
-function bpDraftOn(ctx){ const b=bpCfg(ctx); return !!(b.on&&b.method==='draft'); }
+function bpStampMeta(gameIds,cfg,drafted,banned){ const rm={}; banned=(banned||[]).filter(Boolean); cfg=cfg||BP_DEF;
+  gameIds.forEach((gid,i)=>{ if(gid!==BP_GID) return; const path=cfg.fixed?[...cfg.fixed]:bpBuildPath(cfg,drafted,banned); if(path.length) rm[i]={bp:{on:true,n:path.length,s30:num(cfg.s30),full:num(cfg.full),path,...(banned.length?{banned}:{})}}; }); return rm; }
+/* ---- who picks what, in order. Boss Path on = one of the rounds is always a Boss Path, so it is never drafted as a game.
+   Bans come first (one each); after that each pick carries a game, a food place and/or a boss until all of them are used up. */
+function rematchOf(ctx){ return (ctx==='local'?setup.rematch:((S.gauntlet||{}).lobby||{}).rematch)||null; }
+function gameCount(ctx){ const rm=rematchOf(ctx); if(rm) return rm.games.length; return ctx==='local'?setup.count:(((S.gauntlet||{}).lobby||{}).count||4); }
+function bpIn(ctx){ return !!bpCfg(ctx).on&&!!defById(BP_GID); }
+function draftSteps(ctx,players,method,foodDraft){
+  if(rematchOf(ctx)) method='random';
+  const b=bpCfg(ctx), bp=bpIn(ctx), count=gameCount(ctx), games=method==='draft'?count-(bp?1:0):0, foods=foodDraft?count:0, bosses=bp&&b.method==='draft'?Math.max(1,num(b.n)||5):0;
+  return [...(bp&&b.ban?players.map(pid=>({pid,ban:true})):[]),...draftSequence(players,Math.max(games,foods,bosses)).map((pid,i)=>({pid,game:i<games,food:i<foods,boss:i<bosses}))]; }
+function draftLineup(ctx,picks,sw){ const rm=rematchOf(ctx); if(rm) return [...rm.games]; const pl=gamePool(sw), bp=bpIn(ctx), n=gameCount(ctx)-(bp?1:0), ids=(picks||[]).filter(Boolean).slice(0,n);
+  while(ids.length<n) ids.push(pl[Math.floor(Math.random()*pl.length)].id);
+  if(bp) ids.splice(Math.floor(Math.random()*(ids.length+1)),0,BP_GID); return ids; }
+function draftSub(steps,turn){ const st=steps[turn]||{}, like=x=>!!x.ban===!!st.ban; return `${st.ban?'Ban':'Pick'} ${steps.slice(0,turn+1).filter(like).length} of ${steps.filter(like).length}`; }
+function draftLog(steps,turn,d){ return steps.slice(0,turn).map((st,i)=>st.ban?(d.ban[i]?'<s>'+esc(d.ban[i])+'</s>':'No ban'):[d.picks[i]?esc(gameName(d.picks[i])):'',d.food[i]?esc(d.food[i]):'',d.boss[i]?esc(d.boss[i]):''].filter(Boolean).join(' + ')).join(', ')||'none yet'; }
 function dpRandomBoss(){ const l=(S.bosses||[]).filter(x=>!bpHas(window._dpTaken||[],x)); if(!l.length) return toast('No saved bosses left. Type one in.'); dpPickBoss(l[Math.floor(Math.random()*l.length)]); }
 
 /* ---- RuneScape Wiki: boss collection logs + Grand Exchange prices ---- */
@@ -2354,7 +2467,21 @@ const BP_DERIVED={
   'phylactery':[[{'Khopesh of Tumeken':1,'Khopesh of the Kharidian':-1},30],[{'Khopesh of Elidinis':1,'Off-hand khopesh of the Kharidian':-1},30]]
 };
 function bpDerivedOf(n){ return BP_DERIVED[String(n).toLowerCase()]||null; }
+/* nothing to sell and nothing to make from it: use the high alch value from the item's wiki page */
+const BP_ALCH={'hermodic plate':100000};
+bpCache.alch={};
+async function bpFetchAlch(n){ let v=BP_ALCH[String(n).toLowerCase()]||0;
+  if(!v) try{ const r=await fetch(BP_WIKI+'?action=parse&page='+encodeURIComponent(n)+'&prop=text&section=0&redirects=1&format=json&formatversion=2&origin=*'), j=await r.json();
+    const doc=new DOMParser().parseFromString((j.parse||{}).text||'','text/html'), th=[...doc.querySelectorAll('th')].find(x=>/^high alch/i.test(x.textContent.trim())), td=th&&th.parentElement.querySelector('td');
+    const m=td&&td.textContent.match(/([\d,]+)\s*coin/i); if(m) v=num(m[1].replace(/,/g,'')); }catch(e){}
+  if(v>0&&bpCache.price[n]==null){ bpCache.price[n]=v; bpCache.alch[n]=true; } }
 async function bpPrices(names){
+  await bpPricesGe(names);
+  const left=names.filter(n=>bpCache.price[n]==null&&!(n in bpCache.alch)&&!Object.values(BP_PETS).includes(n)); left.forEach(n=>{ bpCache.alch[n]=false; });
+  for(let i=0;i<left.length;i+=6) await Promise.all(left.slice(i,i+6).map(bpFetchAlch));
+  return bpCache.price;
+}
+async function bpPricesGe(names){
   await bpFetchPrices(names);
   const der=names.filter(n=>bpCache.price[n]==null&&bpDerivedOf(n)); if(!der.length) return bpCache.price;
   await bpFetchPrices(der.flatMap(n=>bpDerivedOf(n).flatMap(([parts])=>Object.keys(parts))));
@@ -2372,9 +2499,10 @@ async function bpFetchPrices(names){
   }
   return bpCache.price;
 }
-function bpDropModal(ri,pid){
-  if(!bpMine(ri,pid)) return; const s=bpState(rawFor(ri,pid)), boss=(bpMeta(ri).path||[])[s.i]; if(!boss||s.fin) return;
-  window._bp={ri,pid,boss,items:null,extra:[],pick:null,err:false};
+/* k = which boss on the path; left out, it is the one the player is at */
+function bpDropModal(ri,pid,k){
+  if(!bpMine(ri,pid)) return; const s=bpState(rawFor(ri,pid)); if(k==null) k=s.i; const boss=(bpMeta(ri).path||[])[k]; if(!boss||k>s.i) return;
+  window._bp={ri,pid,k,boss,items:null,extra:[],pick:null,err:false};
   modal('Log a drop',`<p class="muted small" style="margin-top:0">${esc(boss)} · GE prices from the RuneScape Wiki</p>
     <div class="field" style="margin-bottom:10px"><input type="text" id="bpQ" placeholder="Search drops…" autocomplete="off" style="width:100%" oninput="bpDropFilter()"></div>
     <div id="bpList" class="bp-items"><div class="muted small">Loading the drop log…</div></div><div id="bpPick"></div>`,{wide:true});
@@ -2385,7 +2513,7 @@ function bpDropModal(ri,pid){
 let bpSearchT=null;
 function bpDropFilter(){
   const st=window._bp, el=document.getElementById('bpList'); if(!st||!el) return; const q=(document.getElementById('bpQ').value||'').trim().toLowerCase();
-  const row=(n,src,i)=>{ const p=bpCache.price[n]; return `<button class="bp-item ${st.pick===n?'on':''}" onclick="bpPickItem('${src}',${i})"><span>${esc(n)}</span><span class="gp">${n in bpCache.price?(p!=null?fmtGp(p)+' gp':'not on the GE'):'…'}</span></button>`; };
+  const row=(n,src,i)=>{ const p=bpCache.price[n]; return `<button class="bp-item ${st.pick===n?'on':''}" onclick="bpPickItem('${src}',${i})"><span>${esc(n)}</span><span class="gp">${n in bpCache.price?(p!=null?fmtGp(p)+' gp'+(bpCache.alch[n]?' alch':''):'not on the GE'):'…'}</span></button>`; };
   if(st.items===null) return;
   const own=st.items.map((n,i)=>[n,i]).filter(([n])=>(!q||n.toLowerCase().includes(q))&&n!==bpPetOf(st.boss));
   const extra=st.extra.map((n,i)=>[n,i]).filter(([n])=>!st.items.includes(n));
@@ -2406,21 +2534,41 @@ function bpPickItem(src,i){ const st=window._bp; if(!st) return; const n=st[src]
   const p=bpCache.price[n];
   document.getElementById('bpPick').innerHTML=`<div class="bp-confirm"><b>${esc(n)}</b>
     <label class="row" style="gap:6px"><span class="lbl" style="margin:0">Qty</span><input type="number" id="bpQty" min="1" value="1" style="width:76px"></label>
-    ${p==null?`<label class="row" style="gap:6px"><span class="lbl" style="margin:0">Value (gp)</span><input type="number" id="bpVal" min="0" value="0" style="width:130px" title="No Grand Exchange price. Leave 0 for untradeable items."></label>`:`<span class="gp">${fmt(p)} gp each</span>`}
+    ${p==null?`<label class="row" style="gap:6px"><span class="lbl" style="margin:0">Value (gp)</span><input type="number" id="bpVal" min="1" style="width:130px"></label>`:`<span class="gp">${fmt(p)} gp each${bpCache.alch[n]?' (high alch)':''}</span>`}
     ${st.pet?'<span class="small muted">Pet · +1 Full Skip</span>':''}
     <span class="spacer"></span><button class="btn primary" onclick="bpConfirmDrop(this)">Log it</button></div>`; }
 function bpConfirmDrop(btn){
   const st=window._bp; if(!st||!st.pick) return; const {ri,pid,boss}=st; if(!bpMine(ri,pid)) return;
-  const s=bpState(rawFor(ri,pid)); if((bpMeta(ri).path||[])[s.i]!==boss) return closeModal(btn);
+  const s=bpState(rawFor(ri,pid)); const k=st.k; if((bpMeta(ri).path||[])[k]!==boss||k>s.i) return closeModal(btn);
   const q=Math.max(1,Math.floor(num(document.getElementById('bpQty').value))||1), pv=bpCache.price[st.pick];
-  const gp=pv!=null?pv:Math.max(0,Math.floor(num((document.getElementById('bpVal')||{}).value))), pet=!!st.pet;
-  const d={n:st.pick,gp,q}; if(pv==null) d.manual=true; const who=bpOthers(ri,pid), owe=who.length?' '+who.join(' & ')+(who.length>1?' owe':' owes')+' a shot!':'';
-  const me=(profById(pid)||{}).name||'?'; let msg='logged '+(q>1?q+' x ':'')+st.pick+' ('+fmtGp(gp*q)+' gp) at '+boss+'.';
+  const pet=!!st.pet, tv=Math.max(0,Math.floor(num((document.getElementById('bpVal')||{}).value))), gp=tv||(pv!=null?pv:0); if(!pet&&!gp) return toast('Enter what it\'s worth');
+  const d={n:st.pick,gp,q}; if(tv||pv==null) d.manual=true; const who=bpOthers(ri,pid), owe=who.length?' '+who.join(' & ')+(who.length>1?' owe':' owes')+' a shot!':'';
+  const me=(profById(pid)||{}).name||'?'; const at=k===s.i&&!s.fin?bpElapsed(s):0; if(at) d.at=at; let msg='logged '+(q>1?q+' x ':'')+st.pick+(at?' after '+fmtDurLong(at):k<s.i?' going back to '+boss:' at '+boss)+'!'+(at||gp?' ('+[at?boss:'',gp?fmtGp(gp*q)+' gp':''].filter(Boolean).join(', ')+')':'');
   if(pet){ d.pet=true; d.bF=true; s.bF++; msg+=' Pet: +1 Full Skip.'; }
   if(gp*q>=BP.BONUS_GP){ d.b30=true; s.b30++; msg+=' 50m+ drop: +1 30-minute skip.'; }
   if(d.bF||d.b30){ msg+=owe; toast(esc(me)+' earned a bonus skip.'+esc(owe)); } else toast('Logged '+esc(st.pick)+' · '+fmtGp(gp*q)+' gp');
-  s.cur=[...s.cur,d]; closeModal(btn); window._bp=null; bpSave(ri,pid,s); bpSay(pid,msg);
+  bpSetDrops(s,k,[...bpDropsAt(s,k),d]); closeModal(btn); window._bp=null; bpSave(ri,pid,s); bpSay(pid,msg);
+  if(document.getElementById('bpEd')) bpShowDrops(ri,pid,k);
 }
+function bpDropsAt(s,k){ return k<s.i?((s.log[k]||{}).drops||[]):s.cur; }
+function bpSetDrops(s,k,drops){ if(k<s.i) s.log=s.log.map((e,i)=>i===k?{...e,drops}:e); else s.cur=drops; }
+/* 15 minutes and 34 seconds */
+function fmtDurLong(ms){ const t=Math.max(1,Math.floor(ms/1000)), p=[[Math.floor(t/3600),'hour'],[Math.floor(t%3600/60),'minute'],[t%60,'second']].filter(x=>x[0]).map(([n,u])=>n+' '+u+(n===1?'':'s')); return p.length>1?p.slice(0,-1).join(', ')+' and '+p[p.length-1]:p[0]; }
+function fmtDur(ms){ const m=Math.floor(ms/60000); return m<1?'under a minute':m<60?m+' min':Math.floor(m/60)+'h'+(m%60?' '+m%60+'m':''); }
+function bpWhichBoss(ri,pid){ const s=bpState(rawFor(ri,pid)), path=bpMeta(ri).path||[];
+  modal('Log a drop',`<div class="bp-items">${path.slice(0,s.i).map((b,k)=>`<button class="bp-item" onclick="closeModal(this);bpDropModal(${ri},'${pid}',${k})"><span>${esc(b)}</span><span class="gp">${fmtGp(bpDropsAt(s,k).reduce((t,d)=>t+num(d.gp)*(num(d.q)||1),0))} gp</span></button>`).join('')}</div>`); }
+/* change the value or quantity of a logged drop, or take it off (q = 0). A 50m+ bonus skip follows the new value. */
+function bpEditDrops(ri,pid,k,btn){ if(!bpMine(ri,pid)) return; const s=bpState(rawFor(ri,pid)), box=btn.closest('.overlay'), msgs=[], old=bpDropsAt(s,k), who=bpOthers(ri,pid), boss=(bpMeta(ri).path||[])[k];
+  const rows=[...box.querySelectorAll('[data-d]')]; if(rows.length!==old.length){ closeModal(btn); return toast('Those drops just changed. Open them again.'); }
+  if(rows.some((el,i)=>!el.dataset.rm&&!old[i].pet&&!(num(el.querySelector('.v').value)>0))) return toast('Every drop needs a value');
+  const out=[]; old.forEach((d,i)=>{ const el=rows[i];
+    if(el.dataset.rm){ if(d.b30) s.b30=Math.max(0,s.b30-1); if(d.bF) s.bF=Math.max(0,s.bF-1); msgs.push('took off '+d.n); return; }
+    const gp=Math.max(0,Math.floor(num(el.querySelector('.v').value))), q=Math.max(1,Math.floor(num(el.querySelector('.q').value))||1); if(gp===num(d.gp)&&q===(num(d.q)||1)){ out.push(d); return; }
+    const n={...d,gp,q}; if(gp!==num(d.gp)) n.manual=true; let m='changed '+d.n+' to '+(q>1?q+' x ':'')+fmtGp(gp)+' gp';
+    if(gp*q>=BP.BONUS_GP&&!d.b30){ n.b30=true; s.b30++; m+=', a 50m+ drop: +1 30-minute skip.'+(who.length?' '+who.join(' & ')+(who.length>1?' owe':' owes')+' a shot!':''); }
+    if(gp*q<BP.BONUS_GP&&d.b30){ delete n.b30; s.b30=Math.max(0,s.b30-1); }
+    out.push(n); msgs.push(m); });
+  closeModal(btn); if(!msgs.length) return; bpSetDrops(s,k,out); bpSave(ri,pid,s); bpSay(pid,msgs.join('; ')+' at '+boss); }
 
 /* ---- the panel ---- */
 function showBpRules(ri){ const b=bpMeta(ri), n=(b.path||[]).length||num(b.n)||5;
@@ -2429,13 +2577,19 @@ function showBpRules(ri){ const b=bpMeta(ri), n=(b.path||[]).length||num(b.n)||5
     <li>You can't leave a boss until you get a drop from its collection log or you've been there 1 hour.</li>
     <li><b>30-minute skip</b> (${num(b.s30)} each): leave after 30 minutes instead. Use it any time, even mid-timer.</li>
     <li><b>Full Skip</b> (${num(b.full)} each): move on right away.</li>
+    <li>You can go back to any boss you've already been to and log more drops there until the round is completed. Click it in the path table to add, change or remove drops.</li>
     <li>Boss pet: +1 Full Skip. A drop worth 50m+: +1 30-minute skip. Either one means everyone else takes a shot.</li>
     <li><b>Score:</b> ${fmt(BP.PATH)} points split across the path (${fmt(Math.round(BP.PATH/n))} per boss), plus a loot bonus at each boss that grows with the drop's value but is always less than one boss (${fmt(Math.round(BP.PATH/n*BP.DROP_FRAC))} at ${fmtGp(BP.DROP_FULL)}+), plus ${BP.FIRST} for finishing the path first.</li>
     <li><b>Gems:</b> logged drops pay ${BP.GEM_PER_MIL} gems per million gp (up to ${fmt(BP.GEM_MAX)} a drop) when the round is completed, on top of the usual round gems.</li></ol>`); }
 function bpBody(ri){ const b=bpMeta(ri); return b.path&&b.path.length?bpBoard(ri):'<div class="note">No boss path was set for this round.</div>'; }
-function bpShowDrops(ri,pid,k){ const s=bpState(rawFor(ri,pid)), drops=k<s.i?((s.log[k]||{}).drops||[]):s.cur, p=profById(pid)||{}, boss=(bpMeta(ri).path||[])[k]||'';
-  modal(esc(boss),`<div class="small muted" style="margin-bottom:8px">${esc(p.name||'')}</div><div class="bp-items">${drops.map(d=>`<div class="bp-item" style="cursor:default"><span>${esc((num(d.q)>1?d.q+' x ':'')+d.n)}${d.pet?' <span class="tiny muted">pet</span>':''}</span><span class="gp">${fmtGp(num(d.gp)*(num(d.q)||1))} gp</span></div>`).join('')||'<div class="muted small">No drops logged.</div>'}</div>`); }
-const BP_HOW={drop:'Drop',time:'1 hr',half:'30 min skip',full:'Full Skip'};
+function bpShowDrops(ri,pid,k){ document.getElementById('bpEd')?.closest('.overlay')?.remove();
+  const s=bpState(rawFor(ri,pid)), drops=bpDropsAt(s,k), p=profById(pid)||{}, boss=(bpMeta(ri).path||[])[k]||'', m=metaFor(ri), edit=canAct(pid)&&!m.done&&!(m.locks||{})[pid];
+  const nm=d=>`<span style="flex:1;min-width:0">${esc((!edit&&num(d.q)>1?d.q+' x ':'')+d.n)}${d.pet?' <span class="tiny muted">pet</span>':''}${d.at?` <span class="tiny muted">after ${fmtDur(d.at)}</span>`:''}</span>`;
+  modal(esc(boss),`<div id="bpEd" class="small muted" style="margin-bottom:8px">${esc(p.name||'')}</div><div class="bp-items">${drops.map(d=>edit
+      ?`<div class="bp-item" data-d="1" style="cursor:default;align-items:center">${nm(d)}<input class="q" type="number" min="1" value="${num(d.q)||1}" aria-label="Quantity" title="Quantity" style="width:64px"><input class="v" type="number" min="0" value="${num(d.gp)}" aria-label="Value each, in gp" title="Value each, in gp" style="width:130px"><button class="iconbtn" aria-label="Remove" onclick="const r=this.closest('[data-d]');if(r.dataset.rm)delete r.dataset.rm;else r.dataset.rm=1;r.style.opacity=r.dataset.rm?.35:1">✕</button></div>`
+      :`<div class="bp-item" style="cursor:default">${nm(d)}<span class="gp">${fmtGp(num(d.gp)*(num(d.q)||1))} gp</span></div>`).join('')||'<div class="muted small">No drops logged.</div>'}</div>
+    ${edit?`<div class="row end" style="margin-top:14px"><button class="btn blue" onclick="bpDropModal(${ri},'${pid}',${k})">Log a drop</button>${drops.length?`<button class="btn primary" onclick="bpEditDrops(${ri},'${pid}',${k},this)">Save</button>`:''}</div>`:''}`); }
+const BP_HOW={drop:'Drop',time:'1 hr',half:'30 min',full:'Full Skip'};
 function bpBoard(ri){
   const m=metaFor(ri), b=m.bp, path=b.path, done=!!m.done, locks=m.locks||{}, ps=roundPlayers(ri).map(profById).filter(Boolean), ws=roundWinners(ri);
   const st=ps.map(p=>({p,s:bpState(rawFor(ri,p.id))}));
@@ -2446,19 +2600,20 @@ function bpBoard(ri){
         <div class="tiny muted">${i}/${path.length} bosses · ${fmtGp(gp)} gp${bpDropGems(s)?' · +'+fmt(bpDropGems(s))+' gems':''}${s.fin?(s.first?' · finished first':' · finished'):''}</div></div>
         <span class="spacer"></span><div class="sc" id="sc-${ri}-${p.id}" style="color:${esc(p.color)}">${fmt(scoreAt(ri,p.id))}${breakdown(ri,p.id)}</div><span id="win-${ri}-${p.id}">${ws.includes(p.id)?`<span class="winchip" style="background:${esc(p.color)}">${ws.length>1?'Tie':'Win'}</span>`:''}</span></div>
       <div class="bp-prog">${path.map((_,k)=>`<i class="${k<i?'on':k===i&&!fin?'at':''}"></i>`).join('')}</div>
-      ${fin?`<div class="bp-now"><span class="tiny muted">Path complete</span></div>`:`<div class="bp-now"><span class="tiny muted">${i+1}/${path.length}</span><b>${esc(path[i])}</b>
+      ${fin?`<div class="bp-now"><span class="tiny muted">Path complete</span></div>
+      ${act?`<div class="bp-acts"><button class="btn sm blue" onclick="bpWhichBoss(${ri},'${p.id}')">Log a drop</button></div>`:''}`:`<div class="bp-now"><span class="tiny muted">${i+1}/${path.length}</span><b>${esc(path[i])}</b>
         <span class="bp-timer ${s.t0?'':'idle'}" data-acc="${s.acc}" data-t0="${s.t0||''}" data-req="${req}" data-drop="${s.cur.length?1:0}" data-go="bpgo-${ri}-${p.id}">
-          ${act?`${s.t0?`<button class="bp-mini ic" title="Pause" onclick="bpPause(${ri},'${p.id}')">❚❚</button>`:`<button class="bp-mini ic go" title="Start" onclick="bpStart(${ri},'${p.id}')">▶</button>`}<button class="bp-mini ic" title="Reset" ${s.t0||s.acc?'':'disabled'} onclick="bpReset(${ri},'${p.id}')">↺</button>`:''}<span class="up">00:00</span><span class="left"></span></span></div>
+          ${act&&(s.t0||s.acc||free)?`${s.t0?`<button class="bp-mini ic" title="Pause" onclick="bpPause(${ri},'${p.id}')">❚❚</button>`:`<button class="bp-mini ic go" title="Start" onclick="bpStart(${ri},'${p.id}')">▶</button>`}<button class="bp-mini ic" title="Reset" ${s.t0||s.acc?'':'disabled'} onclick="bpReset(${ri},'${p.id}')">↺</button>${s.t0||s.acc?`<button class="bp-mini" title="Add a minute you forgot to time" onclick="bpAddMin(${ri},'${p.id}')">+1m</button>`:''}`:''}<button class="up" title="${bpShowLeft()?'Time left':'Time spent'}. Click to swap." onclick="bpSwapTimer()">00:00</button></span></div>
       ${act?`<div class="bp-acts"><button class="btn sm blue" onclick="bpDropModal(${ri},'${p.id}')">Log a drop</button>
-        <button class="btn sm primary" id="bpgo-${ri}-${p.id}" ${free?'':'disabled'} onclick="bpNext(${ri},'${p.id}')">${i===path.length-1?'Finish path':'Next boss'}</button></div>`:''}`}
+        ${!s.t0&&!s.acc&&!free?`<button class="btn sm primary bp-start" onclick="bpStart(${ri},'${p.id}')">▶ Start timer</button>`:`<button class="btn sm primary" id="bpgo-${ri}-${p.id}" ${free?'':'disabled'} onclick="bpNext(${ri},'${p.id}')">${i===path.length-1?'Finish path':'Next boss'}</button>`}</div>`:''}`}
       <div class="bp-foot"><span class="tiny muted">Skips</span>
         ${act&&!fin?`<button class="bp-mini" ${s.half||left.s30<1?'disabled':''} onclick="bpHalf(${ri},'${p.id}')">30-min · ${left.s30}</button><button class="bp-mini" ${left.full<1?'disabled':''} onclick="bpFull(${ri},'${p.id}')">Full · ${left.full}</button>`
           :`<span class="tiny muted">30-min · ${left.s30} &nbsp; Full · ${left.full}</span>`}
         <span class="spacer"></span>${canUndo?`<button class="bp-mini" onclick="bpUndo(${ri},'${p.id}')">Undo</button>`:''}</div></div>`; }).join('');
   /* one shared ladder: a row per boss, a column per player, so rows always line up */
-  const cell=(s,k,p)=>{ const i=Math.min(s.i,path.length);
+  const cell=(s,k,p)=>{ const i=Math.min(s.i,path.length), own=canAct(p.id)&&!done&&!locks[p.id];
     if(k<i){ const e=s.log[k]||{how:'time',drops:[]}, dg=(e.drops||[]).reduce((t,d)=>t+num(d.gp)*(num(d.q)||1),0), names=(e.drops||[]).map(d=>(num(d.q)>1?d.q+' x ':'')+d.n).join(', ');
-      return `<td class="done ${names?'click':''}" ${names?`onclick="bpShowDrops(${ri},'${p.id}',${k})"`:''}><span class="tick" style="background:${esc(p.color)}">✓</span>${BP_HOW[e.how]||''}${dg?` <b>${fmtGp(dg)}</b>`:''}</td>`; }
+      return `<td class="done ${names||own?'click':''}" ${names||own?`onclick="bpShowDrops(${ri},'${p.id}',${k})"`:''}><span class="tick" style="background:${esc(p.color)}">✓</span>${BP_HOW[e.how]||''}${dg?` <b>${fmtGp(dg)}</b>`:''}${own?' <span class="tiny muted">✎</span>':''}</td>`; }
     if(k===i&&!s.fin) return `<td class="at ${s.cur.length?'click':''}" style="--pc:${esc(p.color)}" ${s.cur.length?`onclick="bpShowDrops(${ri},'${p.id}',${k})"`:''}><span class="dot" style="background:${esc(p.color)}"></span>Here${s.cur.length?' · <b>'+fmtGp(s.cur.reduce((t,d)=>t+num(d.gp)*(num(d.q)||1),0))+'</b>':''}</td>`;
     return `<td class="todo">·</td>`; };
   const ladder=`<div style="overflow-x:auto"><table class="bp-ladder"><thead><tr><th class="l">Path</th>${ps.map(p=>`<th style="color:${esc(p.color)}">${esc(p.name)}</th>`).join('')}</tr></thead>
@@ -2679,7 +2834,7 @@ async function resultScreen(){
   el.innerHTML=ranked.map(pid=>{ const p=profById(pid), b=by[pid]; return `<div style="padding:10px 0;border-bottom:1px solid var(--line)"><div class="row">${avatar(p,32,{crest:false})}<b>${esc(p.name)}</b><span class="spacer"></span>${priceTag(b?b.t:0)}</div>
     ${b?`<div class="chips" style="margin-top:6px">${Object.entries(b.r).filter(([,v])=>v).map(([k,v])=>`<span class="chip">${esc(REASON[k]||k)} ${v>0?'+':''}${fmt(v)}</span>`).join('')}</div>`:''}</div>`; }).join('');
 }
-function playAgain(){ if(isOnlineG()) return startOnlineCreate(); setup.slots=[...S.gauntlet.player_ids]; setup.players=setup.slots.length; setup.head={}; setup.food={enabled:!!(S.gauntlet.food||{}).enabled,method:'random',slices:[]}; go('setup'); }
+function playAgain(){ setup.rematch=null; if(isOnlineG()) return startOnlineCreate(); setup.slots=[...S.gauntlet.player_ids]; setup.players=setup.slots.length; setup.head={}; setup.food={enabled:!!(S.gauntlet.food||{}).enabled,method:'random',slices:[]}; go('setup'); }
 
 /* ---------- sudden death ----------
    Only last place can call it, for 1-3 rounds. The leader accepts or declines, and starts with
@@ -2877,7 +3032,7 @@ function previewWinAnim(id){ const host=document.createElement('div'); host.styl
    SHOP + CLOSET — tiers: common 600 · rare 1,200 · epic 2,500 · legendary 4,000
    Crests are never sold: they come from lifetime gems.
    ===================================================================== */
-const CATS=[['themes','Themes'],['banners','Banners'],['names','Name styles'],['plates','Nameplates'],['chat','Chat bubbles'],['wins','Win effects'],['victory','Victory screens'],['cursors','Cursors'],['chars','Characters'],['achieve','Achievements']];
+const CATS=[['themes','Themes'],['banners','Banners'],['names','Name styles'],['plates','Nameplates'],['chat','Chat bubbles'],['wins','Win effects'],['victory','Victory screens'],['sounds','Drop sounds'],['cursors','Cursors'],['chars','Characters'],['achieve','Achievements']];
 function catItems(cat){
   const me=S.me, c=cos(me), col=me.color;
   const T=(it,x)=>({...it,...x});
@@ -2897,6 +3052,7 @@ function catItems(cat){
       eq:(me.win_anim||'anim_multi')===a.id,equip:()=>equipField('win_anim',a.id),preview:()=>previewWinAnim(a.id)}));
   if(cat==='victory') return [T({id:'',name:'Classic',tier:'common',free:true},{art:`<div style="width:100%;height:100%;background:linear-gradient(180deg,var(--panel),var(--bg2))"></div>`,eq:!c.victory,equip:()=>equipCos('victory',null)})]
     .concat(VICTORIES.map(v=>T(v,{art:`<div style="width:100%;height:100%;background:${v.css}"></div>`,eq:c.victory===v.id,equip:()=>equipCos('victory',v.id)})));
+  if(cat==='sounds') return DROP_SOUNDS.map(s=>T(s,{art:s.notes.length?`<div style="display:flex;gap:4px;align-items:center;height:44px">${[...s.notes,...s.notes,...s.notes].slice(0,9).map((n,i)=>`<span style="width:5px;border-radius:3px;background:var(--accent);height:${12+Math.round((n[0]*(i+3))%30)}px"></span>`).join('')}</div>`:'<span class="muted">Off</span>',eq:(c.drop_sound||'')===s.id,equip:()=>equipCos('drop_sound',s.id||null),preview:s.notes.length?()=>playDropSound(s.id):null}));
   if(cat==='cursors') return [T({id:'',name:'Default',tier:'common',free:true},{art:'<span style="font-size:26px">↖</span>',eq:!me.cursor,equip:()=>equipField('cursor',null)})]
     .concat(CURSORS.map(x=>T(x,{art:`<img src="data:image/svg+xml,${x.svg}" style="width:36px;height:36px">`,eq:me.cursor===x.id,equip:()=>equipField('cursor',x.id)})))
     .concat(RARE_CURSORS.map(x=>T(x,{tier:'legendary',drop:true,art:`<img src="data:image/svg+xml,${x.svg}" style="width:36px;height:36px">`,eq:me.cursor===x.id,equip:()=>equipField('cursor',x.id)})));
@@ -2947,7 +3103,7 @@ function rerenderCatalog(){ if(S.screen==='shop') shopScreen(); else if(S.screen
 
 function closetScreen(){
   const cat=S._closetCat||'chars', me=S.me;
-  const tabs=[['chars','Characters'],['crest','Crest'],['trophies','Trophies'],['themes','Themes'],['banners','Banners'],['names','Name styles'],['plates','Nameplates'],['chat','Chat bubbles'],['wins','Win effects'],['victory','Victory screens'],['cursors','Cursors'],['titles','Titles']];
+  const tabs=[['chars','Characters'],['crest','Crest'],['trophies','Trophies'],['themes','Themes'],['banners','Banners'],['names','Name styles'],['plates','Nameplates'],['chat','Chat bubbles'],['wins','Win effects'],['victory','Victory screens'],['sounds','Drop sounds'],['cursors','Cursors'],['titles','Titles']];
   let body='';
   if(cat==='crest'){ const lv=levelOf(me);
     body=`<div class="panel" style="margin-bottom:16px"><div class="row" style="gap:20px">${avatar(me,110,{level:true})}<div><h2 style="font-size:20px">${esc(crestOf(me).name)} crest</h2><div class="muted">Level ${lv} · ${fmt(me.lifetime_gems)} lifetime gems earned</div><div class="small muted" style="margin-top:6px">Crests come from playing. Spending gems never lowers your level.</div></div></div></div>
@@ -2960,7 +3116,7 @@ function closetScreen(){
       :'<div class="soon"><h3>No medals yet</h3><div>Land a top-3 all-time score in any game and it hangs here.</div></div>'; }
   else if(cat==='titles'){ body=`<div class="panel" style="margin-bottom:16px"><div class="small muted">Your title shows under your name. For now it's your level and crest: <b class="gold">${esc(titleOf(me))}</b></div></div>${achievementsSoon()}`; }
   else body=`<div class="tgrid">${catItems(cat).map(it=>itemTile(cat,it,'closet')).join('')}</div>`;
-  app().innerHTML=`<div class="page-title"><h1>Closet</h1><span class="sub">Equip what you own</span><span class="spacer"></span><button class="btn sm ghost" onclick="editProfile()">Name &amp; color</button><button class="btn sm ghost" onclick="showPlayer('${S.me.id}')">My stats</button><button class="btn sm ghost" onclick="switchProfile()">Switch player</button><button class="btn sm" onclick="go('shop')">Go to shop</button></div>
+  app().innerHTML=`<div class="page-title"><h1>Closet</h1><span class="sub">Equip what you own</span><span class="spacer"></span><button class="btn sm ghost" onclick="editProfile()">Name &amp; color</button><button class="btn sm ghost" onclick="showPlayer('${S.me.id}')">My stats</button><button class="btn sm ghost" onclick="switchProfile()">Switch player</button><button class="btn sm ghost set-btn" onclick="showSettings()">Settings</button><button class="btn sm" onclick="go('shop')">Go to shop</button></div>
     <div class="tabs">${tabs.map(([id,l])=>`<button class="tab ${cat===id?'on':''}" onclick="S._closetCat='${id}';closetScreen()">${l}</button>`).join('')}</div>${body}`;
 }
 
@@ -2991,27 +3147,46 @@ async function hiscoresScreen(opt){
   if(S.screen!=='hiscores') return;
   if(v==='player') return playerPage(S._hsPlayer||S.me.id);
   if(v==='compare') return comparePage();
+  if(v==='bosspath') return bpHiscores();
   if(v==='wrapped') return wrappedPage();
-  hsTable(v==='game'?(S._hsGame||(S.defs[0]||{}).id):null);
+  hsTable(v==='game'?hsGameId():null);
 }
+function hsGameId(){ return S._hsGame&&S._hsGame!==BP_GID?S._hsGame:(S.defs.find(d=>d.id!==BP_GID)||{}).id; }
 function hsTabs(active){ return `<div class="tabs"><button class="tab ${active==='overall'?'on':''}" onclick="S._hsView='overall';hsTable(null)">Overall</button>
-  <button class="tab ${active==='game'?'on':''}" onclick="S._hsView='game';hsTable(S._hsGame||'${(S.defs[0]||{}).id}')">By game</button>
-  <button class="tab ${active==='player'?'on':''}" onclick="showPlayer(S._hsPlayer||S.me.id)">Player</button>
+  <button class="tab ${active==='game'?'on':''}" onclick="S._hsView='game';hsTable('${hsGameId()}')">By game</button>
+  <button class="tab ${active==='bosspath'?'on':''}" onclick="bpHiscores()">Boss Path</button>
+    <button class="tab ${active==='player'?'on':''}" onclick="showPlayer(S._hsPlayer||S.me.id)">Player</button>
   <button class="tab ${active==='compare'?'on':''}" onclick="S._hsView='compare';comparePage()">Compare</button>
   <button class="tab ${active==='wrapped'?'on':''}" onclick="S._hsView='wrapped';wrappedPage()">Wrapped</button></div>`; }
+/* fastest drops: read from the timer time saved with each drop, best one per boss. Drops logged before times were saved don't count. */
+function bpFastest(scores){ const best={}; (scores||[]).filter(r=>r.game_id===BP_GID).forEach(r=>{ const s=bpState(r.raw), add=(b,ds)=>(ds||[]).forEach(d=>{ const at=num(d.at); if(at>0&&b&&(!best[b]||at<best[b].at)) best[b]={b,at,n:d.n,pid:r.profile_id,on:r.created_at||r.updated_at}; });
+    s.log.forEach(e=>add(e.b,e.drops)); });
+  return Object.values(best).sort((a,b)=>a.at-b.at); }
+function fmtClock(ms){ const t=Math.floor(ms/1000), h=Math.floor(t/3600), m=Math.floor(t%3600/60), s=String(t%60).padStart(2,'0'); return h?h+':'+String(m).padStart(2,'0')+':'+s:m+':'+s; }
+/* time on the clock for every boss a player has finished with; undone or abandoned bosses only count what was banked */
+function bpTotals(scores){ const o={}; (scores||[]).filter(r=>r.game_id===BP_GID).forEach(r=>{ const s=bpState(r.raw), x=o[r.profile_id]=o[r.profile_id]||{ms:0,gp:0,bosses:0};
+    x.gp+=bpGp(s); x.bosses+=s.log.length; x.ms+=s.acc; s.log.forEach(e=>{ x.ms+=num(e.acc)+(e.t0&&e.t1?Math.max(0,e.t1-e.t0):0); }); }); return o; }
+function fmtHm(ms){ const m=Math.round(ms/60000), h=Math.floor(m/60); return h?h+'h '+String(m%60).padStart(2,'0')+'m':m+'m'; }
+function bpHiscores(){
+  const H=S.hs; S._hsView='bosspath'; const T=bpTotals(H.scores), per=H.per[BP_GID]||{}, rows=Object.entries(per).sort((a,b)=>a[1].rank-b[1].rank), L=bpFastest(H.scores);
+  const none=t=>`<div class="empty">${t}</div>`;
+  app().innerHTML=`<div class="page-title"><h1>HiScores</h1></div>${hsTabs('bosspath')}<div class="panel hs-big">
+    ${rows.length?`<table class="hs-tbl"><thead><tr><th>Rank</th><th class="l">Player</th><th>Best score</th><th>Wins</th><th>Bosses</th><th>Time spent</th><th>GP won</th></tr></thead><tbody>${rows.map(([pid,o])=>{ const p=profById(pid), t=T[pid]||{ms:0,gp:0,bosses:0}; if(!p) return ''; return `<tr class="click" onclick="showPlayer('${pid}')"><td class="n">${o.rank}</td><td class="l"><div class="who-cell">${avatar(p,46)}${nameHtml(p)}</div></td><td class="n gold">${fmt(o.best)}</td><td class="n">${o.wins}</td><td class="n">${t.bosses}</td><td class="n">${fmtHm(t.ms)}</td><td class="n">${fmtGp(t.gp)}</td></tr>`; }).join('')}</tbody></table>`:none('No Boss Paths played yet.')}
+    <div class="panel-h" style="margin-top:30px"><h3>Fastest drops</h3></div>${L.length?`<table class="hs-tbl"><thead><tr><th class="l">Boss</th><th class="l">Player</th><th class="l">Drop</th><th>Time</th></tr></thead><tbody>${L.map(x=>{ const p=profById(x.pid); return `<tr><td class="l"><b>${esc(x.b)}</b></td><td class="l"><div class="who-cell">${p?avatar(p,38,{crest:false})+nameHtml(p):'?'}</div></td><td class="l">${esc(x.n)}</td><td class="n gold">${fmtClock(x.at)}</td></tr>`; }).join('')}</tbody></table>`:none('No timed drops yet.')}</div>`; }
 function hsTable(gid){
+  if(gid===BP_GID) return bpHiscores();
   const H=S.hs; S._hsView=gid?'game':'overall'; if(gid) S._hsGame=gid;
-  const sel=`<div class="row" style="margin-bottom:14px"><label class="lbl" style="margin:0">Skill</label><select style="max-width:260px" onchange="this.value?hsTable(this.value):hsTable(null)"><option value="" ${gid?'':'selected'}>Overall</option>${S.defs.map(d=>`<option value="${d.id}" ${d.id===gid?'selected':''}>${esc(d.name)}</option>`).join('')}</select></div>`;
+  const sel=`<div class="row" style="margin-bottom:14px"><label class="lbl" style="margin:0">Skill</label><select style="max-width:260px" onchange="this.value?hsTable(this.value):hsTable(null)"><option value="" ${gid?'':'selected'}>Overall</option>${S.defs.filter(d=>d.id!==BP_GID).map(d=>`<option value="${d.id}" ${d.id===gid?'selected':''}>${esc(d.name)}</option>`).join('')}</select></div>`;
   let table;
   if(!gid){ table=`<table class="hs-tbl"><thead><tr><th>Rank</th><th class="l">Player</th><th>Level</th><th>Gauntlets won</th><th>Played</th><th>Win rate</th><th>Total points</th></tr></thead><tbody>
-    ${H.orank.map(p=>{const o=H.overall[p.id];return `<tr class="click" onclick="showPlayer('${p.id}')"><td class="n">${o.rank}</td><td class="l"><div class="who-cell">${avatar(p,34)}${nameHtml(p)} ${badgeHtml(p.id)}</div></td><td class="n">${levelOf(p)}</td><td class="n gold">${o.wins}</td><td class="n">${o.played}</td><td class="n">${o.played?Math.round(o.wins/o.played*100):0}%</td><td class="n">${fmt(o.pts)}</td></tr>`;}).join('')}</tbody></table>`; }
+    ${H.orank.map(p=>{const o=H.overall[p.id];return `<tr class="click" onclick="showPlayer('${p.id}')"><td class="n">${o.rank}</td><td class="l"><div class="who-cell">${avatar(p,46)}${nameHtml(p)} ${badgeHtml(p.id)}</div></td><td class="n">${levelOf(p)}</td><td class="n gold">${o.wins}</td><td class="n">${o.played}</td><td class="n">${o.played?Math.round(o.wins/o.played*100):0}%</td><td class="n">${fmt(o.pts)}</td></tr>`;}).join('')}</tbody></table>`; }
   else { const m=H.per[gid]||{}; const rows=Object.entries(m).sort((a,b)=>a[1].rank-b[1].rank);
     const top=H.scores.filter(r=>r.game_id===gid).map(r=>({r,v:hsStat(gid,r)})).sort((a,b)=>b.v-a.v).slice(0,5);
     table=`<div class="row" style="margin-bottom:12px">${gameIcon(gid,'md')}<h2 style="font-size:18px">${esc(gameName(gid))}</h2><span class="tiny muted">Ranked by best ${hsStatLabel(gid).toLowerCase()}</span></div>
       <table class="hs-tbl"><thead><tr><th>Rank</th><th class="l">Player</th><th>Best ${hsStatLabel(gid).toLowerCase()}</th><th>Average</th><th>Rounds played</th><th>Round wins</th></tr></thead><tbody>
-      ${rows.length?rows.map(([pid,o])=>{const p=profById(pid);if(!p)return'';return `<tr class="click" onclick="showPlayer('${pid}')"><td class="n">${o.rank<=3?medalImg(o.rank,gid):o.rank}</td><td class="l"><div class="who-cell">${avatar(p,34)}${nameHtml(p)}</div></td><td class="n gold">${fmt(o.best)}</td><td class="n">${fmt(o.avg)}</td><td class="n">${o.n}</td><td class="n">${o.wins}</td></tr>`;}).join(''):'<tr><td colspan="6" class="empty">No rounds played yet.</td></tr>'}</tbody></table>
-      ${top.length?`<div class="panel-h" style="margin-top:22px"><h3>Top 5 single rounds</h3></div><table class="hs-tbl"><tbody>${top.map(({r,v},i)=>{const p=profById(r.profile_id);return `<tr><td class="n" style="width:60px">${i<3?medalImg(i+1,gid):i+1}</td><td class="l"><div class="who-cell">${p?avatar(p,30,{crest:false})+nameHtml(p):'?'}${r.is_sd?' <span class="pill red">SD</span>':''}</div></td><td class="n gold">${fmt(v)}</td><td class="small muted">${fmtDate(r.created_at)}</td></tr>`;}).join('')}</tbody></table>`:''}`; }
-  app().innerHTML=`<div class="page-title"><h1>HiScores</h1></div>${hsTabs(gid?'game':'overall')}<div class="panel">${sel}${table}</div>`;
+      ${rows.length?rows.map(([pid,o])=>{const p=profById(pid);if(!p)return'';return `<tr class="click" onclick="showPlayer('${pid}')"><td class="n">${o.rank<=3?medalImg(o.rank,gid):o.rank}</td><td class="l"><div class="who-cell">${avatar(p,46)}${nameHtml(p)}</div></td><td class="n gold">${fmt(o.best)}</td><td class="n">${fmt(o.avg)}</td><td class="n">${o.n}</td><td class="n">${o.wins}</td></tr>`;}).join(''):'<tr><td colspan="6" class="empty">No rounds played yet.</td></tr>'}</tbody></table>
+      ${top.length?`<div class="panel-h" style="margin-top:22px"><h3>Top 5 single rounds</h3></div><table class="hs-tbl"><tbody>${top.map(({r,v},i)=>{const p=profById(r.profile_id);return `<tr><td class="n" style="width:60px">${i<3?medalImg(i+1,gid):i+1}</td><td class="l"><div class="who-cell">${p?avatar(p,38,{crest:false})+nameHtml(p):'?'}${r.is_sd?' <span class="pill red">SD</span>':''}</div></td><td class="n gold">${fmt(v)}</td><td class="small muted">${fmtDate(r.created_at)}</td></tr>`;}).join('')}</tbody></table>`:''}`; }
+  app().innerHTML=`<div class="page-title"><h1>HiScores</h1></div>${hsTabs(gid?'game':'overall')}<div class="panel hs-big">${sel}${table}</div>`;
 }
 /* ---------- Gauntlet Wrapped: a year or a quarter in review (read-only, built from results + scores) ---------- */
 function wrPeriod(y,q){ const a=q?new Date(y,(q-1)*3,1):new Date(y,0,1), b=q?new Date(y,q*3,1):new Date(y+1,0,1); return {a,b,label:q?`Q${q} ${y}`:String(y),over:Date.now()>=b.getTime()}; }
@@ -3030,7 +3205,7 @@ function wrStats(y,q){
     rs.forEach(x=>{ const o=get(x.profile_id); o.rounds++; const g=o.games[gid]=o.games[gid]||{n:0,w:0}; g.n++; if(!o.best||num(x.scaled)>num(o.best.scaled)) o.best=x; if(!top||num(x.scaled)>num(top.scaled)) top=x; if(x.raw&&x.raw.bp) gp+=num(x.raw.mil); });
     if(ws.length===1){ const o=get(ws[0].profile_id); o.rw++; o.games[gid].w++; } });
   const margin=r=>{ const v=Object.values(r.totals||{}).map(num).sort((a,b)=>b-a); return v.length>1?v[0]-v[1]:null; };
-  const withM=res.map(r=>({r,m:margin(r)})).filter(x=>x.m!=null);
+  const withM=res.map(r=>({r,m:margin(r)})).filter(x=>x.m!=null&&Object.values(x.r.totals||{}).some(v=>num(v)>0));   // a gauntlet nobody scored in is not a close finish
   const blow=withM.slice().sort((a,b)=>b.m-a.m)[0]||null, close=withM.slice().sort((a,b)=>a.m-b.m)[0]||null;
   (H.gs||[]).forEach(g=>{ if(gids.has(g.id)){ const h=(g.player_ids||[])[0]; if(h&&pl[h]) pl[h].started=(pl[h].started||0)+1; } });
   res.forEach(r=>{ if(r.sd_initiator&&pl[r.sd_initiator]) pl[r.sd_initiator].called=(pl[r.sd_initiator].called||0)+1; });
@@ -3046,7 +3221,7 @@ function wrText(y,q){ const W=wrStats(y,q), P=W.P, n=pid=>(profById(pid)||{}).na
   L.push(''); L.push(`${pl(W.res.length,'gauntlet','gauntlets')}, ${pl(W.rounds,'round','rounds')} played${W.topGame?`. Most played: ${gameName(W.topGame[0])} (${W.topGame[1]} rounds)`:''}.`);
   if(W.top) L.push(`Biggest round: ${n(W.top.profile_id)} with ${fmt(num(W.top.scaled))} in ${gameName(W.top.game_id)}.`);
   if(W.blow) L.push(`Biggest blowout: ${n(W.blow.r.winner_id)} by ${fmt(W.blow.m)} on ${fmtDate(W.blow.r.finished_at)}.`);
-  if(W.close&&W.close!==W.blow) L.push(`Closest finish: ${n(W.close.r.winner_id)} by ${fmt(W.close.m)} on ${fmtDate(W.close.r.finished_at)}.`);
+  if(W.close&&W.close!==W.blow) L.push(`Closest finish: ${W.close.m?n(W.close.r.winner_id)+' by '+fmt(W.close.m):'a tie'} on ${fmtDate(W.close.r.finished_at)}.`);
   if(W.gp) L.push(`Boss Path loot logged: ${fmtGp(W.gp*1e6)} gp.`);
   W.rank.forEach(([pid,o])=>{ const g=Object.entries(o.games).sort((a,b)=>b[1].w-a[1].w||b[1].n-a[1].n)[0]; L.push('');
     L.push(`**${n(pid)}**`);
@@ -3085,7 +3260,7 @@ function wrappedPage(y,q){
     tile('Biggest round',W.top?fmt(num(W.top.scaled)):'–',W.top?`${nm(W.top.profile_id)} · ${esc(gameName(W.top.game_id))}`:''),
     tile('Longest streak',stk?stk[1].streak:'–',stk&&stk[1].streak?nm(stk[0]):''),
     tile('Biggest blowout',W.blow?'+'+fmt(W.blow.m):'–',W.blow?`${nm(W.blow.r.winner_id)} · ${fmtDate(W.blow.r.finished_at)}`:''),
-    tile('Closest finish',W.close?'+'+fmt(W.close.m):'–',W.close?`${nm(W.close.r.winner_id)} · ${fmtDate(W.close.r.finished_at)}`:''),
+    tile('Closest finish',W.close?(W.close.m?'+'+fmt(W.close.m):'Tie'):'–',W.close?`${W.close.r.winner_id?nm(W.close.r.winner_id)+' · ':''}${fmtDate(W.close.r.finished_at)}`:''),
     tile('Sudden deaths',W.sd,''),
     tile('Boss Path loot',fmtGp(W.gp*1e6)+' gp','')].join('');
   const cards=W.rank.map(([pid,o])=>{ const p=profById(pid), g=Object.entries(o.games).sort((a,b)=>b[1].w-a[1].w||b[1].n-a[1].n)[0], fav=Object.entries(o.games).sort((a,b)=>b[1].n-a[1].n)[0];
@@ -3143,6 +3318,30 @@ function comparePage(){
 
 
 /* ============ BOOT ============ */
+/* =====================================================================
+   VERSION + PATCH NOTES — newest first. For every push: add an entry on top. Its v is the site's version.
+   ===================================================================== */
+const PATCHES=[
+  {v:'1.2',date:'Dec 29, 2026',name:'Boss Path on its own',notes:[
+    ['Boss Path',['Set games to 1 to play just a Boss Path','Ban one boss each before the path is picked','Drafting bosses and games together works now','Go back to earlier bosses to add, change or remove drops','Drops with no sale price use their alch value','Timer: click it to swap time spent and time left, or add a minute you forgot','Drop messages say how long it took']],
+    ['HiScores',['Boss Path has its own section: time spent, GP won and fastest drops','Bigger names and numbers','Wrapped shows a tie as a tie']],
+    ['Home',['Play, recent gauntlets and chat','Open a recent gauntlet to see its games or start a rematch']],
+    ['Shop',['Drop sounds: hear it when someone else gets a drop']],
+    ['Fixes',['Text and pictures stay inside their boxes','The phone menu is back at the bottom']]]},
+  {v:'1.1',date:'Dec 26, 2026',name:'Boss Path',notes:[['New',['RS3 Boss Path round','Gauntlet Wrapped in HiScores','Power-ups cost more gems']]]},
+  {v:'1.0',date:'Nov 28, 2026',name:'New look',notes:[['New',['The whole site rebuilt with a new look','Sudden death rounds','Slay the Spire II']]]}
+];
+const VERSION=PATCHES[0].v;
+function seenVersion(){ try{ return localStorage.getItem('gg_version'); }catch(e){ return VERSION; } }
+function markVersion(){ try{ localStorage.setItem('gg_version',VERSION); }catch(e){} document.getElementById('patchToast')?.remove(); }
+/* everything newer than the version this browser last saw; just the newest when it has never seen one */
+function newPatches(){ const s=seenVersion(); if(s===VERSION) return []; const i=PATCHES.findIndex(p=>p.v===s); return PATCHES.slice(0,i<0?1:i); }
+function patchHtml(list){ return list.map(p=>`<section class="patch"><h3>Version ${esc(p.v)} <span class="small muted">${esc(p.name)} · ${esc(p.date)}</span></h3>${p.notes.map(([h,l])=>`<div class="lbl">${esc(h)}</div><ul>${l.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`).join('')}</section>`).join(''); }
+function showPatchNotes(onlyNew){ const n=newPatches(), list=onlyNew&&n.length?n:PATCHES; markVersion(); modal('Patch notes',patchHtml(list)); }
+function versionToast(){ if(!S.me||document.getElementById('patchToast')||!newPatches().length) return;
+  const d=document.createElement('div'); d.id='patchToast'; d.setAttribute('role','status'); d.innerHTML=`<b>Version ${VERSION}</b><button class="btn sm primary" onclick="showPatchNotes(true)">Patch notes</button><button class="iconbtn" aria-label="Dismiss" onclick="markVersion()">✕</button>`; document.body.appendChild(d); }
+function showSettings(){ modal('Settings',`<div class="set-list"><button onclick="closeModal(this);editProfile()">Name &amp; color</button><button onclick="closeModal(this);S._closetCat='sounds';go('closet')">Drop sound</button><button onclick="closeModal(this);showPatchNotes()">Patch notes<span class="muted">Version ${VERSION}</span></button></div>`); }
+
 (async function(){
   try{ await loadCore(); await loadBadges(); }catch(e){ console.error(e); toast('Couldn\'t reach the database. Check your connection.','err'); }
   applyLook(); go('landing');
