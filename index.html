@@ -318,7 +318,8 @@ input[type=checkbox]{width:20px;height:20px;accent-color:var(--accent);cursor:po
 .bp-prog{display:flex;gap:4px;margin:2px 0 10px} .bp-prog i{flex:1;height:6px;border-radius:3px;background:var(--line)} .bp-prog i.on{background:var(--pc)} .bp-prog i.at{background:color-mix(in srgb,var(--pc) 40%,var(--line))}
 .bp-now{display:flex;align-items:baseline;gap:8px;min-height:28px} .bp-now b{font-size:15px}
 .bp-mini{font:inherit;font-size:11px;font-weight:700;padding:3px 9px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer;white-space:nowrap}
-.bp-mini:hover:not(:disabled){border-color:var(--accent)} .bp-mini.ro,.bp-mini.ro:hover{cursor:default;color:var(--muted);border-color:var(--line)} .bp-stat{grid-column:1/-1;display:grid;place-items:center;box-sizing:border-box;height:29px;border:1px dashed var(--line);border-radius:8px;font-size:12px;color:var(--muted)} .bp-mini:disabled{opacity:.4;cursor:default}
+.bp-mini:hover:not(:disabled){border-color:var(--accent)} .sts-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px} .sts-b{padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:transparent;color:var(--ink);font:inherit;font-size:13px;font-weight:600;cursor:pointer;text-align:left} .sts-b:hover{border-color:var(--accent)} .sts-b.on{background:var(--accent);border-color:var(--accent);color:#1a1030} .sts-b.on::after{content:'✓';float:right}
+.bp-mini.ro,.bp-mini.ro:hover{cursor:default;color:var(--muted);border-color:var(--line)} .bp-stat{grid-column:1/-1;display:grid;place-items:center;box-sizing:border-box;height:29px;border:1px dashed var(--line);border-radius:8px;font-size:12px;color:var(--muted)} .bp-mini:disabled{opacity:.4;cursor:default}
 .bp-ladder{width:100%;border-collapse:collapse;margin-top:14px;font-size:14px;table-layout:fixed} .bp-ladder th.l{width:34%}
 .bp-ladder th{font-size:11px;letter-spacing:.14em;text-transform:uppercase;text-align:center;padding:6px 10px;border-bottom:1px solid var(--line)} .bp-ladder th.l,.bp-ladder td.l{text-align:left}
 .bp-ladder td{padding:7px 10px;border-bottom:1px solid color-mix(in srgb,var(--line) 55%,transparent);text-align:center;white-space:nowrap;height:36px;color:var(--muted)}
@@ -1148,6 +1149,13 @@ function lolMatch(raw,suf){
   const g=raw['g'+suf]; const mult=(g&&GRADES[g])?GRADES[g]:(raw['s'+suf]===true||raw['s'+suf]==='true'?1.10:1);
   return (1.1*k+a+h-d)*mult;
 }
+/* Slay the Spire II (Dec 29): no damage. Shared: floors, bosses beaten, the win. Per player: the game's end-of-run badges, raw.badges = [id]. */
+const STS_BOSS=100;
+const STS_BADGES=[['dl','Damage Leader',50],['db','Debuffer',50],['tp','Team Player',50],['kc','Ka-Ching!',50],
+  ['wh','Whomper',100],['cc','C-c-c-Combo',100],['sh','I Like Shiny',100],['mm','Mystery Machine',100],['ds','Double Snecko',100],['fc','Favorite Card',100],['ho','Honed',100],['rf','Restful',100],
+  ['rl','Restless',200],['hl','Highlander',200],['cu','Curses!',200],['fa','Famished',200],['tt','Tablet of Truth',200]];
+function stsLegacy(raw){ return !!raw&&(+raw.dmg||0)>0&&!Array.isArray(raw.badges); }
+function stsBadgePts(raw){ const b=raw&&Array.isArray(raw.badges)?raw.badges:[]; return STS_BADGES.reduce((t,x)=>t+(b.includes(x[0])?x[2]:0),0); }
 function stsFloorBonus(f){ f=Math.max(0,Math.floor(f)); return 10*f+f*(f+1)/2; }  // each floor worth a bit more than the last
 function scoreFor(gid,raw,meta,head,legacy){
   raw=raw||{}; meta=meta||{}; head=num(head); legacy=num(legacy);
@@ -1171,15 +1179,16 @@ function scoreFor(gid,raw,meta,head,legacy){
       return Math.round(r/2+head);
     }
     case 'sts2':{
-      const sh=meta.shared||{};
-      return Math.round(v('dmg')/4 + stsFloorBonus(num(sh.floors)) + ((sh.won===true||sh.won==='true')?500:0) + head);
+      const sh=meta.shared||{}, base=stsFloorBonus(num(sh.floors)) + ((sh.won===true||sh.won==='true')?500:0);
+      if(stsLegacy(raw)) return Math.round(v('dmg')/4 + base + head);   // rounds played on the old damage scoring keep their scores
+      return Math.round(base + STS_BOSS*num(sh.bosses) + stsBadgePts(raw) + head);
     }
     default: return Math.round(head);
   }
 }
 /* what HiScores ranks for a game (Slay the Spire II: damage dealt; everything else: score) */
-function hsStat(gid,row){ if(gid==='sts2') return num((row.raw||{}).dmg)||0; return num(row.scaled); }
-function hsStatLabel(gid){ return gid==='sts2'?'Damage':'Score'; }
+function hsStat(gid,row){ return num(row.scaled); }
+function hsStatLabel(gid){ return 'Score'; }
 
 /* =====================================================================
    CORE — state, helpers, data loading, routing, saving, live updates
@@ -1257,6 +1266,14 @@ async function loadCore(){
     sb.from('profiles').select('*').order('created_at'),
     sb.from('game_defs').select('*').order('sort_order')]);
   S.profiles=profiles||[]; S.defs=defs||[];
+  /* League of Legends: full words and Kills, Deaths, Assists, Honors order on screen. Keys (k,d,a,h) and the database row are untouched. */
+  /* Slay the Spire II: drop the damage box, add Bosses beaten (shared) and a Badges picker. On screen only; the game_defs row is untouched. */
+  const sts=S.defs.find(d=>d.id==='sts2'); if(sts&&Array.isArray(sts.inputs)){ const inp=sts.inputs.filter(f=>f.key!=='dmg'&&f.key!=='badges');
+    if(!inp.some(f=>f.key==='bosses')){ const at=inp.findIndex(f=>f.key==='floors'); inp.splice(at<0?0:at+1,0,{key:'bosses',label:'Bosses beaten',shared:true}); }
+    inp.push({key:'badges',label:'Badges',type:'badges'}); sts.inputs=inp;
+    sts.scale_note='Co-op. Everyone shares the points for floors climbed, bosses beaten ('+STS_BOSS+' each) and beating the run (500). Your end-of-run badges decide who wins: 50, 100 or 200 points each.'; }
+  const lol=S.defs.find(d=>d.id==='lol'); if(lol&&Array.isArray(lol.inputs)){ const L={k:'Kills',d:'Deaths',a:'Assists',h:'Honors'}, O=['k','d','a','h'], r=f=>O.indexOf(f.key)<0?99:O.indexOf(f.key);
+    lol.inputs=lol.inputs.map(f=>L[f.key]?{...f,label:L[f.key]}:f).sort((x,y)=>r(x)-r(y)); }
   const myId=localStorage.getItem('rzgg_me'); if(myId) S.me=profById(myId)||null;
   await loadMyDrops();
 }
@@ -2214,6 +2231,9 @@ function roundPanel(ri){
   const froz=pid=>done||!!locks[pid], hide=pid=>blind&&S.me&&pid!==S.me.id&&isOnlineG();
   const cell=(f,key,p)=>{ const raw=rawFor(ri,p.id), dis=froz(p.id)||hide(p.id)?'disabled':'';
     if(hide(p.id)) return `<td><span class="blindmask">???</span></td>`;
+    if(f.type==='badges'){ if(stsLegacy(raw)) return `<td class="muted">${fmt(num(raw.dmg))} damage</td>`;
+      const b=Array.isArray(raw.badges)?raw.badges:[], got=STS_BADGES.filter(x=>b.includes(x[0]));
+      return `<td style="white-space:normal"><button class="bp-mini" ${dis} onclick="stsPick(${ri},'${p.id}')">${got.length?got.length+' badge'+(got.length>1?'s':'')+' · +'+fmt(stsBadgePts(raw)):'Pick badges'}</button>${got.length?`<div class="tiny muted" style="margin-top:4px">${got.map(x=>esc(x[1])).join(', ')}</div>`:''}</td>`; }
     if(f.type==='bool') return `<td><input type="checkbox" ${raw[key]?'checked':''} ${dis} onchange="setRaw(${ri},'${p.id}','${key}',this.checked)"></td>`;
     if(f.type==='grade'||(gid==='lol'&&f.key==='s')){ const gk=gid==='lol'?key.replace(/^s/,'g'):key; const cur=raw[gk]||(raw[key]===true?'S':'');
       return `<td><select ${dis} onchange="setRaw(${ri},'${p.id}','${gk}',this.value)">${['','S-','S','S+'].map(v=>`<option value="${v}" ${v===cur?'selected':''}>${v||'None'}</option>`).join('')}</select></td>`; }
@@ -2237,7 +2257,6 @@ function roundPanel(ri){
   return `<div class="panel round-panel ${isSD?'sd':''} ${S._reveal===ri?'reveal':''}">
     <div class="round-head">${gameIcon(gid,'md')}<div><div class="rn tiny ${isSD?'sdlabel':'muted'}" style="letter-spacing:.18em;text-transform:uppercase">${isSD?`Sudden death · round ${ri-baseCount()+1} of ${g.game_ids.length-baseCount()}`:'Round '+(ri+1)}</div><h2>${esc(d.name)}</h2></div>
       <button class="help" title="How this game is scored" onclick="showScaleNote('${gid}')">?</button>${status}</div>
-    ${gid==='sts2'?`<div class="callout"><span class="pill gold" style="flex:none">Mod</span><div><i>Make sure at least one person in the lobby has the <a href="${STS2_MOD_URL}" target="_blank" rel="noopener">Damage Meter mod</a> installed, and switch it to <b>Cumulative</b>. Read the numbers before you leave the end screen.</i> <a href="#" onclick="event.preventDefault();showStsGuide()">Which numbers?</a></div></div>`:''}
     ${(gid==='rs3'||gid==='osrs')?rsTimer(ri):''}
     ${shared.length?`<div class="shared"><span class="tiny muted" style="align-self:center;letter-spacing:.14em;text-transform:uppercase">Shared run</span>${shared.map(f=>{const v=(m.shared||{})[f.key];
       return `<div class="field"><label class="lbl">${esc(f.label)}</label>${f.type==='bool'?`<label class="switch"><input type="checkbox" ${v===true?'checked':''} ${done?'disabled':''} onchange="setShared(${ri},'${f.key}',this.checked)"><span class="track"></span></label>`
@@ -2250,9 +2269,13 @@ function roundPanel(ri){
 function lobbyHasHead(gid){ const h=((S.gauntlet.lobby||{}).head||{})[gid]; return !!(h&&Object.values(h).some(v=>num(v)!==0)); }
 function breakdown(ri,pid){ const g=S.gauntlet, gid=g.game_ids[ri], h=headFor(ri,pid); if(!h) return '';
   return `<span class="brk">incl. ${h>0?'+':''}${fmt(h)} ${headUnit(gid)==='dmg'?'dmg':'pts'} head start</span>`; }
-function showScaleNote(gid){ if(gid===BP_GID&&S.selRound!=null) return showBpRules(S.selRound); const d=defById(gid)||{}; modal(esc(d.name||gid),`<p>${esc(d.scale_note||'No scoring note yet.')}</p>${(MATCHES[gid]||1)>1?`<p class="muted small">${MATCHES[gid]} matches per round, added together.</p>`:''}${gid==='sts2'?'<p class="muted small">Damage decides the winner. Floors climbed (each floor worth a bit more than the last) and beating the run (+500) are bonuses. Ascension multiplies the gems you earn: +10% per level.</p>':''}`); }
-function showStsGuide(){ modal('Slay the Spire II: what to enter',`<img src="./img/sts2-guide.png" alt="" style="width:100%;border-radius:6px;border:1px solid var(--line)">
-  <ol class="small" style="margin:12px 0 0;padding-left:18px;line-height:1.8"><li><b>Floors climbed</b> from the end screen (shared)</li><li><b>Your damage</b> from the meter on <b>Cumulative</b> (each player)</li><li><b>Beat the run?</b> Victory = on (shared)</li><li><b>Ascension</b> level (shared, 0 if none). It boosts gems, not score.</li></ol>`,{wide:true}); }
+function showScaleNote(gid){ if(gid===BP_GID&&S.selRound!=null) return showBpRules(S.selRound); const d=defById(gid)||{}; modal(esc(d.name||gid),`<p>${esc(d.scale_note||'No scoring note yet.')}</p>${(MATCHES[gid]||1)>1?`<p class="muted small">${MATCHES[gid]} matches per round, added together.</p>`:''}${gid==='sts2'?'<p class="muted small">Each floor is worth a bit more than the last. Ascension multiplies the gems you earn: +10% per level. <a href="#" onclick="event.preventDefault();showStsGuide()">Badge list</a></p>':''}`); }
+function showStsGuide(){ const tier=n=>STS_BADGES.filter(x=>x[2]===n).map(x=>esc(x[1])).join(', ');
+  modal('Slay the Spire II: what to enter',`<ol class="small" style="margin:0;padding-left:18px;line-height:1.8"><li><b>Floors climbed</b> from the end screen (shared)</li><li><b>Bosses beaten</b> this run (shared, ${STS_BOSS} each)</li><li><b>Beat the run?</b> Victory = on (shared, +500)</li><li><b>Ascension</b> level (shared, 0 if none). It boosts gems, not score.</li><li><b>Your badges</b> from the end screen (each player):<br><b>50</b> ${tier(50)}<br><b>100</b> ${tier(100)}<br><b>200</b> ${tier(200)}</li></ol>`); }
+function stsPick(ri,pid){ const m=metaFor(ri); if(m.done||(m.locks||{})[pid]||!canAct(pid)) return; const raw=rawFor(ri,pid), b=Array.isArray(raw.badges)?raw.badges:[], p=profById(pid)||{};
+  modal('Badges',`<div class="small muted" style="margin-bottom:10px">${esc(p.name||'')}</div>${[50,100,200].map(n=>`<div class="tiny muted" style="margin:10px 0 6px;letter-spacing:.14em">${n} POINTS</div><div class="sts-grid">${STS_BADGES.filter(x=>x[2]===n).map(x=>`<button class="sts-b ${b.includes(x[0])?'on':''}" data-b="${x[0]}" onclick="stsToggle(${ri},'${pid}',this)">${esc(x[1])}</button>`).join('')}</div>`).join('')}
+    <div class="row end" style="margin-top:14px"><button class="btn primary" onclick="closeModal(this);if(S.selRound===${ri})selectRound(${ri})">Done</button></div>`); }
+function stsToggle(ri,pid,el){ el.classList.toggle('on'); setRaw(ri,pid,'badges',[...el.closest('.modal').querySelectorAll('.sts-b.on')].map(x=>x.dataset.b)); }
 function blurInput(){ S._typing=false; if(S._dirty){ setTimeout(()=>{ if(!S._typing&&S.screen==='board') boardScreen(); },120); } }
 
 function refreshBoardLive(){
@@ -3041,7 +3064,7 @@ function dropToast(d){ const p=profById(d.profile_id); const how=(d.source&&d.so
 const reduceMotion=()=>window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches;
 function celebrateRound(ri){
   const g=S.gauntlet; if(!g) return; const gid=g.game_ids[ri]; const ws=roundWinners(ri);
-  let rec=null; const best=(S.gameBest||{})[gid]||0, rp=roundPlayers(ri); rp.forEach(p=>{ const v=gid==='sts2'?num(rawFor(ri,p).dmg):scoreAt(ri,p); if(v>best&&v>0&&(!rec||v>rec.v)) rec={pid:p,v}; });
+  let rec=null; const best=(S.gameBest||{})[gid]||0, rp=roundPlayers(ri); rp.forEach(p=>{ const v=scoreAt(ri,p); if(v>best&&v>0&&(!rec||v>rec.v)) rec={pid:p,v}; });
   if(rec) S.gameBest[gid]=rec.v;
   rp.forEach(pid=>{ const el=document.getElementById('sb-'+pid); if(!el) return; const won=ws.includes(pid);
     el.classList.add(won?'flash-win':'flash-lose',won?'anim-win':'anim-lose');
@@ -3374,6 +3397,10 @@ function comparePage(){
    VERSION + PATCH NOTES — newest first. For every push: add an entry on top. Its v is the site's version.
    ===================================================================== */
 const PATCHES=[
+  {v:'1.5',date:'Dec 29, 2026',name:'Slay the Spire badges',notes:[
+    ['Slay the Spire II',['No more damage or Damage Meter mod','Shared points for floors, bosses beaten (100 each) and beating the run (500)','Pick the badges you earned at the end of the run: 50, 100 or 200 points each, and they decide the winner','Rounds already played keep their scores']]]},
+  {v:'1.4.1',date:'Dec 29, 2026',name:'League labels',notes:[
+    ['League of Legends',['Boxes read Kills, Deaths, Assists, Honors']]]},
   {v:'1.4',date:'Dec 29, 2026',name:'Boss Path pays more',notes:[
     ['Boss Path',['Score doubled: 2,000 points across the path and 300 for finishing first','Gems: 100 for every boss you get past, and drops pay 100 per million gp (was 10)','Boss Paths already played keep their scores']]]},
   {v:'1.3.4',date:'Dec 29, 2026',name:'Boss records',notes:[
