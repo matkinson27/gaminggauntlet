@@ -1120,6 +1120,9 @@ const STS2_MOD_URL='https://steamcommunity.com/sharedfiles/filedetails/?id=37477
    PATH points are split evenly across the path; progress decides the winner: the drops at one boss add at most DROP_FRAC of that boss's points (reached at DROP_FULL gp, square-root scale), so loot narrows a gap but never beats a boss. Big drops pay out in gems instead (GEM_PER_MIL per million, GEM_MAX a drop); FIRST = first to finish. */
 const BP_GID='bosspath';
 const BP={PATH:1000,DROP_FRAC:0.9,DROP_FULL:100e6,GEM_PER_MIL:10,GEM_MAX:2000,FIRST:150,BONUS_GP:50e6,FULL_MS:3600000,HALF_MS:1800000};
+/* Dec 29 raise. Paths rolled from now on are stamped round_meta.bp.v=2 and use these; older rounds have no v and keep the numbers above, so their scores and winners never change. */
+const BP_V2={PATH:2000,FIRST:300,GEM_PER_MIL:100,GEM_BOSS:100};
+function bpK(b){ return b&&num(b.v)>=2?{...BP,...BP_V2}:{...BP,GEM_BOSS:0}; }
 const BP_WIKI='https://runescape.wiki/api.php', BP_GE='https://api.weirdgloop.org/exchange/history/rs/latest';
 /* names match the section headings on the wiki's "Boss collection log" page, which is where each boss's drop list comes from */
 /* starter list of saved bosses (the ones from the old spreadsheet) until the rs_bosses table has rows */
@@ -1129,10 +1132,11 @@ function bpOn(meta){ return !!(meta&&meta.bp&&meta.bp.on); }
 function bpState(raw){ const b=(raw&&raw.bp)||{}; return {i:Math.max(0,Math.floor(+b.i||0)),t0:b.t0||null,acc:+b.acc||0,half:!!b.half,cur:b.cur||[],log:b.log||[],u30:+b.u30||0,uF:+b.uF||0,b30:+b.b30||0,bF:+b.bF||0,fin:b.fin||null,first:!!b.first}; }
 function bpGp(s){ const sum=a=>(a||[]).reduce((t,d)=>t+(+d.gp||0)*(+d.q||1),0); return s.log.reduce((t,e)=>t+sum(e.drops),0)+sum(s.cur); }
 function bpScore(raw,meta,head){ const b=meta.bp||{}, n=(b.path||[]).length||1, s=bpState(raw);
-  return Math.round(Math.min(s.i,n)*BP.PATH/n + bpDropPts(s,BP.PATH/n) + (s.first?BP.FIRST:0) + head); }
+  const K=bpK(b); return Math.round(Math.min(s.i,n)*K.PATH/n + bpDropPts(s,K.PATH/n) + (s.first?K.FIRST:0) + head); }
 function bpDropPts(s,bossVal){ const gp=a=>(a||[]).reduce((t,d)=>t+(+d.gp||0)*(+d.q||1),0), one=g=>bossVal*BP.DROP_FRAC*Math.min(1,Math.sqrt(g/BP.DROP_FULL));
   return s.log.reduce((t,e)=>t+one(gp(e.drops)),0)+one(gp(s.cur)); }
-function bpDropGems(s){ const one=d=>Math.min(BP.GEM_MAX,Math.round((+d.gp||0)*(+d.q||1)/1e6*BP.GEM_PER_MIL)), sum=a=>(a||[]).reduce((t,d)=>t+one(d),0); return s.log.reduce((t,e)=>t+sum(e.drops),0)+sum(s.cur); }
+function bpDropGems(s,b){ const K=bpK(b), one=d=>Math.min(K.GEM_MAX,Math.round((+d.gp||0)*(+d.q||1)/1e6*K.GEM_PER_MIL)), sum=a=>(a||[]).reduce((t,d)=>t+one(d),0);
+  const n=((b&&b.path)||[]).length; return s.log.reduce((t,e)=>t+sum(e.drops),0)+sum(s.cur)+K.GEM_BOSS*Math.min(s.i,n); }   // drops, plus a flat amount per boss cleared (v2 paths only)
 function headUnit(gid){ return gid==='cs2'?'dmg':'pts'; }
 
 /* ---- scoring (one function per game) ----
@@ -2334,7 +2338,7 @@ async function bpFinish(ri,pid){ if(!bpMine(ri,pid)) return; const s=bpState(raw
   s.fin=Date.now();
   await patchMeta(ri,r=>{ const b={...(r.bp||{})}; if(!b.first) b.first=pid; r.bp=b; });
   s.first=bpMeta(ri).first===pid;
-  bpSay(pid,'finished the Boss Path'+(s.first?' first! (+'+BP.FIRST+' pts)':''));
+  bpSay(pid,'finished the Boss Path'+(s.first?' first! (+'+bpK(bpMeta(ri)).FIRST+' pts)':''));
   bpSave(ri,pid,s);
 }
 async function bpUndo(ri,pid){ if(!bpMine(ri,pid)) return; const s=bpState(rawFor(ri,pid));
@@ -2449,7 +2453,7 @@ function bpBuildPath(cfg,drafted,banned){
   if(cfg.method!=='draft') fill(cfg.pool); fill(S.bosses||BP_SEED); if(!chosen.length) fill(BP_BOSSES); return bpShuffle(chosen);
 }
 function bpStampMeta(gameIds,cfg,drafted,banned){ const rm={}; banned=(banned||[]).filter(Boolean); cfg=cfg||BP_DEF;
-  gameIds.forEach((gid,i)=>{ if(gid!==BP_GID) return; const path=cfg.fixed?[...cfg.fixed]:bpBuildPath(cfg,drafted,banned); if(path.length) rm[i]={bp:{on:true,n:path.length,s30:num(cfg.s30),full:num(cfg.full),path,...(banned.length?{banned}:{})}}; }); return rm; }
+  gameIds.forEach((gid,i)=>{ if(gid!==BP_GID) return; const path=cfg.fixed?[...cfg.fixed]:bpBuildPath(cfg,drafted,banned); if(path.length) rm[i]={bp:{on:true,v:2,n:path.length,s30:num(cfg.s30),full:num(cfg.full),path,...(banned.length?{banned}:{})}}; }); return rm; }
 /* ---- who picks what, in order. Boss Path on = one of the rounds is always a Boss Path, so it is never drafted as a game.
    Bans come first (one each); after that each pick carries a game, a food place and/or a boss until all of them are used up. */
 function rematchOf(ctx){ return (ctx==='local'?setup.rematch:((S.gauntlet||{}).lobby||{}).rematch)||null; }
@@ -2605,7 +2609,7 @@ function bpEditDrops(ri,pid,k,btn){ if(!bpMine(ri,pid)) return; const s=bpState(
   closeModal(btn); if(!msgs.length) return; bpSetDrops(s,k,out); bpSave(ri,pid,s); bpSay(pid,msgs.join('; ')+' at '+boss); }
 
 /* ---- the panel ---- */
-function showBpRules(ri){ const b=bpMeta(ri), n=(b.path||[]).length||num(b.n)||5;
+function showBpRules(ri){ const b=bpMeta(ri), n=(b.path||[]).length||num(b.n)||5, K=bpK(b);
   modal('Boss Path Challenge',`<ol class="small" style="margin:0;padding-left:18px;line-height:1.8">
     <li>The path of ${n} bosses is set in the lobby, in a random order. Everyone gets the same path.</li>
     <li>You can't leave a boss until you get a drop from its collection log or you've been there 1 hour.</li>
@@ -2613,8 +2617,8 @@ function showBpRules(ri){ const b=bpMeta(ri), n=(b.path||[]).length||num(b.n)||5
     <li><b>Full Skip</b> (${num(b.full)} each): move on right away.</li>
     <li>You can go back to any boss you've already been to and log more drops there until the round is completed. Click it in the path table to add, change or remove drops.</li>
     <li>Boss pet: +1 Full Skip. A drop worth 50m+: +1 30-minute skip. Either one means everyone else takes a shot.</li>
-    <li><b>Score:</b> ${fmt(BP.PATH)} points split across the path (${fmt(Math.round(BP.PATH/n))} per boss), plus a loot bonus at each boss that grows with the drop's value but is always less than one boss (${fmt(Math.round(BP.PATH/n*BP.DROP_FRAC))} at ${fmtGp(BP.DROP_FULL)}+), plus ${BP.FIRST} for finishing the path first.</li>
-    <li><b>Gems:</b> logged drops pay ${BP.GEM_PER_MIL} gems per million gp (up to ${fmt(BP.GEM_MAX)} a drop) when the round is completed, on top of the usual round gems.</li></ol>`); }
+    <li><b>Score:</b> ${fmt(K.PATH)} points split across the path (${fmt(Math.round(K.PATH/n))} per boss), plus a loot bonus at each boss that grows with the drop's value but is always less than one boss (${fmt(Math.round(K.PATH/n*K.DROP_FRAC))} at ${fmtGp(K.DROP_FULL)}+), plus ${K.FIRST} for finishing the path first.</li>
+    <li><b>Gems:</b> ${K.GEM_BOSS?K.GEM_BOSS+' gems for every boss you get past, and ':''}logged drops pay ${K.GEM_PER_MIL} gems per million gp (up to ${fmt(K.GEM_MAX)} a drop), paid when the round is completed, on top of the usual round gems.</li></ol>`); }
 function bpBody(ri){ const b=bpMeta(ri); return b.path&&b.path.length?bpBoard(ri):'<div class="note">No boss path was set for this round.</div>'; }
 function bpShowDrops(ri,pid,k){ document.getElementById('bpEd')?.closest('.overlay')?.remove();
   const s=bpState(rawFor(ri,pid)), drops=bpDropsAt(s,k), p=profById(pid)||{}, boss=(bpMeta(ri).path||[])[k]||'', m=metaFor(ri), edit=canAct(pid)&&!m.done&&!(m.locks||{})[pid];
@@ -2633,7 +2637,7 @@ function bpBoard(ri){
     const canUndo=act&&(s.log.length||s.cur.length||s.half||s.t0||s.acc);
     return `<div class="bp-col ${ws.includes(p.id)?'lead':''}" style="--pc:${esc(p.color)}">
       ${solo?`<div class="bp-np${npAnimClass(p.nameplate)}" style="background:${nameplateCSS(p.nameplate,p.color)}"></div>`:''}<div class="bp-head">${solo?avatar(p,44):avatar(p,34,{crest:false})}<div style="min-width:0">${nameHtml(p)}${locks[p.id]?' <span class="tiny" style="color:var(--green)">✓</span>':''}
-        <div class="tiny muted">${i}/${path.length} bosses · ${fmtGp(gp)} gp${bpDropGems(s)?' · +'+fmt(bpDropGems(s))+' gems':''}${s.fin?(s.first?' · finished first':' · finished'):''}</div></div>
+        <div class="tiny muted">${i}/${path.length} bosses · ${fmtGp(gp)} gp${bpDropGems(s,b)?' · +'+fmt(bpDropGems(s,b))+' gems':''}${s.fin?(s.first?' · finished first':' · finished'):''}</div></div>
         <span class="spacer"></span><div class="sc" id="sc-${ri}-${p.id}" style="color:${esc(p.color)}">${fmt(scoreAt(ri,p.id))}${breakdown(ri,p.id)}</div><span id="win-${ri}-${p.id}">${ws.includes(p.id)?`<span class="winchip" style="background:${esc(p.color)}">${ws.length>1?'Tie':'Win'}</span>`:''}</span></div>
       <div class="bp-prog">${path.map((_,k)=>`<i class="${k<i?'on':k===i&&!fin?'at':''}"></i>`).join('')}</div>
       ${fin?`<div class="bp-now"><span class="tiny muted">${s.fin?'Path complete':path.length+'/'+path.length}</span>${s.fin?'':'<b>Finish line</b>'}</div>
@@ -2657,7 +2661,7 @@ function bpBoard(ri){
     return `<td class="todo">·</td>`; };
   const ladder=`<div style="overflow-x:auto"><table class="bp-ladder"><thead><tr><th class="l">Path</th>${ps.map(p=>`<th style="color:${esc(p.color)}">${esc(p.name)}</th>`).join('')}</tr></thead>
     <tbody>${path.map((name,k)=>`<tr><td class="l"><span class="n">${k+1}</span>${bpWikiLink(name)}</td>${st.map(({p,s})=>cell(s,k,p)).join('')}</tr>`).join('')}
-    <tr class="end"><td class="l"><span class="n flag">⚑</span>Finish <span class="sub">+${BP.FIRST}</span></td>${st.map(({p,s})=>`<td>${s.fin?(s.first?`<span class="flag" style="color:${esc(p.color)}">⚑</span> <b style="color:${esc(p.color)}">+${BP.FIRST}</b>`:'Done'):s.i>=path.length?`<span class="dot" style="--pc:${esc(p.color)}"></span>`:'<span class="flag off">⚑</span>'}</td>`).join('')}</tr></tbody></table></div>`;
+    <tr class="end"><td class="l"><span class="n flag">⚑</span>Finish <span class="sub">+${bpK(b).FIRST}</span></td>${st.map(({p,s})=>`<td>${s.fin?(s.first?`<span class="flag" style="color:${esc(p.color)}">⚑</span> <b style="color:${esc(p.color)}">+${bpK(b).FIRST}</b>`:'Done'):s.i>=path.length?`<span class="dot" style="--pc:${esc(p.color)}"></span>`:'<span class="flag off">⚑</span>'}</td>`).join('')}</tr></tbody></table></div>`;
   return `<div class="bp-cols">${cards}</div>${ladder}`;
 }
 
@@ -2696,7 +2700,7 @@ async function roundComplete(ri){
 }
 /* Boss Path loot pays gems when the round is completed; gg_ledger pays each player once per round, so a reopened round can't pay twice */
 async function bpAwardGems(ri){ const g=S.gauntlet; if(g.game_ids[ri]!==BP_GID) return;
-  for(const pid of roundPlayers(ri)){ const amt=bpDropGems(bpState(rawFor(ri,pid))); if(amt>0){ const {error}=await sb.rpc('gg_ledger',{p:pid,g:g.id,ri,why:'bp_drops',amt,pay:true,is_backfill:false}); if(error) console.warn('boss path gems',error); } }
+  for(const pid of roundPlayers(ri)){ const amt=bpDropGems(bpState(rawFor(ri,pid)),bpMeta(ri)); if(amt>0){ const {error}=await sb.rpc('gg_ledger',{p:pid,g:g.id,ri,why:'bp_drops',amt,pay:true,is_backfill:false}); if(error) console.warn('boss path gems',error); } }
   try{ await refreshProfiles(); refreshGems(); }catch(e){} }
 async function reopenRound(ri){ await patchMeta(ri,r=>{ r.done=false; }); toast('Round reopened. Gems already paid for it stay paid.'); boardScreen(); }
 async function settleWagers(ri,r){
@@ -3370,6 +3374,8 @@ function comparePage(){
    VERSION + PATCH NOTES — newest first. For every push: add an entry on top. Its v is the site's version.
    ===================================================================== */
 const PATCHES=[
+  {v:'1.4',date:'Dec 29, 2026',name:'Boss Path pays more',notes:[
+    ['Boss Path',['Score doubled: 2,000 points across the path and 300 for finishing first','Gems: 100 for every boss you get past, and drops pay 100 per million gp (was 10)','Boss Paths already played keep their scores']]]},
   {v:'1.3.4',date:'Dec 29, 2026',name:'Boss records',notes:[
     ['HiScores',['Boss Path: pick a boss under Fastest drops to see its five fastest drops']]]},
   {v:'1.3.3',date:'Dec 29, 2026',name:'Wiki links',notes:[
